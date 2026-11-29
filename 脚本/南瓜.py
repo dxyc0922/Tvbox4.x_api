@@ -261,8 +261,9 @@ class Spider(Spider):
             return ""
 
 
+
 # ---- TVBox 本地线路过滤（自动生成，勿改） ----
-_TVBOX_DROP_LINES = ["天堂线路", "高清线路"]
+_TVBOX_DROP_LINES = ["天堂线路", "腾讯线路", "高清线路"]
 
 _TVBOX_ZY_ENABLED = True
 _TVBOX_ZY_CDN = ["ffzy", "feifei", "yzzy", "cdnlz", "lzzy", "lzcdn", "lz-cdn", "bfzy", "rrcdnbf", "fengbao", "ffvip", "7bbffvip", "modujx", "modudm", "mujizybf", "jisuzy", "jisuzyv", "zuidazy", "wsyzym3u8", "xluuss", "bfvvs", "dytt", "phimgood", "ryiplay", "ryplay", "ruyijx", "gsuus", "guangsuzy", "maowushi", "ukuzi", "niuniuzy", "rstu6", "mzm3u8", "ppqrrs", "qqqrst", "hhuus", "bdzybf", "bfikuncdn", "wlcdn88", "dious", "ly166", "xgplay13", "taopianplay", "kuktxu", "2767.org", "892539"]
@@ -325,8 +326,27 @@ def _tvbox_is_zy_url(url, flag=''):
         return True
     if any(kw in f for kw in _TVBOX_ZY_KW):
         return True
-    if re.search(r'(?i)\b(LZ|FF|BF|HF|HN|YZ|DY|MY|IK|WL|TK|IQY|XL|WJ|BD|DB|SB|SN|MZ|PL)(?:线路|线)', f):
+    if re.search(r'(?i)\b(LZ|FF|BF|HF|HN|YZ|DY|MY|JS|IK|WL|TK|IQY|XL|WJ|BD|DB|SB|SN|MZ|PL)(?:线路|线)', f):
         return True
+    return False
+
+_TVBOX_PARSE_ENABLED = True
+_TVBOX_PARSE_NAMES = ["腾讯", "腾讯视频", "qq", "爱奇艺", "爱奇艺视频", "iqiyi", "qiyi", "优酷", "优酷视频", "youku", "芒果TV", "芒果", "mgtv", "哔哩哔哩", "B站", "bilibili", "搜狐视频", "乐视视频", "PPTV", "咪咕视频", "央视频", "华数"]
+_TVBOX_PARSE_HOSTS = ["v.qq.com", "film.qq.com", "iqiyi.com", "qiyipic.com", "youku.com", "mgtv.com", "bilibili.com", "b23.tv", "sohu.com", "le.com", "pptv.com", "miguvideo.com", "cntv.cn", "wasu.com"]
+
+def _tvbox_is_parse_url(url, flag=''):
+    import re
+    u = str(url or '')
+    f = str(flag or '')
+    m = re.match(r'https?://([^/?]+)', u)
+    if m:
+        h = m.group(1).split(':')[0].lower()
+        for p in _TVBOX_PARSE_HOSTS:
+            if h == p or h.endswith('.' + p):
+                return True
+    for n in _TVBOX_PARSE_NAMES:
+        if n.lower() in f.lower():
+            return True
     return False
 
 def _tvbox_filter_lines(result, drop):
@@ -351,12 +371,19 @@ def _tvbox_filter_item(item, drop):
     parts_url = urls.split('$$$')
     if len(parts_from) != len(parts_url):
         return
-    if _TVBOX_ZY_ENABLED:
+    if _TVBOX_ZY_ENABLED or _TVBOX_PARSE_ENABLED:
         keep = [(f, u) for f, u in zip(parts_from, parts_url)
-                if f not in drop and not _tvbox_is_zy_url(u, f)]
+                if f not in drop
+                and not (_TVBOX_ZY_ENABLED and _tvbox_is_zy_url(u, f))
+                and not (_TVBOX_PARSE_ENABLED and _tvbox_is_parse_url(u, f))]
     else:
         keep = [(f, u) for f, u in zip(parts_from, parts_url) if f not in drop]
-    if not keep or len(keep) == len(parts_from):
+    if not keep:
+        # 全部线路均不可播：严格过滤不保留资源站/需解析线路，置空播放列表。
+        item['vod_play_from'] = ''
+        item['vod_play_url'] = ''
+        return
+    if len(keep) == len(parts_from):
         return
     item['vod_play_from'] = '$$$'.join(f for f, _ in keep)
     item['vod_play_url'] = '$$$'.join(u for _, u in keep)
