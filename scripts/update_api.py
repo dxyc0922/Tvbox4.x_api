@@ -2162,29 +2162,33 @@ FILTER_LISTED_STATUSES = {
 }
 
 
-def build_filtered_sources(results: list[ScriptResult]) -> dict[str, Any]:
-    """汇总被过滤掉的源，供 过滤源.json 使用（不参与生成 接口.json）。"""
-    all_status_counts = Counter(
-        str(result.status) for result in results if result.status != "valid"
-    )
-    items: list[dict[str, Any]] = []
+def build_filtered_sources(
+    config: dict[str, Any],
+    filenames: dict[str, int],
+    base: dict[str, Any],
+    results: list[ScriptResult],
+) -> dict[str, Any]:
+    """生成与 接口.json 同构的过滤源清单。
+
+    顶层字段（wallpaper/lives/doh/rules/ads/hosts/ijk 等）照抄接口配置，
+    sites 里放本轮被规则过滤的源；站点条目沿用 key/name/type/api 格式，
+    并附加 status/category/reason/hosts，成人源再带 verdict/evidence。
+    """
+    sites: list[dict[str, Any]] = []
     for result in results:
         if result.status not in FILTER_LISTED_STATUSES:
             continue
         category = FILTER_CATEGORIES.get(result.status, result.status)
-        item: dict[str, Any] = {
-            "file": result.filename,
-            "name": result.name,
-            "status": result.status,
-            "category": category,
-            "reason": result.error or "",
-            "hosts": result.hosts[:3],
-        }
+        site = build_entry(config, result.filename, filenames.get(result.filename, 0))
+        site["status"] = result.status
+        site["category"] = category
+        site["reason"] = result.error or ""
+        site["hosts"] = result.hosts[:3]
         if result.status == "excluded_adult":
             quality = result.quality or {}
             evidence = quality.get("adult_evidence") or {}
-            item["verdict"] = quality.get("adult_verdict") or "unknown"
-            item["evidence"] = {
+            site["verdict"] = quality.get("adult_verdict") or "unknown"
+            site["evidence"] = {
                 "adult_classes": evidence.get("adult_classes") or [],
                 "hidden_types": evidence.get("hidden_types") or [],
                 "probe_porn": evidence.get("probe_porn", 0),
@@ -2194,37 +2198,23 @@ def build_filtered_sources(results: list[ScriptResult]) -> dict[str, Any]:
                 "search_porn": evidence.get("search_porn") or [],
                 "adult_detail_types": evidence.get("adult_detail_types") or [],
             }
-        items.append(item)
+        sites.append(site)
     priority = {
         name: index for index, name in enumerate(FILTER_CATEGORY_ORDER)
     }
-    items.sort(
-        key=lambda item: (
-            priority.get(item["category"], len(priority)),
-            str(item["name"]),
-            str(item["file"]),
+    sites.sort(
+        key=lambda site: (
+            priority.get(str(site["category"]), len(priority)),
+            str(site["name"]),
+            str(site["key"]),
         )
     )
-    by_category = Counter(str(item["category"]) for item in items)
-    not_listed = sum(
-        count
-        for status, count in all_status_counts.items()
-        if status not in FILTER_LISTED_STATUSES
-    )
-    return {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "note": (
-            "仅列出被内容/质量规则过滤的源；不可达/无 host/非 TVBox 脚本等"
-            "基础设施无效源见 reports/validation-report.json"
-        ),
-        "total_scripts": len(results),
-        "kept": sum(1 for result in results if result.status == "valid"),
-        "filtered": len(items),
-        "not_listed_unreachable": not_listed,
-        "by_status_all": dict(all_status_counts),
-        "by_category": dict(by_category),
-        "sources": items,
-    }
+    # 保持与接口.json 相同的顶层字段和顺序，只替换 sites。
+    data: dict[str, Any] = {}
+    for key, value in base.items():
+        data["sites" if key == "sites" else key] = sites if key == "sites" else value
+    data.setdefault("sites", sites)
+    return data
 
 
 def build_report(
@@ -2811,26 +2801,6 @@ def main(argv: list[str] | None = None) -> int:
         write_json(report_path, report, "\n")
         print(f"校验报告: {report_path}")
 
-    filtered_path = (
-        output.parent / str(config.get("filtered_output") or "过滤源.json")
-    ).resolve()
-    filtered_data = build_filtered_sources(results)
-    if args.dry_run:
-        print(
-            f"dry-run: 未写入 {filtered_path.name}"
-            f"（候选 {filtered_data['filtered']} 个）"
-        )
-    else:
-        write_json(filtered_path, filtered_data, newline)
-        print(f"过滤源清单: {filtered_path}（{filtered_data['filtered']} 个）")
-
-    if not entries:
-        print(
-            "没有任何可用脚本，为避免清空 接口.json，本次不写入。",
-            file=sys.stderr,
-        )
-        return 1
-
     # 同步脚本到本地目录并注入线路过滤（接口指向本地文件）。
     local_spider_dir = str(config.get("local_spider_dir") or "").strip().strip("/")
     pruned: dict[str, dict[str, str]] = {}
@@ -2875,6 +2845,26 @@ def main(argv: list[str] | None = None) -> int:
     new_data["sites"] = preserved + entries
     # 从 jsm.json 同步 hosts/doh/rules/ads/wallpaper/lives 等顶层字段。
     sync_jsm_fields(config, new_data, existing)
+
+    filtered_path = (
+        output.parent / str(config.get("filtered_output") or "过滤源.json")
+    ).resolve()
+    filtered_data = build_filtered_sources(config, filenames, new_data, results)
+    if args.dry_run:
+        print(
+            f"dry-run: 未写入 {filtered_path.name}"
+            f"（候选 {len(filtered_data['sites'])} 个）"
+        )
+    else:
+        write_json(filtered_path, filtered_data, newline)
+        print(f"过滤源清单: {filtered_path}（{len(filtered_data['sites'])} 个）")
+
+    if not entries:
+        print(
+            "没有任何可用脚本，为避免清空 接口.json，本次不写入。",
+            file=sys.stderr,
+        )
+        return 1
 
     if args.dry_run:
         print("dry-run: 未写入 接口.json")

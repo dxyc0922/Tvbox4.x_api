@@ -1,29 +1,11 @@
 {
-    "generated_at": "2026-12-13T11:46:38.975141+00:00",
-    "note": "仅列出被内容/质量规则过滤的源；不可达/无 host/非 TVBox 脚本等基础设施无效源见 reports/validation-report.json",
-    "total_scripts": 771,
-    "kept": 54,
-    "filtered": 88,
-    "not_listed_unreachable": 629,
-    "by_status_all": {
-        "invalid": 564,
-        "excluded_adult": 11,
-        "no_host": 50,
-        "skipped": 15,
-        "resource_station": 45,
-        "parse_required": 28,
-        "duplicate": 4
-    },
-    "by_category": {
-        "成人内容": 11,
-        "资源站聚合": 45,
-        "需解析/无可用线路": 28,
-        "重复脚本": 4
-    },
-    "sources": [
+    "wallpaper": "https://深色壁纸.xxooo.cf/",
+    "sites": [
         {
-            "file": "1234影视.py",
+            "key": "wzxxcz_65d382ea81e6",
             "name": "1234影视",
+            "type": 3,
+            "api": "./脚本/1234影视.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 每晚与隔壁男人怀孕性爱",
@@ -45,8 +27,10 @@
             }
         },
         {
-            "file": "VFsijilaopian.py",
+            "key": "wzxxcz_6516bf6e388c",
             "name": "VFsijilaopian",
+            "type": 3,
+            "api": "./脚本/VFsijilaopian.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: Retro XXX Movie、American Retro、Color Climax、Vintage Danish Porn、Classic Italian Porn",
@@ -72,8 +56,10 @@
             }
         },
         {
-            "file": "lovekoala.py",
+            "key": "wzxxcz_60d1719edad5",
             "name": "lovekoala",
+            "type": 3,
+            "api": "./脚本/lovekoala.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: AV女优列表、AV女优分类、AV短视频、AI色情图片、AV女优更新",
@@ -99,8 +85,10 @@
             }
         },
         {
-            "file": "owoav.py",
+            "key": "wzxxcz_cf62ff1524d5",
             "name": "owoav",
+            "type": 3,
+            "api": "./脚本/owoav.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 纯色情源（成人分类/探针色情片占比高）",
@@ -124,8 +112,10 @@
             }
         },
         {
-            "file": "xhamster.py",
+            "key": "wzxxcz_20199e825536",
             "name": "xhamster",
+            "type": 3,
+            "api": "./脚本/xhamster.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 熟女老师Sara Jay",
@@ -148,8 +138,10 @@
             }
         },
         {
-            "file": "四级老片.py",
+            "key": "wzxxcz_7e26c1c3ed88",
             "name": "四级老片",
+            "type": 3,
+            "api": "./脚本/四级老片.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: Color Climax、Vintage Danish Porn、American Retro、Retro XXX Movie、Classic Italian Porn",
@@ -175,8 +167,10 @@
             }
         },
         {
-            "file": "暗黑蜜桃.py",
+            "key": "wzxxcz_157b510f395d",
             "name": "暗黑蜜桃",
+            "type": 3,
+            "api": "./脚本/暗黑蜜桃.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 黑料",
@@ -198,8 +192,10 @@
             }
         },
         {
-            "file": "汤头条.py",
+            "key": "wzxxcz_39115710763c",
             "name": "汤头条",
+            "type": 3,
+            "api": "./脚本/汤头条.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 麻豆传媒-旷课意淫女教师、家访调教淫乱",
@@ -226,8 +222,10 @@
             }
         },
         {
-            "file": "瓜子APP.py",
+            "key": "wzxxcz_b693d06148a6",
             "name": "瓜子APP",
+            "type": 3,
+            "api": "./脚本/瓜子APP.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 寂寞性感女教师",
@@ -251,8 +249,10 @@
             }
         },
         {
-            "file": "瓜子APP(关梯).py",
+            "key": "wzxxcz_ad265777d29f",
             "name": "瓜子APP(关梯)",
+            "type": 3,
+            "api": "./脚本/瓜子APP(关梯).py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 寂寞性感女教师",
@@ -274,8 +274,10 @@
             }
         },
         {
-            "file": "瓜子影视.py",
+            "key": "wzxxcz_90ef51f115d8",
             "name": "瓜子影视",
+            "type": 3,
+            "api": "./脚本/瓜子影视.py",
             "status": "excluded_adult",
             "category": "成人内容",
             "reason": "成人内容: 寂寞性感女教师",
@@ -299,8 +301,10 @@
             }
         },
         {
-            "file": "综/47电影天堂.py",
+            "key": "wzxxcz_1987576946d5",
             "name": "47电影天堂",
+            "type": 3,
+            "api": "./脚本/综/47电影天堂.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：VIP线路一 (bfzym3u8)）",
@@ -310,8 +314,10 @@
             ]
         },
         {
-            "file": "APP影院1.py",
+            "key": "wzxxcz_a32b734f094a",
             "name": "APP影院1",
+            "type": 3,
+            "api": "./脚本/APP影院1.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（5/5 条声明线路全是资源站：无尽云播、闪电播放、心浪云播、光速云播）",
@@ -320,8 +326,10 @@
             ]
         },
         {
-            "file": "Gimy劇迷.py",
+            "key": "wzxxcz_5be0d200eb85",
             "name": "Gimy劇迷",
+            "type": 3,
+            "api": "./脚本/Gimy劇迷.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（4/17 条声明线路全是资源站：DYun、DTYun、GYun、NYun）",
@@ -330,8 +338,10 @@
             ]
         },
         {
-            "file": "VIP兔.py",
+            "key": "wzxxcz_254e28944b8d",
             "name": "VIP兔",
+            "type": 3,
+            "api": "./脚本/VIP兔.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：西瓜）",
@@ -340,8 +350,10 @@
             ]
         },
         {
-            "file": "ZIP0影视.py",
+            "key": "wzxxcz_b5503e1a86e1",
             "name": "ZIP0影视",
+            "type": 3,
+            "api": "./脚本/ZIP0影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：暴风）",
@@ -350,8 +362,10 @@
             ]
         },
         {
-            "file": "vidhub.py",
+            "key": "wzxxcz_7eb950e5e300",
             "name": "vidhub",
+            "type": 3,
+            "api": "./脚本/vidhub.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：主选三、主选四、备选一）",
@@ -360,8 +374,10 @@
             ]
         },
         {
-            "file": "一起看.py",
+            "key": "wzxxcz_f57b48c23802",
             "name": "一起看",
+            "type": 3,
+            "api": "./脚本/一起看.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（18/18 条声明线路全是资源站：WJ、BF、SN）",
@@ -370,8 +386,10 @@
             ]
         },
         {
-            "file": "不卡影视.py",
+            "key": "wzxxcz_1160fb4e6b2f",
             "name": "不卡影视",
+            "type": 3,
+            "api": "./脚本/不卡影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：buka、yun）",
@@ -380,8 +398,10 @@
             ]
         },
         {
-            "file": "云朵视频.py",
+            "key": "wzxxcz_8e9379b26b1a",
             "name": "云朵视频",
+            "type": 3,
+            "api": "./脚本/云朵视频.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（4/5 条声明线路全是资源站：线路1、线路2、线路3、线路5）",
@@ -390,8 +410,10 @@
             ]
         },
         {
-            "file": "共和国动漫.py",
+            "key": "wzxxcz_569f3b5ad567",
             "name": "共和国动漫",
+            "type": 3,
+            "api": "./脚本/共和国动漫.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：ghgyun、dmyun）",
@@ -400,8 +422,10 @@
             ]
         },
         {
-            "file": "华视界.py",
+            "key": "wzxxcz_71f3f8027f38",
             "name": "华视界",
+            "type": 3,
+            "api": "./脚本/华视界.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：R线路）",
@@ -410,8 +434,10 @@
             ]
         },
         {
-            "file": "南瓜影视.py",
+            "key": "wzxxcz_95d5765ca0e4",
             "name": "南瓜影视",
+            "type": 3,
+            "api": "./脚本/南瓜影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：西瓜、天堂、非凡）",
@@ -420,8 +446,10 @@
             ]
         },
         {
-            "file": "厂长影视.py",
+            "key": "wzxxcz_2a26af9d3da0",
             "name": "厂长影视",
+            "type": 3,
+            "api": "./脚本/厂长影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（4/4 条声明线路全是资源站：VIP11高清云播、VIP17高清云播、VIP23高清云播、VIP9高清云播）",
@@ -430,8 +458,10 @@
             ]
         },
         {
-            "file": "古装AI.py",
+            "key": "wzxxcz_58e138d87c84",
             "name": "古装AI",
+            "type": 3,
+            "api": "./脚本/古装AI.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：番茄资源）",
@@ -440,8 +470,10 @@
             ]
         },
         {
-            "file": "咸鱼影视.py",
+            "key": "wzxxcz_2b79c02cc400",
             "name": "咸鱼影视",
+            "type": 3,
+            "api": "./脚本/咸鱼影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：modum3u8、ikm3u8）",
@@ -450,8 +482,10 @@
             ]
         },
         {
-            "file": "大米星球.py",
+            "key": "wzxxcz_d978103187ac",
             "name": "大米星球",
+            "type": 3,
+            "api": "./脚本/大米星球.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：超清线路2、超清线路1）",
@@ -461,8 +495,10 @@
             ]
         },
         {
-            "file": "奇优影院.py",
+            "key": "wzxxcz_b91c700aaf47",
             "name": "奇优影院",
+            "type": 3,
+            "api": "./脚本/奇优影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（4/6 条声明线路全是资源站：闪电、红牛、无尽、八戒）",
@@ -471,8 +507,10 @@
             ]
         },
         {
-            "file": "综/开端.py",
+            "key": "wzxxcz_6476c4d03210",
             "name": "开端",
+            "type": 3,
+            "api": "./脚本/综/开端.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：360zy）",
@@ -481,8 +519,10 @@
             ]
         },
         {
-            "file": "开端影视.py",
+            "key": "wzxxcz_a7e07c2876fc",
             "name": "开端影视",
+            "type": 3,
+            "api": "./脚本/开端影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：360zy）",
@@ -491,8 +531,10 @@
             ]
         },
         {
-            "file": "扁豆影院.py",
+            "key": "wzxxcz_de49a1da6f42",
             "name": "扁豆影院",
+            "type": 3,
+            "api": "./脚本/扁豆影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -501,8 +543,10 @@
             ]
         },
         {
-            "file": "星空影视.py",
+            "key": "wzxxcz_75ec9101bf3e",
             "name": "星空影视",
+            "type": 3,
+            "api": "./脚本/星空影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -511,8 +555,10 @@
             ]
         },
         {
-            "file": "暮色影院.py",
+            "key": "wzxxcz_73d24e740924",
             "name": "暮色影院",
+            "type": 3,
+            "api": "./脚本/暮色影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：在线高清、备用线路）",
@@ -521,8 +567,10 @@
             ]
         },
         {
-            "file": "未来影院.py",
+            "key": "wzxxcz_50f437a4579f",
             "name": "未来影院",
+            "type": 3,
+            "api": "./脚本/未来影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：秒播资源）",
@@ -531,8 +579,10 @@
             ]
         },
         {
-            "file": "果果短剧.py",
+            "key": "wzxxcz_c4154ec010de",
             "name": "果果短剧",
+            "type": 3,
+            "api": "./脚本/果果短剧.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（4/6 条声明线路全是资源站：魔都线路、暴风线路、非凡线路、天堂线路）",
@@ -541,8 +591,10 @@
             ]
         },
         {
-            "file": "枫叶影院1.py",
+            "key": "wzxxcz_28c2094abf60",
             "name": "枫叶影院1",
+            "type": 3,
+            "api": "./脚本/枫叶影院1.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：DD线路、RY线路、LZ线路）",
@@ -551,8 +603,10 @@
             ]
         },
         {
-            "file": "滴答影院.py",
+            "key": "wzxxcz_f90bb21f7693",
             "name": "滴答影院",
+            "type": 3,
+            "api": "./脚本/滴答影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：量子高清）",
@@ -561,8 +615,10 @@
             ]
         },
         {
-            "file": "看剧ai1.py",
+            "key": "wzxxcz_518a5850f2f6",
             "name": "看剧ai1",
+            "type": 3,
+            "api": "./脚本/看剧ai1.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（10/10 条声明线路全是资源站：1080P-官方Z、1080P-官方S、1080P-官方R、1080P-官方D）",
@@ -571,8 +627,10 @@
             ]
         },
         {
-            "file": "看戏影视.py",
+            "key": "wzxxcz_8d93ec888aa7",
             "name": "看戏影视",
+            "type": 3,
+            "api": "./脚本/看戏影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：天堂云、量子云）",
@@ -581,8 +639,10 @@
             ]
         },
         {
-            "file": "网飞猫影视.py",
+            "key": "wzxxcz_05219ac4d184",
             "name": "网飞猫影视",
+            "type": 3,
+            "api": "./脚本/网飞猫影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、快播资源）",
@@ -591,8 +651,10 @@
             ]
         },
         {
-            "file": "蜗牛影院.py",
+            "key": "wzxxcz_9f607ad5ace4",
             "name": "蜗牛影院",
+            "type": 3,
+            "api": "./脚本/蜗牛影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：蜗牛资源）",
@@ -601,8 +663,10 @@
             ]
         },
         {
-            "file": "蝶卡影视.py",
+            "key": "wzxxcz_7807886225cc",
             "name": "蝶卡影视",
+            "type": 3,
+            "api": "./脚本/蝶卡影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：1080资源）",
@@ -611,8 +675,10 @@
             ]
         },
         {
-            "file": "西瓜短剧.py",
+            "key": "wzxxcz_0d943d60c89d",
             "name": "西瓜短剧",
+            "type": 3,
+            "api": "./脚本/西瓜短剧.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：西瓜短剧·直连v4、西瓜短剧·代理v4、西瓜短剧·原链v4）",
@@ -621,8 +687,10 @@
             ]
         },
         {
-            "file": "达达兔影视.py",
+            "key": "wzxxcz_9623f899f6d6",
             "name": "达达兔影视",
+            "type": 3,
+            "api": "./脚本/达达兔影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -631,8 +699,10 @@
             ]
         },
         {
-            "file": "达达兔影院.py",
+            "key": "wzxxcz_7d6c4ed4f63c",
             "name": "达达兔影院",
+            "type": 3,
+            "api": "./脚本/达达兔影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：国内线路）",
@@ -641,8 +711,10 @@
             ]
         },
         {
-            "file": "迷你影视.py",
+            "key": "wzxxcz_26e1293751af",
             "name": "迷你影视",
+            "type": 3,
+            "api": "./脚本/迷你影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：YZ线路、LZ线路、ZD线路）",
@@ -651,8 +723,10 @@
             ]
         },
         {
-            "file": "追剧猫.py",
+            "key": "wzxxcz_0e41f8766e95",
             "name": "追剧猫",
+            "type": 3,
+            "api": "./脚本/追剧猫.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：电影天堂、量子资源）",
@@ -663,8 +737,10 @@
             ]
         },
         {
-            "file": "追剧达人.py",
+            "key": "wzxxcz_6cdd06cd7473",
             "name": "追剧达人",
+            "type": 3,
+            "api": "./脚本/追剧达人.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：专线·红牛、专线·魔都、专线·宇宙）",
@@ -675,8 +751,10 @@
             ]
         },
         {
-            "file": "追影猫.py",
+            "key": "wzxxcz_6fcb4bc3d31c",
             "name": "追影猫",
+            "type": 3,
+            "api": "./脚本/追影猫.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、快播资源）",
@@ -685,8 +763,10 @@
             ]
         },
         {
-            "file": "韩国电影网.py",
+            "key": "wzxxcz_9155d079e07c",
             "name": "韩国电影网",
+            "type": 3,
+            "api": "./脚本/韩国电影网.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -695,8 +775,10 @@
             ]
         },
         {
-            "file": "风月影院.py",
+            "key": "wzxxcz_cf3a2ba03208",
             "name": "风月影院",
+            "type": 3,
+            "api": "./脚本/风月影院.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -705,8 +787,10 @@
             ]
         },
         {
-            "file": "飞快TV.py",
+            "key": "wzxxcz_12bb37d126ba",
             "name": "飞快TV",
+            "type": 3,
+            "api": "./脚本/飞快TV.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（5/5 条声明线路全是资源站：无广告0、无广告2、无广告5、最大在线）",
@@ -715,8 +799,10 @@
             ]
         },
         {
-            "file": "饭团.py",
+            "key": "wzxxcz_22a45b5d5116",
             "name": "饭团",
+            "type": 3,
+            "api": "./脚本/饭团.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：线路W、高清线路、线路G）",
@@ -725,8 +811,10 @@
             ]
         },
         {
-            "file": "饭团影视.py",
+            "key": "wzxxcz_4c988fd8bcce",
             "name": "饭团影视",
+            "type": 3,
+            "api": "./脚本/饭团影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（3/3 条声明线路全是资源站：线路W、高清线路、线路G）",
@@ -735,8 +823,10 @@
             ]
         },
         {
-            "file": "首映网.py",
+            "key": "wzxxcz_a044207dc927",
             "name": "首映网",
+            "type": 3,
+            "api": "./脚本/首映网.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
@@ -745,8 +835,10 @@
             ]
         },
         {
-            "file": "麻花影视.py",
+            "key": "wzxxcz_c5e1234c063f",
             "name": "麻花影视",
+            "type": 3,
+            "api": "./脚本/麻花影视.py",
             "status": "resource_station",
             "category": "资源站聚合",
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、高清资源）",
@@ -755,8 +847,10 @@
             ]
         },
         {
-            "file": "hipy/cntv央视.py",
+            "key": "wzxxcz_37cd4b0f2ea9",
             "name": "cntv央视",
+            "type": 3,
+            "api": "./脚本/hipy/cntv央视.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -767,8 +861,10 @@
             ]
         },
         {
-            "file": "old/py_kunyu77.py",
+            "key": "wzxxcz_f2ca51600779",
             "name": "py_kunyu77",
+            "type": 3,
+            "api": "./脚本/old/py_kunyu77.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
@@ -778,8 +874,10 @@
             ]
         },
         {
-            "file": "py_腾.py",
+            "key": "wzxxcz_1824515bcccb",
             "name": "py_腾",
+            "type": 3,
+            "api": "./脚本/py_腾.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
@@ -788,8 +886,10 @@
             ]
         },
         {
-            "file": "一起影视.py",
+            "key": "wzxxcz_9f92e2951814",
             "name": "一起影视",
+            "type": 3,
+            "api": "./脚本/一起影视.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
@@ -798,8 +898,10 @@
             ]
         },
         {
-            "file": "official/优.py",
+            "key": "wzxxcz_f53afe1a6eb7",
             "name": "优",
+            "type": 3,
+            "api": "./脚本/official/优.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -808,8 +910,10 @@
             ]
         },
         {
-            "file": "优酷视频.py",
+            "key": "wzxxcz_79215b5c6c44",
             "name": "优酷视频",
+            "type": 3,
+            "api": "./脚本/优酷视频.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -818,8 +922,10 @@
             ]
         },
         {
-            "file": "分享者全看.py",
+            "key": "wzxxcz_164c10cdd115",
             "name": "分享者全看",
+            "type": 3,
+            "api": "./脚本/分享者全看.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
@@ -828,8 +934,10 @@
             ]
         },
         {
-            "file": "分享者未来.py",
+            "key": "wzxxcz_d61c16281673",
             "name": "分享者未来",
+            "type": 3,
+            "api": "./脚本/分享者未来.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -839,8 +947,10 @@
             ]
         },
         {
-            "file": "分享者牛牛.py",
+            "key": "wzxxcz_b9d3bc909f53",
             "name": "分享者牛牛",
+            "type": 3,
+            "api": "./脚本/分享者牛牛.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -851,8 +961,10 @@
             ]
         },
         {
-            "file": "分享者酷客.py",
+            "key": "wzxxcz_149398b2a5c5",
             "name": "分享者酷客",
+            "type": 3,
+            "api": "./脚本/分享者酷客.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 优酷视频、奇异视频",
@@ -861,8 +973,10 @@
             ]
         },
         {
-            "file": "剧踪影院.py",
+            "key": "wzxxcz_d2202f6724fb",
             "name": "剧踪影院",
+            "type": 3,
+            "api": "./脚本/剧踪影院.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
@@ -873,8 +987,10 @@
             ]
         },
         {
-            "file": "千千影视.py",
+            "key": "wzxxcz_b3ca09b39432",
             "name": "千千影视",
+            "type": 3,
+            "api": "./脚本/千千影视.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: BF线路、FF线路、JS线路、LZ线路、MY线路、腾讯",
@@ -883,8 +999,10 @@
             ]
         },
         {
-            "file": "嘀嗒影视.py",
+            "key": "wzxxcz_0113337e94c2",
             "name": "嘀嗒影视",
+            "type": 3,
+            "api": "./脚本/嘀嗒影视.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
@@ -893,8 +1011,10 @@
             ]
         },
         {
-            "file": "小蜜蜂.py",
+            "key": "wzxxcz_34122022127b",
             "name": "小蜜蜂",
+            "type": 3,
+            "api": "./脚本/小蜜蜂.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 普通线路一、腾讯官方线路、自建线路",
@@ -903,8 +1023,10 @@
             ]
         },
         {
-            "file": "小霸王(1).py",
+            "key": "wzxxcz_3aff375e554a",
             "name": "小霸王(1)",
+            "type": 3,
+            "api": "./脚本/小霸王(1).py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -913,8 +1035,10 @@
             ]
         },
         {
-            "file": "悦听吧.py",
+            "key": "wzxxcz_0753afca4a6c",
             "name": "悦听吧",
+            "type": 3,
+            "api": "./脚本/悦听吧.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -923,8 +1047,10 @@
             ]
         },
         {
-            "file": "美剧侠.py",
+            "key": "wzxxcz_50309bd7a97a",
             "name": "美剧侠",
+            "type": 3,
+            "api": "./脚本/美剧侠.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 超清m、超清y",
@@ -933,8 +1059,10 @@
             ]
         },
         {
-            "file": "official/腾.py",
+            "key": "wzxxcz_4fe0ed25f711",
             "name": "腾",
+            "type": 3,
+            "api": "./脚本/official/腾.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
@@ -943,8 +1071,10 @@
             ]
         },
         {
-            "file": "腾爱优芒B.py",
+            "key": "wzxxcz_d64f7db147d1",
             "name": "腾爱优芒B",
+            "type": 3,
+            "api": "./脚本/腾爱优芒B.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -953,8 +1083,10 @@
             ]
         },
         {
-            "file": "腾讯4K.py",
+            "key": "wzxxcz_1949d4788755",
             "name": "腾讯4K",
+            "type": 3,
+            "api": "./脚本/腾讯4K.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -963,8 +1095,10 @@
             ]
         },
         {
-            "file": "腾讯视频.py",
+            "key": "wzxxcz_c08bcfe6048c",
             "name": "腾讯视频",
+            "type": 3,
+            "api": "./脚本/腾讯视频.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
@@ -973,8 +1107,10 @@
             ]
         },
         {
-            "file": "official/芒.py",
+            "key": "wzxxcz_4b7cc329bd66",
             "name": "芒",
+            "type": 3,
+            "api": "./脚本/official/芒.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -983,8 +1119,10 @@
             ]
         },
         {
-            "file": "芒果TV.py",
+            "key": "wzxxcz_e3e5e6fed198",
             "name": "芒果TV",
+            "type": 3,
+            "api": "./脚本/芒果TV.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -993,8 +1131,10 @@
             ]
         },
         {
-            "file": "芒果视频.py",
+            "key": "wzxxcz_81887e078d4a",
             "name": "芒果视频",
+            "type": 3,
+            "api": "./脚本/芒果视频.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -1003,8 +1143,10 @@
             ]
         },
         {
-            "file": "荐片.py",
+            "key": "wzxxcz_12096a5d60c4",
             "name": "荐片",
+            "type": 3,
+            "api": "./脚本/荐片.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
@@ -1013,8 +1155,10 @@
             ]
         },
         {
-            "file": "蓝光资源.py",
+            "key": "wzxxcz_ea74b7a997bf",
             "name": "蓝光资源",
+            "type": 3,
+            "api": "./脚本/蓝光资源.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -1023,8 +1167,10 @@
             ]
         },
         {
-            "file": "蛙视界.py",
+            "key": "wzxxcz_a4e5bf327685",
             "name": "蛙视界",
+            "type": 3,
+            "api": "./脚本/蛙视界.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
@@ -1033,8 +1179,10 @@
             ]
         },
         {
-            "file": "酷影聚.py",
+            "key": "wzxxcz_1720dcd5a425",
             "name": "酷影聚",
+            "type": 3,
+            "api": "./脚本/酷影聚.py",
             "status": "parse_required",
             "category": "需解析/无可用线路",
             "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: qiyi、qq、youku",
@@ -1043,8 +1191,10 @@
             ]
         },
         {
-            "file": "小橙子音乐.py",
+            "key": "wzxxcz_c73ff6adb255",
             "name": "小橙子音乐",
+            "type": 3,
+            "api": "./脚本/小橙子音乐.py",
             "status": "duplicate",
             "category": "重复脚本",
             "reason": "与 酷我音乐.py 代码内容相同",
@@ -1053,8 +1203,10 @@
             ]
         },
         {
-            "file": "综/毒蛇.py",
+            "key": "wzxxcz_bd19e795495f",
             "name": "毒蛇",
+            "type": 3,
+            "api": "./脚本/综/毒蛇.py",
             "status": "duplicate",
             "category": "重复脚本",
             "reason": "与 毒舌影视.py 代码内容相同",
@@ -1063,8 +1215,10 @@
             ]
         },
         {
-            "file": "河豚1.py",
+            "key": "wzxxcz_d57830bd980b",
             "name": "河豚1",
+            "type": 3,
+            "api": "./脚本/河豚1.py",
             "status": "duplicate",
             "category": "重复脚本",
             "reason": "与 河豚.py 代码内容相同",
@@ -1073,13 +1227,610 @@
             ]
         },
         {
-            "file": "热播APP.py",
+            "key": "wzxxcz_113da570f776",
             "name": "热播APP",
+            "type": 3,
+            "api": "./脚本/热播APP.py",
             "status": "duplicate",
             "category": "重复脚本",
             "reason": "与 热播.py 代码内容相同",
             "hosts": [
                 "http://v.rbotv.cn"
+            ]
+        }
+    ],
+    "lives": [
+        {
+            "name": "广东IPTV",
+            "url": "./广东IPTV组播.txt",
+            "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}"
+        }
+    ],
+    "doh": [
+        {
+            "name": "Google",
+            "url": "https://dns.google/dns-query",
+            "ips": [
+                "8.8.4.4",
+                "8.8.8.8"
+            ]
+        },
+        {
+            "name": "Cloudflare",
+            "url": "https://cloudflare-dns.com/dns-query",
+            "ips": [
+                "1.1.1.1",
+                "1.0.0.1",
+                "2606:4700:4700::1111",
+                "2606:4700:4700::1001"
+            ]
+        },
+        {
+            "name": "AdGuard",
+            "url": "https://dns.adguard.com/dns-query",
+            "ips": [
+                "94.140.14.140",
+                "94.140.14.141"
+            ]
+        },
+        {
+            "name": "DNSWatch",
+            "url": "https://resolver2.dns.watch/dns-query",
+            "ips": [
+                "84.200.69.80",
+                "84.200.70.40"
+            ]
+        },
+        {
+            "name": "Quad9",
+            "url": "https://dns.quad9.net/dns-query",
+            "ips": [
+                "9.9.9.9",
+                "149.112.112.112"
+            ]
+        }
+    ],
+    "rules": [
+        {
+            "name": "proxy",
+            "hosts": [
+                "mypikpak.com",
+                ".*workers.dev",
+                "www.cilixiong.com",
+                "*.t4tv.hz.cz",
+                "kuba222.com",
+                "mp4us.com",
+                "dydhhy.com",
+                "magicalsearch.top",
+                "api123.adys.app",
+                "raw.githubusercontent.com",
+                "googlevideo.com",
+                "cdn.v82u1l.com",
+                "cdn.iz8qkg.com",
+                "cdn.kin6c1.com",
+                "c.biggggg.com",
+                "c.olddddd.com",
+                "haiwaikan.com",
+                "www.histar.tv",
+                "youtube.com",
+                "uhibo.com",
+                ".*boku.*",
+                ".*nivod.*",
+                ".*ulivetv.*"
+            ]
+        },
+        {
+            "name": "磁力廣告",
+            "hosts": [
+                "magnet"
+            ],
+            "regex": [
+                "更多",
+                "社區",
+                "xuu",
+                "最新",
+                "最新",
+                "直播",
+                "更新",
+                "社区",
+                "有趣",
+                "有趣",
+                "英皇体育",
+                "全中文AV在线",
+                "澳门皇冠赌场",
+                "哥哥快来",
+                "美女荷官",
+                "裸聊",
+                "新片首发",
+                "UUE29"
+            ]
+        },
+        {
+            "name": "海外看",
+            "hosts": [
+                "haiwaikan"
+            ],
+            "regex": [
+                "8.16",
+                "8.1748",
+                "10.0099",
+                "10.3333",
+                "10.85",
+                "12.33",
+                "16.0599"
+            ]
+        },
+        {
+            "name": "索尼",
+            "hosts": [
+                "suonizy"
+            ],
+            "regex": [
+                "15.1666",
+                "15.2666"
+            ]
+        },
+        {
+            "name": "星星",
+            "hosts": [
+                "aws.ulivetv.net"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:8,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "量子广告",
+            "hosts": [
+                "vip.lz*",
+                "hd.lz*",
+                ".cdnlz",
+                ".cdnlz*",
+                "lzcdn*",
+                "v.lzcdn*"
+            ],
+            "regex": [
+                "#EXTINF.*?\\s+[a-z0-9]{18,}\\.ts",
+                "[a-z0-9]{18,}\\.ts\\s+",
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF.*?\\s+[a-z0-9]{18,}\\.ts[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "非凡广告",
+            "hosts": [
+                "vip.ffzy",
+                "hd.ffzy",
+                ".ffzy*",
+                "super.ffzy",
+                "super.ffzy*",
+                "svipsvip.ffzy",
+                "*.ffzy*"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY(?:\n.*?){8}\n#EXT-X-DISCONTINUITY",
+                "#EXT-X-DISCONTINUITY(?:\n(?!#EXT-X-DISCONTINUITY).*){10}\n#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "qihubf",
+            "hosts": [
+                "qihubf"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:2,[\\s\\S]*?#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=AES-128",
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:2,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "快看广告",
+            "hosts": [
+                "kuaikan"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:.*?,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "U酷资源广告",
+            "hosts": [
+                "ukzy"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:.*?,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "ikun资源",
+            "hosts": [
+                "bfikuncdn"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:.*?,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "卧龙影视资源",
+            "hosts": [
+                "cdn.wl*"
+            ],
+            "regex": [
+                "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:.*?,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+            ]
+        },
+        {
+            "name": "暴风广告",
+            "hosts": [
+                "bfzy",
+                "bfbfvip",
+                "bfengbf",
+                "baofeng",
+                "fengbao"
+            ],
+            "regex": [
+                "#EXTINF.*?\\s+.*?adjump.*?\\.ts\\s+"
+            ]
+        },
+        {
+            "name": "火山嗅探",
+            "hosts": [
+                "huoshan.com"
+            ],
+            "regex": [
+                "item_id="
+            ]
+        },
+        {
+            "name": "抖音嗅探",
+            "hosts": [
+                "douyin.com"
+            ],
+            "regex": [
+                "is_play_url="
+            ]
+        },
+        {
+            "name": "農民嗅探",
+            "hosts": [
+                "toutiaovod.com"
+            ],
+            "regex": [
+                "video/tos/cn"
+            ]
+        },
+        {
+            "name": "七新嗅探",
+            "hosts": [
+                "api.52wyb.com"
+            ],
+            "regex": [
+                "m3u8?pt=m3u8"
+            ]
+        },
+        {
+            "name": "夜市點擊",
+            "hosts": [
+                "yeslivetv.com"
+            ],
+            "script": [
+                "document.getElementsByClassName('vjs-big-play-button')[0].click()"
+            ]
+        },
+        {
+            "name": "毛驢點擊",
+            "hosts": [
+                "www.maolvys.com"
+            ],
+            "script": [
+                "document.getElementsByClassName('swal-buttonswal-button--confirm')[0].click()"
+            ]
+        }
+    ],
+    "ads": [
+        "mimg.0c1q0l.cn",
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "mc.usihnbcq.cn",
+        "mg.g1mm3d.cn",
+        "mscs.svaeuzh.cn",
+        "cnzz.hhttm.top",
+        "tp.vinuxhome.com",
+        "cnzz.mmstat.com",
+        "www.baihuillq.com",
+        "s23.cnzz.com",
+        "z3.cnzz.com",
+        "c.cnzz.com",
+        "stj.v1vo.top",
+        "z12.cnzz.com",
+        "img.mosflower.cn",
+        "tips.gamevvip.com",
+        "ehwe.yhdtns.com",
+        "xdn.cqqc3.com",
+        "www.jixunkyy.cn",
+        "sp.chemacid.cn",
+        "hm.baidu.com",
+        "s9.cnzz.com",
+        "z6.cnzz.com",
+        "um.cavuc.com",
+        "mav.mavuz.com",
+        "wofwk.aoidf3.com",
+        "z5.cnzz.com",
+        "xc.hubeijieshikj.cn",
+        "tj.tianwenhu.com",
+        "xg.gars57.cn",
+        "k.jinxiuzhilv.com",
+        "cdn.bootcss.com",
+        "ppl.xunzhuo123.com",
+        "xomk.jiangjunmh.top",
+        "img.xunzhuo123.com",
+        "z1.cnzz.com",
+        "s13.cnzz.com",
+        "xg.huataisangao.cn",
+        "z7.cnzz.com",
+        "xg.huataisangao.cn",
+        "z2.cnzz.com",
+        "s96.cnzz.com",
+        "q11.cnzz.com",
+        "thy.dacedsfa.cn",
+        "xg.whsbpw.cn",
+        "s19.cnzz.com",
+        "z8.cnzz.com",
+        "s4.cnzz.com",
+        "f5w.as12df.top",
+        "ae01.alicdn.com",
+        "www.92424.cn",
+        "k.wudejia.com",
+        "vivovip.mmszxc.top",
+        "qiu.xixiqiu.com",
+        "cdnjs.hnfenxun.com",
+        "cms.qdwght.com",
+        "iqiyi.hbuioo.com",
+        "vip.ffzyad.com",
+        "wan.51img1.com",
+        "https://lf1-cdn-tos.bytegoofy.com/obj/tos-cn-i-dy/455ccf9e8ae744378118e4bd289288dd",
+        "mimg.0c1q0l.cn",
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "mc.usihnbcq.cn",
+        "mg.g1mm3d.cn",
+        "mscs.svaeuzh.cn",
+        "cnzz.hhttm.top",
+        "tp.vinuxhome.com",
+        "cnzz.mmstat.com",
+        "www.baihuillq.com",
+        "s23.cnzz.com",
+        "z3.cnzz.com",
+        "c.cnzz.com",
+        "stj.v1vo.top",
+        "z12.cnzz.com",
+        "img.mosflower.cn",
+        "tips.gamevvip.com",
+        "ehwe.yhdtns.com",
+        "xdn.cqqc3.com",
+        "www.jixunkyy.cn",
+        "sp.chemacid.cn",
+        "hm.baidu.com",
+        "s9.cnzz.com",
+        "z6.cnzz.com",
+        "um.cavuc.com",
+        "mav.mavuz.com",
+        "wofwk.aoidf3.com",
+        "z5.cnzz.com",
+        "xc.hubeijieshikj.cn",
+        "tj.tianwenhu.com",
+        "xg.gars57.cn",
+        "k.jinxiuzhilv.com",
+        "cdn.bootcss.com",
+        "ppl.xunzhuo123.com",
+        "xomk.jiangjunmh.top",
+        "img.xunzhuo123.com",
+        "z1.cnzz.com",
+        "s13.cnzz.com",
+        "xg.huataisangao.cn",
+        "z7.cnzz.com",
+        "xg.huataisangao.cn",
+        "z2.cnzz.com",
+        "s96.cnzz.com",
+        "q11.cnzz.com",
+        "thy.dacedsfa.cn",
+        "xg.whsbpw.cn",
+        "s19.cnzz.com",
+        "z8.cnzz.com",
+        "s4.cnzz.com",
+        "f5w.as12df.top",
+        "ae01.alicdn.com",
+        "www.92424.cn",
+        "k.wudejia.com",
+        "vivovip.mmszxc.top",
+        "qiu.xixiqiu.com",
+        "cdnjs.hnfenxun.com",
+        "cms.qdwght.com"
+    ],
+    "hosts": [
+        "cache.ott.ystenlive.itv.cmvideo.cn=base-v4-free-mghy.e.cdn.chinamobile.com",
+        "cache.ott.bestlive.itv.cmvideo.cn=base-v4-free-mghy.e.cdn.chinamobile.com",
+        "cache.ott.wasulive.itv.cmvideo.cn=base-v4-free-mghy.e.cdn.chinamobile.com",
+        "cache.ott.fifalive.itv.cmvideo.cn=base-v4-free-mghy.e.cdn.chinamobile.com",
+        "cache.ott.hnbblive.itv.cmvideo.cn=base-v4-free-mghy.e.cdn.chinamobile.com"
+    ],
+    "ijk": [
+        {
+            "group": "硬解码",
+            "options": [
+                {
+                    "name": "opensles",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "framedrop",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "soundtouch",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "start-on-prepared",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "http-detect-range-support",
+                    "category": 1,
+                    "value": "0"
+                },
+                {
+                    "name": "fflags",
+                    "category": 1,
+                    "value": "fastseek"
+                },
+                {
+                    "name": "skip_loop_filter",
+                    "category": 2,
+                    "value": "48"
+                },
+                {
+                    "name": "threads",
+                    "category": 2,
+                    "value": "2"
+                },
+                {
+                    "name": "reconnect",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "enable-accurate-seek",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec-all-videos",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec-auto-rotate",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec-handle-resolution-change",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec-hevc",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "max-buffer-size",
+                    "category": 4,
+                    "value": "15728640"
+                },
+                {
+                    "name": "dns_cache_timeout",
+                    "category": 1,
+                    "value": "600000000"
+                }
+            ]
+        },
+        {
+            "group": "软解码",
+            "options": [
+                {
+                    "name": "opensles",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "framedrop",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "soundtouch",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "start-on-prepared",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "http-detect-range-support",
+                    "category": 1,
+                    "value": "0"
+                },
+                {
+                    "name": "fflags",
+                    "category": 1,
+                    "value": "fastseek"
+                },
+                {
+                    "name": "skip_loop_filter",
+                    "category": 2,
+                    "value": "48"
+                },
+                {
+                    "name": "threads",
+                    "category": 2,
+                    "value": "2"
+                },
+                {
+                    "name": "reconnect",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "enable-accurate-seek",
+                    "category": 4,
+                    "value": "1"
+                },
+                {
+                    "name": "mediacodec",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "mediacodec-all-videos",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "mediacodec-auto-rotate",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "mediacodec-handle-resolution-change",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "mediacodec-hevc",
+                    "category": 4,
+                    "value": "0"
+                },
+                {
+                    "name": "max-buffer-size",
+                    "category": 4,
+                    "value": "15728640"
+                },
+                {
+                    "name": "dns_cache_timeout",
+                    "category": 1,
+                    "value": "600000000"
+                }
             ]
         }
     ]
