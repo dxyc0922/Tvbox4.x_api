@@ -262,6 +262,18 @@
             ]
         },
         {
+            "key": "wzxxcz_a188b9ce8270",
+            "name": "66影视",
+            "type": 3,
+            "api": "./脚本/66影视.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/4 条声明线路全是资源站：播放四、路线一、路线二、路线三）",
+            "hosts": [
+                "https://www.xaxhj.com"
+            ]
+        },
+        {
             "key": "wzxxcz_a32b734f094a",
             "name": "APP影院1",
             "type": 3,
@@ -452,6 +464,18 @@
             "reason": "资源站聚合源（4/6 条声明线路全是资源站：闪电、红牛、无尽、八戒）",
             "hosts": [
                 "https://www.qivod.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_920091a534a8",
+            "name": "小小影视",
+            "type": 3,
+            "api": "./脚本/小小影视.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：BF线路）",
+            "hosts": [
+                "https://www.biaorui168.com"
             ]
         },
         {
@@ -735,6 +759,18 @@
             ]
         },
         {
+            "key": "wzxxcz_e1a21c9b3883",
+            "name": "风驰影院",
+            "type": 3,
+            "api": "./脚本/风驰影院.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：爱酷）",
+            "hosts": [
+                "https://123lxs.com"
+            ]
+        },
+        {
             "key": "wzxxcz_12bb37d126ba",
             "name": "飞快TV",
             "type": 3,
@@ -980,18 +1016,6 @@
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
             "hosts": [
                 "https://www.yikm.net"
-            ]
-        },
-        {
-            "key": "wzxxcz_0753afca4a6c",
-            "name": "悦听吧",
-            "type": 3,
-            "api": "./脚本/悦听吧.py",
-            "status": "parse_required",
-            "category": "需解析/无可用线路",
-            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
-            "hosts": [
-                "http://www.yuetingba.cn"
             ]
         },
         {

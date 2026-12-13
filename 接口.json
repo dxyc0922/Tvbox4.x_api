@@ -47,6 +47,12 @@
             "api": "./脚本/OK看剧网.py"
         },
         {
+            "key": "wzxxcz_4689dafa06ff",
+            "name": "aigua",
+            "type": 3,
+            "api": "./脚本/aigua.py"
+        },
+        {
             "key": "wzxxcz_d409b3bd01ea",
             "name": "dd",
             "type": 3,
@@ -63,6 +69,18 @@
             "name": "iysdq",
             "type": 3,
             "api": "./脚本/iysdq.py"
+        },
+        {
+            "key": "wzxxcz_c8a2c863daba",
+            "name": "kanju",
+            "type": 3,
+            "api": "./脚本/kanju.py"
+        },
+        {
+            "key": "wzxxcz_26952ed4327a",
+            "name": "kanju41",
+            "type": 3,
+            "api": "./脚本/kanju41.py"
         },
         {
             "key": "wzxxcz_6fabb7d1442e",
@@ -261,12 +279,6 @@
             "name": "独播库",
             "type": 3,
             "api": "./脚本/综/独播库.py"
-        },
-        {
-            "key": "wzxxcz_90d839f0b310",
-            "name": "珊瑚影视",
-            "type": 3,
-            "api": "./脚本/珊瑚影视.py"
         },
         {
             "key": "wzxxcz_ad265777d29f",
