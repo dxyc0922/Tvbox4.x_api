@@ -54,6 +54,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "path": "py",
     },
     "output": "接口.json",
+    # 被内容/质量规则过滤的源单独落一份，方便核对（不可达等基础设施无效源不列）。
+    "filtered_output": "过滤源.json",
     "accelerator": "https://gh-proxy.com/",
     # 从 jsm.json 同步顶层字段。只同步用户明确要的 hosts/doh/rules/ads；
     # lives/wallpaper 是用户自定义（广东IPTV组播.txt、深色壁纸），保留 existing 原值，
@@ -1214,9 +1216,14 @@ def detect_adult(
 
 
 PORN_TITLE_RE = re.compile(
+    # 番号 / 中文直白成人词 / 英文老片常用词（四级老片、VFsijilaopian 这类源
+    # 整站都是英文 "Vintage Porn Movie"，旧正则一个都认不出来）。
     r"[A-Z]{2,6}-\d{3,5}"
-    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱"
-    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|伦理片|成人动漫|成人视频",
+    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
+    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频"
+    r"|裸体|裸照|裸舞|肉棒|鸡巴|阴茎|阴户|陰戶|小穴|骚穴|骚货|约炮|炮友|口爆|射精"
+    r"|下海|嫖|娼|情色|色情|18\+|熟女|amateur|porn|porno|xxx|hardcore|milf"
+    r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
     re.I,
 )
 
@@ -1241,6 +1248,23 @@ def type_key(row: dict[str, Any]) -> str:
     return ""
 
 
+def is_adult_type(text: str, adult_terms: tuple[str, ...] | list[str]) -> bool:
+    """分类名/详情类型是否明确属于成人内容（供第二道门槛用）。"""
+    value = str(text or "").strip()
+    if not value:
+        return False
+    if value in ADULT_CATEGORY_EXACT:
+        return True
+    return any(term and term in value for term in (*adult_terms, *ADULT_CATEGORY_KEYWORDS))
+
+
+# 探针色情片占比门槛：样本太少、或者只命中 1 条的正常源不误杀。
+# 实测：owoav 20/20、四级老片 18/20、VFsijilaopian 17/20、汤头条 15/20；
+# 正常混合源最高 5/20（99短剧网），分界明显。
+ADULT_PROBE_MIN = 6
+ADULT_PROBE_PURE_RATIO = 0.6
+
+
 def adult_gate(
     quality: dict[str, Any] | None,
     adult_terms: tuple[str, ...],
@@ -1250,9 +1274,9 @@ def adult_gate(
 
     verdict:
       clean        - 没有成人信号（或混合源但第二道门槛没搜到色情片）
-      pure         - 第一道门槛：>=2 个分类命中成人词 → 纯色情源，剔脚本
-      mixed_fixed  - 第二道门槛：色情片来自同一个固定分类类型 → 保留源，过滤该类型
-      mixed_spread - 第二道门槛：色情片来自不同分类类型 → 剔脚本
+      pure         - 纯色情源：>=2 个成人分类，或探针色情片占比 >=60%
+      mixed_fixed  - 色情片来自同一个固定分类类型 → 保留源，过滤该类型
+      mixed_spread - 色情片来自不同分类类型，或普通搜索直接出色情片 → 剔脚本
     """
     if not quality:
         return "clean", []
@@ -1265,30 +1289,92 @@ def adult_gate(
         if c in ADULT_CATEGORY_EXACT or any(t and t in c for t in adult_terms)
     ]
     hidden = [str(x) for x in (quality.get("adult_type_ids") or [])]
-    if not adult_classes and not hidden:
-        return "clean", []
+
+    # 空标题不算样本（xhamster 的探针结果一半是空 name，旧算法把比例稀释到 5%）。
+    probe_rows = [
+        row for row in (quality.get("probe_items") or []) if isinstance(row, dict)
+    ]
+    named_rows = [row for row in probe_rows if str(row.get("name") or "").strip()]
+    porn_rows = [
+        row for row in named_rows if is_porn_title(row.get("name"), porn_titles)
+    ]
+    labels = [
+        str(x).strip() for x in (quality.get("probe_labels") or []) if str(x).strip()
+    ]
+    porn_labels = [x for x in labels if is_porn_title(x, porn_titles)]
+    search_titles = [
+        str(x).strip() for x in (quality.get("search_titles") or []) if str(x).strip()
+    ]
+    porn_search = [x for x in search_titles if is_porn_title(x, porn_titles)]
+    detail = quality.get("detail_types") or {}
+    detail_values = (
+        list(
+            dict.fromkeys(
+                str(v).strip() for v in detail.values() if str(v).strip()
+            )
+        )
+        if isinstance(detail, dict)
+        else []
+    )
+    adult_detail = [v for v in detail_values if is_adult_type(v, adult_terms)]
+
+    quality["adult_evidence"] = {
+        "adult_classes": adult_classes[:8],
+        "hidden_types": hidden[:5],
+        "probe_porn": len(porn_rows),
+        "probe_named": len(named_rows),
+        "probe_label_porn": len(porn_labels),
+        "probe_labels": len(labels),
+        "search_porn": porn_search[:5],
+        "adult_detail_types": adult_detail[:5],
+    }
+
     # 第一道门槛：命中 2 个及以上分类 → 纯色情源。
     if len(adult_classes) >= 2:
         return "pure", []
-    # 第二道门槛：色情关键词搜索结果 + 色情片详情。
-    rows = quality.get("probe_items") or []
-    porn_rows = [
-        row
-        for row in rows
-        if isinstance(row, dict) and is_porn_title(row.get("name"), porn_titles)
-    ]
+
+    # 第二道门槛（新增）：分类名干净但探针搜出来的几乎全是色情片 → 纯色情源。
+    # 很多纯色情站的分类名故意写得很正常（owoav 只有「女优」，xhamster 是
+    # 「4K/国产/最新」），只靠分类名必然漏判。已有成人分类/隐藏类型的源继续走
+    # 后面的「保留源 + 屏蔽该类型」，保持原有行为（如瓜子APP 的隐藏类型 75）。
+    if not hidden and not adult_classes and (
+        len(named_rows) >= ADULT_PROBE_MIN
+        and len(porn_rows) / len(named_rows) >= ADULT_PROBE_PURE_RATIO
+    ):
+        return "pure", []
+    if not hidden and not adult_classes and (
+        len(labels) >= ADULT_PROBE_MIN
+        and len(porn_labels) / len(labels) >= ADULT_PROBE_PURE_RATIO
+    ):
+        return "pure", []
+
+    # 分类/详情没有成人信号，普通搜索也没出色情片：探针里零星命中几部色情片
+    # （正常源和聚合库共享片名）不算混合源，避免误杀。实测 EcoHub/FoFo/OK看剧
+    # 等正常源都只有 1/20 探针命中。
+    if not (adult_classes or hidden or adult_detail) and not porn_search:
+        return "clean", []
+
+    # 正常关键词搜索直接返回色情片：这类内容无法靠单一分类挡住（搜索入口漏出），
+    # 不作为 mixed_fixed 保留。例：1234影视 搜「仙逆」返回「每晚与隔壁男人怀孕性爱」。
+    if porn_search:
+        return "mixed_spread", []
+
+    # 有成人信号但没搜到色情片（甜圈短剧这类）→ 只命中 1 个分类时按固定类型过滤。
     if not porn_rows:
-        # 只命中 1 个分类，但没搜到色情片（甜圈短剧这类）→ 通过。
         if hidden:
             return "mixed_fixed", hidden[:1]
+        if adult_detail:
+            return "mixed_fixed", adult_detail[:1]
         return "clean", []
+
     keys = {k for k in (type_key(row) for row in porn_rows) if k}
     if not keys:
         # 列表没带分类时，用色情片详情里的分类。
-        detail = quality.get("detail_types") or {}
-        key = type_key(detail)
-        if key:
-            keys = {key}
+        keys = set(adult_detail)
+        if not keys:
+            key = type_key(detail)
+            if key:
+                keys = {key}
     if len(keys) != 1:
         return "mixed_spread", []
     return "mixed_fixed", [next(iter(keys))]
@@ -2051,6 +2137,96 @@ def dedupe_entries(
     return entries, skipped
 
 
+# 过滤源.json：把本轮所有没进入 接口.json 的源单独记一份，成人源排最前。
+FILTER_CATEGORIES: dict[str, str] = {
+    "excluded_adult": "成人内容",
+    "functional_fail": "功能校验失败",
+    "resource_station": "资源站聚合",
+    "parse_required": "需解析/无可用线路",
+    "excluded": "配置排除",
+    "duplicate": "重复脚本",
+    "invalid": "站点不可达",
+    "no_host": "未找到 host",
+    "skipped": "非 TVBox 脚本",
+    "download_failed": "下载失败",
+}
+FILTER_CATEGORY_ORDER = [
+    "成人内容", "功能校验失败", "资源站聚合", "需解析/无可用线路",
+    "配置排除", "重复脚本",
+]
+# 只把「被规则过滤」的源写进 过滤源.json；下载失败/不可达/无 host 属于基础设施
+# 无效源，数量大（本轮 600+）且已在 validation-report.json 里，不铺进来。
+FILTER_LISTED_STATUSES = {
+    "excluded_adult", "functional_fail", "resource_station",
+    "parse_required", "excluded", "duplicate",
+}
+
+
+def build_filtered_sources(results: list[ScriptResult]) -> dict[str, Any]:
+    """汇总被过滤掉的源，供 过滤源.json 使用（不参与生成 接口.json）。"""
+    all_status_counts = Counter(
+        str(result.status) for result in results if result.status != "valid"
+    )
+    items: list[dict[str, Any]] = []
+    for result in results:
+        if result.status not in FILTER_LISTED_STATUSES:
+            continue
+        category = FILTER_CATEGORIES.get(result.status, result.status)
+        item: dict[str, Any] = {
+            "file": result.filename,
+            "name": result.name,
+            "status": result.status,
+            "category": category,
+            "reason": result.error or "",
+            "hosts": result.hosts[:3],
+        }
+        if result.status == "excluded_adult":
+            quality = result.quality or {}
+            evidence = quality.get("adult_evidence") or {}
+            item["verdict"] = quality.get("adult_verdict") or "unknown"
+            item["evidence"] = {
+                "adult_classes": evidence.get("adult_classes") or [],
+                "hidden_types": evidence.get("hidden_types") or [],
+                "probe_porn": evidence.get("probe_porn", 0),
+                "probe_named": evidence.get("probe_named", 0),
+                "probe_label_porn": evidence.get("probe_label_porn", 0),
+                "probe_labels": evidence.get("probe_labels", 0),
+                "search_porn": evidence.get("search_porn") or [],
+                "adult_detail_types": evidence.get("adult_detail_types") or [],
+            }
+        items.append(item)
+    priority = {
+        name: index for index, name in enumerate(FILTER_CATEGORY_ORDER)
+    }
+    items.sort(
+        key=lambda item: (
+            priority.get(item["category"], len(priority)),
+            str(item["name"]),
+            str(item["file"]),
+        )
+    )
+    by_category = Counter(str(item["category"]) for item in items)
+    not_listed = sum(
+        count
+        for status, count in all_status_counts.items()
+        if status not in FILTER_LISTED_STATUSES
+    )
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "note": (
+            "仅列出被内容/质量规则过滤的源；不可达/无 host/非 TVBox 脚本等"
+            "基础设施无效源见 reports/validation-report.json"
+        ),
+        "total_scripts": len(results),
+        "kept": sum(1 for result in results if result.status == "valid"),
+        "filtered": len(items),
+        "not_listed_unreachable": not_listed,
+        "by_status_all": dict(all_status_counts),
+        "by_category": dict(by_category),
+        "sources": items,
+    }
+
+
 def build_report(
     config: dict[str, Any],
     filenames: list[str],
@@ -2484,9 +2660,17 @@ def main(argv: list[str] | None = None) -> int:
                 and result.filename not in adult_allow
             ):
                 result.status = "excluded_adult"
-                reason = "、".join(hits[:5]) if hits else "成人源黑名单"
+                gate_reason = {
+                    "pure": "纯色情源（成人分类/探针色情片占比高）",
+                    "mixed_spread": "混合色情源（色情片跨分类/普通搜索直出色情片）",
+                }.get(gate, "成人源黑名单")
+                reason = "、".join(hits[:5]) if hits else gate_reason
                 result.error = "成人内容: " + reason
+                if not hits:
+                    adult_hits.append((result.filename, [gate_reason]))
+                quality["adult_verdict"] = gate if gate != "clean" else "blacklist"
             elif gate == "mixed_fixed" and result.status == "valid":
+                quality["adult_verdict"] = gate
                 quality["category_filter"] = True
                 quality["category_filter_names"] = gate_types
                 quality["category_filter_ids"] = [
@@ -2626,6 +2810,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         write_json(report_path, report, "\n")
         print(f"校验报告: {report_path}")
+
+    filtered_path = (
+        output.parent / str(config.get("filtered_output") or "过滤源.json")
+    ).resolve()
+    filtered_data = build_filtered_sources(results)
+    if args.dry_run:
+        print(
+            f"dry-run: 未写入 {filtered_path.name}"
+            f"（候选 {filtered_data['filtered']} 个）"
+        )
+    else:
+        write_json(filtered_path, filtered_data, newline)
+        print(f"过滤源清单: {filtered_path}（{filtered_data['filtered']} 个）")
 
     if not entries:
         print(

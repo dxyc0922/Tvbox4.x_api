@@ -23,9 +23,11 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1       # 注�
 详细说明见 [docs/技术说明.md](docs/技术说明.md)。
 
 - 功能校验（`searchContent` / `detailContent` / `playerContent`）任一失败即剔除。搜索词默认固定 `仙逆`。
-- 成人内容多道门槛：分类命中 ≥2 → 纯色情源剔除；只命中 1 → 按色情片来源类型决定
+- 成人内容多道门槛：分类命中 ≥2，或探针搜出的色情片占比 ≥60% → 纯色情源剔除；
+  只命中 1 个分类/详情类型，或普通搜索直出色情片 → 按色情片来源类型决定
   「保留源并屏蔽该类型」或「剔除脚本」。
 - 纯资源站聚合源剔除，混合源只剔资源站线路；不通/低质线路走两振裁减。
+- 每轮生成 `过滤源.json`：记录被规则过滤的源（成人源排最前，附判定依据）。
 - 站点保持上游去重后的顺序。
 
 ## 配置
@@ -39,6 +41,7 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1       # 注�
 | `filters.exclude_adult` | `true` | 成人内容过滤 |
 | `filters.adult_allow` | `["豆瓣.py"]` | 整源豁免名单 |
 | `filters.category_filter.enabled` | `true` | 固定分类混合源的三点分类过滤 |
+| `filtered_output` | `"过滤源.json"` | 被过滤源清单输出路径 |
 | `functional.fixed_keyword` | `"仙逆"` | 功能校验固定搜索词；`--keyword` 可覆盖 |
 | `functional.adult_probe_keywords` | `["女教师", "自拍"]` | 成人内容探针关键词 |
 | `preserve_sites` | `["豆瓣.py", "哔哩.py"]` | 自定义站点，更新时不重新生成、不删除 |
@@ -57,5 +60,6 @@ powershell -ExecutionPolicy Bypass -File scripts\register-task.ps1       # 注�
 python scripts/update_api.py --dry-run         # 只校验不写
 python scripts/functional_check.py --limit 20  # 功能校验（执行第三方脚本，建议在隔离环境）
 python scripts/stream_check.py "<m3u8>"        # 单独检测播放地址
+python scripts/test_adult_gate.py              # 成人过滤判定单测
 python scripts/search_new_sources.py           # 搜索候选新源
 ```

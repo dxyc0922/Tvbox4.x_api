@@ -17,12 +17,6 @@
             }
         },
         {
-            "key": "wzxxcz_65d382ea81e6",
-            "name": "1234影视",
-            "type": 3,
-            "api": "./脚本/1234影视.py"
-        },
-        {
             "key": "wzxxcz_d2c369bfee55",
             "name": "99短剧网",
             "type": 3,
@@ -53,12 +47,6 @@
             "api": "./脚本/OK看剧网.py"
         },
         {
-            "key": "wzxxcz_6516bf6e388c",
-            "name": "VFsijilaopian",
-            "type": 3,
-            "api": "./脚本/VFsijilaopian.py"
-        },
-        {
             "key": "wzxxcz_d409b3bd01ea",
             "name": "dd",
             "type": 3,
@@ -81,18 +69,6 @@
             "name": "momo图鉴",
             "type": 3,
             "api": "./脚本/momo图鉴.py"
-        },
-        {
-            "key": "wzxxcz_cf62ff1524d5",
-            "name": "owoav",
-            "type": 3,
-            "api": "./脚本/owoav.py"
-        },
-        {
-            "key": "wzxxcz_20199e825536",
-            "name": "xhamster",
-            "type": 3,
-            "api": "./脚本/xhamster.py"
         },
         {
             "key": "wzxxcz_6fabb7d1442e",
@@ -179,12 +155,6 @@
             "api": "./脚本/哔哩哔哩.py"
         },
         {
-            "key": "wzxxcz_7e26c1c3ed88",
-            "name": "四级老片",
-            "type": 3,
-            "api": "./脚本/四级老片.py"
-        },
-        {
             "key": "wzxxcz_bbed5965d583",
             "name": "多多影视",
             "type": 3,
@@ -261,12 +231,6 @@
             "name": "毒舌影视",
             "type": 3,
             "api": "./脚本/毒舌影视.py"
-        },
-        {
-            "key": "wzxxcz_39115710763c",
-            "name": "汤头条",
-            "type": 3,
-            "api": "./脚本/汤头条.py"
         },
         {
             "key": "wzxxcz_1701585ea278",

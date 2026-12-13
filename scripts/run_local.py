@@ -36,10 +36,17 @@ LOG_DIR = ROOT / "logs"
 OUTPUT = ROOT / "接口.json"
 SPIDER_DIR = ROOT / "脚本"
 FUNCTIONAL_REPORT = ROOT / "reports" / "functional-report.json"
+# 被过滤源清单（update_api 生成；路径跟随 config.json 的 filtered_output）。
+FILTERED_OUTPUT = ROOT / "过滤源.json"
 # 功能校验下载好的脚本缓存，生成阶段直接复用，避免重复下载 200+ 个文件。
 SCRIPT_CACHE = Path(tempfile.gettempdir()) / "tvbox-py-cache"
 # 本机定时任务的通知配置（config.json 的 notify 段；留空只写日志）。
 NOTIFY_CONFIG = SCRIPTS / "config.json"
+try:
+    _cfg = json.loads(NOTIFY_CONFIG.read_text(encoding="utf-8"))
+    FILTERED_OUTPUT = ROOT / str(_cfg.get("filtered_output") or "过滤源.json")
+except Exception:  # noqa: BLE001
+    pass
 
 
 def configure_stdio() -> None:
@@ -134,11 +141,15 @@ def pull(logger: Logger) -> None:
 
 def commit_and_push(logger: Logger, message: str, retries: int) -> bool:
     logger.write("\n提交并推送...\n")
-    if git("add", "--", OUTPUT.name, SPIDER_DIR.name) != 0:
+    try:
+        filtered_rel = FILTERED_OUTPUT.relative_to(ROOT).as_posix()
+    except ValueError:
+        filtered_rel = str(FILTERED_OUTPUT)
+    if git("add", "--", OUTPUT.name, filtered_rel, SPIDER_DIR.name) != 0:
         logger.write("git add 失败\n")
         return False
     if git("diff", "--cached", "--quiet") == 0:
-        logger.write("接口.json 与本地脚本没有变化，跳过提交\n")
+        logger.write("接口.json、过滤源.json 与本地脚本没有变化，跳过提交\n")
         return True
     if git("commit", "-m", message) != 0:
         logger.write("git commit 失败\n")

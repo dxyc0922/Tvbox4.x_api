@@ -26,6 +26,7 @@
     }
   ],
   "output": "接口.json",
+  "filtered_output": "过滤源.json",
   "accelerators": [
     "https://gh-proxy.com/",
     "https://ghfast.top/",

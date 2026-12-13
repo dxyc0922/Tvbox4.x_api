@@ -1,0 +1,1086 @@
+{
+    "generated_at": "2026-12-13T11:46:38.975141+00:00",
+    "note": "仅列出被内容/质量规则过滤的源；不可达/无 host/非 TVBox 脚本等基础设施无效源见 reports/validation-report.json",
+    "total_scripts": 771,
+    "kept": 54,
+    "filtered": 88,
+    "not_listed_unreachable": 629,
+    "by_status_all": {
+        "invalid": 564,
+        "excluded_adult": 11,
+        "no_host": 50,
+        "skipped": 15,
+        "resource_station": 45,
+        "parse_required": 28,
+        "duplicate": 4
+    },
+    "by_category": {
+        "成人内容": 11,
+        "资源站聚合": 45,
+        "需解析/无可用线路": 28,
+        "重复脚本": 4
+    },
+    "sources": [
+        {
+            "file": "1234影视.py",
+            "name": "1234影视",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 每晚与隔壁男人怀孕性爱",
+            "hosts": [
+                "https://www.1234sp.cc"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 1,
+                "probe_named": 20,
+                "probe_label_porn": 1,
+                "probe_labels": 20,
+                "search_porn": [
+                    "每晚与隔壁男人怀孕性爱"
+                ],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "VFsijilaopian.py",
+            "name": "VFsijilaopian",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: Retro XXX Movie、American Retro、Color Climax、Vintage Danish Porn、Classic Italian Porn",
+            "hosts": [
+                "https://vintagepornfun.com"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 17,
+                "probe_named": 20,
+                "probe_label_porn": 17,
+                "probe_labels": 20,
+                "search_porn": [
+                    "Gang Bangs I (1985) – Retro American Porn Movie",
+                    "Les Femmes Mariees (1982) – French Vintage Porn Movie",
+                    "Flower and Snake: White Uniform Rope Slave 1986 – Vintage Japanese Pink Porn Mov",
+                    "Lilian, the Perverted Virgin (1984) – Vintage Spanish Porn Movie",
+                    "Dangerous Tides (1998) – Retro American Porn Movie"
+                ],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "lovekoala.py",
+            "name": "lovekoala",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: AV女优列表、AV女优分类、AV短视频、AI色情图片、AV女优更新",
+            "hosts": [
+                "https://lovekoala.com"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [
+                    "AV女优列表",
+                    "AV女优分类",
+                    "AV短视频",
+                    "AI色情图片",
+                    "AV女优更新"
+                ],
+                "hidden_types": [],
+                "probe_porn": 0,
+                "probe_named": 24,
+                "probe_label_porn": 0,
+                "probe_labels": 12,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "owoav.py",
+            "name": "owoav",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 纯色情源（成人分类/探针色情片占比高）",
+            "hosts": [
+                "https://600kk.net",
+                "https://owo1.cc",
+                "https://owo2.cc"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 20,
+                "probe_named": 20,
+                "probe_label_porn": 20,
+                "probe_labels": 20,
+                "search_porn": [],
+                "adult_detail_types": [
+                    "AV解说 / 女教师 无码"
+                ]
+            }
+        },
+        {
+            "file": "xhamster.py",
+            "name": "xhamster",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 熟女老师Sara Jay",
+            "hosts": [
+                "https://zh.xhamster1.desi"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 6,
+                "probe_named": 14,
+                "probe_label_porn": 6,
+                "probe_labels": 14,
+                "search_porn": [
+                    "打手枪射精合集 Vol 7",
+                    "AI 生成 ||小燕让青林吹他的大鸡巴..直到...Aaaahhhh  WDK13"
+                ],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "四级老片.py",
+            "name": "四级老片",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: Color Climax、Vintage Danish Porn、American Retro、Retro XXX Movie、Classic Italian Porn",
+            "hosts": [
+                "https://vintagepornfun.com"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 19,
+                "probe_named": 20,
+                "probe_label_porn": 19,
+                "probe_labels": 20,
+                "search_porn": [
+                    "Double Header (1996) – American Retro XXX Movie",
+                    "Une Épouse A Tout Faire (1982) – Vintage French Porn Movie",
+                    "Color Climax: Teenage Climax Film 1515: Love Machine – Vintage Danish Porn",
+                    "Porno Express 2 (1982) – Retro German Porn Movie",
+                    "Cosce Chiuse Spalancate (1999) – Vintage Italian Porn Movie"
+                ],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "暗黑蜜桃.py",
+            "name": "暗黑蜜桃",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 黑料",
+            "hosts": [
+                "https://honeypeach.cc"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [
+                    "黑料吃瓜"
+                ],
+                "hidden_types": [],
+                "probe_porn": 3,
+                "probe_named": 20,
+                "probe_label_porn": 3,
+                "probe_labels": 20,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "汤头条.py",
+            "name": "汤头条",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 麻豆传媒-旷课意淫女教师、家访调教淫乱",
+            "hosts": [
+                "https://m.tangttiao.cc",
+                "https://t.me"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [],
+                "probe_porn": 15,
+                "probe_named": 20,
+                "probe_label_porn": 15,
+                "probe_labels": 20,
+                "search_porn": [
+                    "天美传媒,TMW-163,女星逆袭男化妆师,仙儿媛",
+                    "MIDA-348 正值性愛巔峰的伊吹派仙，被高腿泳裝和性感肌肉誘惑，儘管有女朋友，卻在練習時被迫變身蕩婦，陷入逆向NTR性訓練中出伊吹葵葵。葵いぶき",
+                    "风骚尤物极品网红海˙外留学生NicoLove妮可穿上吊带丝袜被口爆销魂娇吟欲仙欲死极致享受。",
+                    "Nana_taipei—圣诞化身性感礼物 狂榨男友精液猛烈颜射欲仙欲死",
+                    "御姐饼干姐姐母狗化！被调教成专属肉便器，欲仙欲死"
+                ],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "瓜子APP.py",
+            "name": "瓜子APP",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 寂寞性感女教师",
+            "hosts": [
+                "https://apinew.uozvr.com",
+                "https://api.w32z7vtd.com",
+                "https://api.6a7nnf7.com"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [
+                    "75"
+                ],
+                "probe_porn": 24,
+                "probe_named": 37,
+                "probe_label_porn": 24,
+                "probe_labels": 36,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "瓜子APP(关梯).py",
+            "name": "瓜子APP(关梯)",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 寂寞性感女教师",
+            "hosts": [
+                "https://api.w32z7vtd.com"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [
+                    "75"
+                ],
+                "probe_porn": 24,
+                "probe_named": 37,
+                "probe_label_porn": 24,
+                "probe_labels": 36,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "瓜子影视.py",
+            "name": "瓜子影视",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 寂寞性感女教师",
+            "hosts": [
+                "https://apinew.uozvr.com",
+                "https://api.w32z7vtd.com",
+                "https://api.6a7nnf7.com"
+            ],
+            "verdict": "mixed_spread",
+            "evidence": {
+                "adult_classes": [],
+                "hidden_types": [
+                    "75"
+                ],
+                "probe_porn": 24,
+                "probe_named": 37,
+                "probe_label_porn": 24,
+                "probe_labels": 36,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
+            "file": "综/47电影天堂.py",
+            "name": "47电影天堂",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：VIP线路一 (bfzym3u8)）",
+            "hosts": [
+                "https://api.dyapis.cn",
+                "https://img.duanjuzy.com"
+            ]
+        },
+        {
+            "file": "APP影院1.py",
+            "name": "APP影院1",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（5/5 条声明线路全是资源站：无尽云播、闪电播放、心浪云播、光速云播）",
+            "hosts": [
+                "https://www.appmovie.art"
+            ]
+        },
+        {
+            "file": "Gimy劇迷.py",
+            "name": "Gimy劇迷",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/17 条声明线路全是资源站：DYun、DTYun、GYun、NYun）",
+            "hosts": [
+                "https://gimytv.biz"
+            ]
+        },
+        {
+            "file": "VIP兔.py",
+            "name": "VIP兔",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：西瓜）",
+            "hosts": [
+                "https://www.viptu.com"
+            ]
+        },
+        {
+            "file": "ZIP0影视.py",
+            "name": "ZIP0影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：暴风）",
+            "hosts": [
+                "https://zip0.com"
+            ]
+        },
+        {
+            "file": "vidhub.py",
+            "name": "vidhub",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：主选三、主选四、备选一）",
+            "hosts": [
+                "https://vidhub.tv"
+            ]
+        },
+        {
+            "file": "一起看.py",
+            "name": "一起看",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（18/18 条声明线路全是资源站：WJ、BF、SN）",
+            "hosts": [
+                "https://yzy0916.n0z6fkpuk.com"
+            ]
+        },
+        {
+            "file": "不卡影视.py",
+            "name": "不卡影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：buka、yun）",
+            "hosts": [
+                "https://www.bukayingshi.com"
+            ]
+        },
+        {
+            "file": "云朵视频.py",
+            "name": "云朵视频",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/5 条声明线路全是资源站：线路1、线路2、线路3、线路5）",
+            "hosts": [
+                "https://egradiomarketing.com"
+            ]
+        },
+        {
+            "file": "共和国动漫.py",
+            "name": "共和国动漫",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：ghgyun、dmyun）",
+            "hosts": [
+                "https://www.ghgdm.com"
+            ]
+        },
+        {
+            "file": "华视界.py",
+            "name": "华视界",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：R线路）",
+            "hosts": [
+                "https://huashijie.tv"
+            ]
+        },
+        {
+            "file": "南瓜影视.py",
+            "name": "南瓜影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：西瓜、天堂、非凡）",
+            "hosts": [
+                "https://nangua.tv"
+            ]
+        },
+        {
+            "file": "厂长影视.py",
+            "name": "厂长影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/4 条声明线路全是资源站：VIP11高清云播、VIP17高清云播、VIP23高清云播、VIP9高清云播）",
+            "hosts": [
+                "https://www.hebeigoogle.com"
+            ]
+        },
+        {
+            "file": "古装AI.py",
+            "name": "古装AI",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：番茄资源）",
+            "hosts": [
+                "https://ai.guzhuangai.cc"
+            ]
+        },
+        {
+            "file": "咸鱼影视.py",
+            "name": "咸鱼影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：modum3u8、ikm3u8）",
+            "hosts": [
+                "https://www.jxw888.cn"
+            ]
+        },
+        {
+            "file": "大米星球.py",
+            "name": "大米星球",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：超清线路2、超清线路1）",
+            "hosts": [
+                "http://dmxq22.com",
+                "https://gimg0.baidu.com"
+            ]
+        },
+        {
+            "file": "奇优影院.py",
+            "name": "奇优影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/6 条声明线路全是资源站：闪电、红牛、无尽、八戒）",
+            "hosts": [
+                "https://www.qivod.com"
+            ]
+        },
+        {
+            "file": "综/开端.py",
+            "name": "开端",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：360zy）",
+            "hosts": [
+                "https://api.kaiduan.fun"
+            ]
+        },
+        {
+            "file": "开端影视.py",
+            "name": "开端影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：360zy）",
+            "hosts": [
+                "https://api.kaiduan.fun"
+            ]
+        },
+        {
+            "file": "扁豆影院.py",
+            "name": "扁豆影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://www.hngqjc.com"
+            ]
+        },
+        {
+            "file": "星空影视.py",
+            "name": "星空影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://www.yuntuzhijian.com"
+            ]
+        },
+        {
+            "file": "暮色影院.py",
+            "name": "暮色影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：在线高清、备用线路）",
+            "hosts": [
+                "https://www.msyy.tv"
+            ]
+        },
+        {
+            "file": "未来影院.py",
+            "name": "未来影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：秒播资源）",
+            "hosts": [
+                "https://www.gygxpt.com"
+            ]
+        },
+        {
+            "file": "果果短剧.py",
+            "name": "果果短剧",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/6 条声明线路全是资源站：魔都线路、暴风线路、非凡线路、天堂线路）",
+            "hosts": [
+                "https://baidu.com.ifengying.cn"
+            ]
+        },
+        {
+            "file": "枫叶影院1.py",
+            "name": "枫叶影院1",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：DD线路、RY线路、LZ线路）",
+            "hosts": [
+                "https://www.926dy.com"
+            ]
+        },
+        {
+            "file": "滴答影院.py",
+            "name": "滴答影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：量子高清）",
+            "hosts": [
+                "https://www.loldyw.com"
+            ]
+        },
+        {
+            "file": "看剧ai1.py",
+            "name": "看剧ai1",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（10/10 条声明线路全是资源站：1080P-官方Z、1080P-官方S、1080P-官方R、1080P-官方D）",
+            "hosts": [
+                "https://kanju.ai"
+            ]
+        },
+        {
+            "file": "看戏影视.py",
+            "name": "看戏影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：天堂云、量子云）",
+            "hosts": [
+                "https://www.kanxiya.com"
+            ]
+        },
+        {
+            "file": "网飞猫影视.py",
+            "name": "网飞猫影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、快播资源）",
+            "hosts": [
+                "https://www.allurespabeauty.com"
+            ]
+        },
+        {
+            "file": "蜗牛影院.py",
+            "name": "蜗牛影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：蜗牛资源）",
+            "hosts": [
+                "https://www.woniuys.com"
+            ]
+        },
+        {
+            "file": "蝶卡影视.py",
+            "name": "蝶卡影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：1080资源）",
+            "hosts": [
+                "https://www.diekawang.com"
+            ]
+        },
+        {
+            "file": "西瓜短剧.py",
+            "name": "西瓜短剧",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：西瓜短剧·直连v4、西瓜短剧·代理v4、西瓜短剧·原链v4）",
+            "hosts": [
+                "https://bikamanhuaapp.com"
+            ]
+        },
+        {
+            "file": "达达兔影视.py",
+            "name": "达达兔影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://www.wangsoso.com"
+            ]
+        },
+        {
+            "file": "达达兔影院.py",
+            "name": "达达兔影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：国内线路）",
+            "hosts": [
+                "https://kshaodj.com"
+            ]
+        },
+        {
+            "file": "迷你影视.py",
+            "name": "迷你影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：YZ线路、LZ线路、ZD线路）",
+            "hosts": [
+                "https://www.lvmin.org"
+            ]
+        },
+        {
+            "file": "追剧猫.py",
+            "name": "追剧猫",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：电影天堂、量子资源）",
+            "hosts": [
+                "http://154.36.163.159:1578",
+                "https://www.dytt-tvb.com",
+                "https://zjm-1302383509.cos.ap-guangzhou.myqcloud.com"
+            ]
+        },
+        {
+            "file": "追剧达人.py",
+            "name": "追剧达人",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：专线·红牛、专线·魔都、专线·宇宙）",
+            "hosts": [
+                "https://api.yzzyapi.com",
+                "http://23.224.111.70:7788",
+                "http://49.233.180.127:880"
+            ]
+        },
+        {
+            "file": "追影猫.py",
+            "name": "追影猫",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、快播资源）",
+            "hosts": [
+                "https://www.movienuke.com"
+            ]
+        },
+        {
+            "file": "韩国电影网.py",
+            "name": "韩国电影网",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://www.shukanbaoxw.com"
+            ]
+        },
+        {
+            "file": "风月影院.py",
+            "name": "风月影院",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://www.cqjwny.com"
+            ]
+        },
+        {
+            "file": "飞快TV.py",
+            "name": "飞快TV",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（5/5 条声明线路全是资源站：无广告0、无广告2、无广告5、最大在线）",
+            "hosts": [
+                "https://feikuai.in"
+            ]
+        },
+        {
+            "file": "饭团.py",
+            "name": "饭团",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：线路W、高清线路、线路G）",
+            "hosts": [
+                "https://fantuansjz.com"
+            ]
+        },
+        {
+            "file": "饭团影视.py",
+            "name": "饭团影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（3/3 条声明线路全是资源站：线路W、高清线路、线路G）",
+            "hosts": [
+                "https://fantuansjz.com"
+            ]
+        },
+        {
+            "file": "首映网.py",
+            "name": "首映网",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
+            "hosts": [
+                "https://jiyaogroup.com"
+            ]
+        },
+        {
+            "file": "麻花影视.py",
+            "name": "麻花影视",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：云播资源、高清资源）",
+            "hosts": [
+                "https://www.ynjcsj.com"
+            ]
+        },
+        {
+            "file": "hipy/cntv央视.py",
+            "name": "cntv央视",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://tv.cctv.com",
+                "https://newcntv.qcloudcdn.com",
+                "https://api.cntv.cn"
+            ]
+        },
+        {
+            "file": "old/py_kunyu77.py",
+            "name": "py_kunyu77",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
+            "hosts": [
+                "http://api.tyun77.cn",
+                "https://api.tyun77.cn"
+            ]
+        },
+        {
+            "file": "py_腾.py",
+            "name": "py_腾",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://v.qq.com"
+            ]
+        },
+        {
+            "file": "一起影视.py",
+            "name": "一起影视",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.yiqiys.com"
+            ]
+        },
+        {
+            "file": "official/优.py",
+            "name": "优",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.youku.com"
+            ]
+        },
+        {
+            "file": "优酷视频.py",
+            "name": "优酷视频",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.youku.com"
+            ]
+        },
+        {
+            "file": "分享者全看.py",
+            "name": "分享者全看",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.qkw1.com"
+            ]
+        },
+        {
+            "file": "分享者未来.py",
+            "name": "分享者未来",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "http://110.42.66.100:12678",
+                "http://110.42.66.100:5666"
+            ]
+        },
+        {
+            "file": "分享者牛牛.py",
+            "name": "分享者牛牛",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://u.yyxdmn.com",
+                "http://116.211.150.40:856",
+                "https://ccc.chaojichaojichanga.com:35620"
+            ]
+        },
+        {
+            "file": "分享者酷客.py",
+            "name": "分享者酷客",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 优酷视频、奇异视频",
+            "hosts": [
+                "https://www.8kvod.com"
+            ]
+        },
+        {
+            "file": "剧踪影院.py",
+            "name": "剧踪影院",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://juzong01.me",
+                "https://www.juzong01.me",
+                "https://juzong02.me"
+            ]
+        },
+        {
+            "file": "千千影视.py",
+            "name": "千千影视",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: BF线路、FF线路、JS线路、LZ线路、MY线路、腾讯",
+            "hosts": [
+                "https://www.qqys01.com"
+            ]
+        },
+        {
+            "file": "嘀嗒影视.py",
+            "name": "嘀嗒影视",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.didahd.xyz"
+            ]
+        },
+        {
+            "file": "小蜜蜂.py",
+            "name": "小蜜蜂",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 普通线路一、腾讯官方线路、自建线路",
+            "hosts": [
+                "https://www.xmfyy.com"
+            ]
+        },
+        {
+            "file": "小霸王(1).py",
+            "name": "小霸王(1)",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.yikm.net"
+            ]
+        },
+        {
+            "file": "悦听吧.py",
+            "name": "悦听吧",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "http://www.yuetingba.cn"
+            ]
+        },
+        {
+            "file": "美剧侠.py",
+            "name": "美剧侠",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: 超清m、超清y",
+            "hosts": [
+                "http://122.114.11.127:8808"
+            ]
+        },
+        {
+            "file": "official/腾.py",
+            "name": "腾",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://v.qq.com"
+            ]
+        },
+        {
+            "file": "腾爱优芒B.py",
+            "name": "腾爱优芒B",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "http://cj.tianwe.cn"
+            ]
+        },
+        {
+            "file": "腾讯4K.py",
+            "name": "腾讯4K",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://v.qq.com"
+            ]
+        },
+        {
+            "file": "腾讯视频.py",
+            "name": "腾讯视频",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(2条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://v.qq.com"
+            ]
+        },
+        {
+            "file": "official/芒.py",
+            "name": "芒",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://pianku.api.mgtv.com"
+            ]
+        },
+        {
+            "file": "芒果TV.py",
+            "name": "芒果TV",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://pianku.api.mgtv.com"
+            ]
+        },
+        {
+            "file": "芒果视频.py",
+            "name": "芒果视频",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://pianku.api.mgtv.com"
+            ]
+        },
+        {
+            "file": "荐片.py",
+            "name": "荐片",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(4条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://api.ztcgi.com"
+            ]
+        },
+        {
+            "file": "蓝光资源.py",
+            "name": "蓝光资源",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://lgzyz.xyz"
+            ]
+        },
+        {
+            "file": "蛙视界.py",
+            "name": "蛙视界",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
+            "hosts": [
+                "https://www.wasvod.com"
+            ]
+        },
+        {
+            "file": "酷影聚.py",
+            "name": "酷影聚",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: qiyi、qq、youku",
+            "hosts": [
+                "https://kyj1.cc"
+            ]
+        },
+        {
+            "file": "小橙子音乐.py",
+            "name": "小橙子音乐",
+            "status": "duplicate",
+            "category": "重复脚本",
+            "reason": "与 酷我音乐.py 代码内容相同",
+            "hosts": [
+                "https://nmobi.kuwo.cn"
+            ]
+        },
+        {
+            "file": "综/毒蛇.py",
+            "name": "毒蛇",
+            "status": "duplicate",
+            "category": "重复脚本",
+            "reason": "与 毒舌影视.py 代码内容相同",
+            "hosts": [
+                "https://www.xnhrsb.com"
+            ]
+        },
+        {
+            "file": "河豚1.py",
+            "name": "河豚1",
+            "status": "duplicate",
+            "category": "重复脚本",
+            "reason": "与 河豚.py 代码内容相同",
+            "hosts": [
+                "https://az1-1456692500.cos.ap-guangzhou.myqcloud.com"
+            ]
+        },
+        {
+            "file": "热播APP.py",
+            "name": "热播APP",
+            "status": "duplicate",
+            "category": "重复脚本",
+            "reason": "与 热播.py 代码内容相同",
+            "hosts": [
+                "http://v.rbotv.cn"
+            ]
+        }
+    ]
+}
