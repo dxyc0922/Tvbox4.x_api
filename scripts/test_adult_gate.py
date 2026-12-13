@@ -57,6 +57,14 @@ verdict, types = gate({
 })
 check("分类 >=2 → pure", verdict == "pure")
 
+print("=== 纯色情源：软色情写真分类（momo图鉴）===")
+momo = {
+    "classes": ["写真集", "白丝", "黑丝", "蠢沫沫", "奈汐酱"],
+    "probe_items": probe([f"黑丝诱惑 女教师 {i}" for i in range(4, 0, -1)]),
+}
+verdict, _ = gate(momo)
+check("写真集/白丝/黑丝 >=2 → pure", verdict == "pure")
+
 print("=== 纯色情源：分类干净，探针色情片占比高（owoav）===")
 owoav = {
     "classes": ["视频", "女优", "分类", "频道", "标签"],
@@ -115,6 +123,21 @@ hidden = {
 }
 verdict, types = gate(hidden)
 check("隐藏类型 75 → mixed_fixed", verdict == "mixed_fixed" and types == ["75"])
+
+print("=== 隐藏类型回退：色情片条目没带类型，仍按 75 过滤（瓜子APP）===")
+hidden_porn = {
+    "classes": ["电影", "电视剧", "动漫"],
+    "probe_items": probe(
+        ["无码女教师 1", "巨乳女教师 2", "熟女自拍 3"]
+        + [f"正常剧{i}" for i in range(17)]
+    ),
+    "adult_type_ids": ["75"],
+}
+verdict, types = gate(hidden_porn)
+check(
+    "porn 无类型 + 隐藏类型 75 → mixed_fixed",
+    verdict == "mixed_fixed" and types == ["75"],
+)
 
 print()
 if fails:

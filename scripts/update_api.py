@@ -1369,6 +1369,10 @@ def adult_gate(
 
     keys = {k for k in (type_key(row) for row in porn_rows) if k}
     if not keys:
+        # 色情片条目没带类型、详情也没类型时，回退到已探测到的固定隐藏类型
+        # （瓜子APP 的隐藏类型 75）：能靠单一类型挡住，就保留源 + 过滤该类型。
+        if len(hidden) == 1:
+            return "mixed_fixed", hidden[:1]
         # 列表没带分类时，用色情片详情里的分类。
         keys = set(adult_detail)
         if not keys:

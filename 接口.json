@@ -65,12 +65,6 @@
             "api": "./脚本/iysdq.py"
         },
         {
-            "key": "wzxxcz_ed31a5f38894",
-            "name": "momo图鉴",
-            "type": 3,
-            "api": "./脚本/momo图鉴.py"
-        },
-        {
             "key": "wzxxcz_6fabb7d1442e",
             "name": "低端影视",
             "type": 3,
@@ -273,6 +267,18 @@
             "name": "珊瑚影视",
             "type": 3,
             "api": "./脚本/珊瑚影视.py"
+        },
+        {
+            "key": "wzxxcz_ad265777d29f",
+            "name": "瓜子APP(关梯)",
+            "type": 3,
+            "api": "./脚本/瓜子APP(关梯).py"
+        },
+        {
+            "key": "wzxxcz_90ef51f115d8",
+            "name": "瓜子影视",
+            "type": 3,
+            "api": "./脚本/瓜子影视.py"
         },
         {
             "key": "wzxxcz_4cb04cb64ffd",

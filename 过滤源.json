@@ -85,6 +85,33 @@
             }
         },
         {
+            "key": "wzxxcz_ed31a5f38894",
+            "name": "momo图鉴",
+            "type": 3,
+            "api": "./脚本/momo图鉴.py",
+            "status": "excluded_adult",
+            "category": "成人内容",
+            "reason": "成人内容: 写真集、白丝、黑丝、黑丝诱惑 女教师",
+            "hosts": [
+                "https://www.momo777.cc"
+            ],
+            "verdict": "pure",
+            "evidence": {
+                "adult_classes": [
+                    "写真集",
+                    "白丝",
+                    "黑丝"
+                ],
+                "hidden_types": [],
+                "probe_porn": 4,
+                "probe_named": 8,
+                "probe_label_porn": 4,
+                "probe_labels": 8,
+                "search_porn": [],
+                "adult_detail_types": []
+            }
+        },
+        {
             "key": "wzxxcz_cf62ff1524d5",
             "name": "owoav",
             "type": 3,
@@ -218,85 +245,6 @@
                     "Nana_taipei—圣诞化身性感礼物 狂榨男友精液猛烈颜射欲仙欲死",
                     "御姐饼干姐姐母狗化！被调教成专属肉便器，欲仙欲死"
                 ],
-                "adult_detail_types": []
-            }
-        },
-        {
-            "key": "wzxxcz_b693d06148a6",
-            "name": "瓜子APP",
-            "type": 3,
-            "api": "./脚本/瓜子APP.py",
-            "status": "excluded_adult",
-            "category": "成人内容",
-            "reason": "成人内容: 寂寞性感女教师",
-            "hosts": [
-                "https://apinew.uozvr.com",
-                "https://api.w32z7vtd.com",
-                "https://api.6a7nnf7.com"
-            ],
-            "verdict": "mixed_spread",
-            "evidence": {
-                "adult_classes": [],
-                "hidden_types": [
-                    "75"
-                ],
-                "probe_porn": 24,
-                "probe_named": 37,
-                "probe_label_porn": 24,
-                "probe_labels": 36,
-                "search_porn": [],
-                "adult_detail_types": []
-            }
-        },
-        {
-            "key": "wzxxcz_ad265777d29f",
-            "name": "瓜子APP(关梯)",
-            "type": 3,
-            "api": "./脚本/瓜子APP(关梯).py",
-            "status": "excluded_adult",
-            "category": "成人内容",
-            "reason": "成人内容: 寂寞性感女教师",
-            "hosts": [
-                "https://api.w32z7vtd.com"
-            ],
-            "verdict": "mixed_spread",
-            "evidence": {
-                "adult_classes": [],
-                "hidden_types": [
-                    "75"
-                ],
-                "probe_porn": 24,
-                "probe_named": 37,
-                "probe_label_porn": 24,
-                "probe_labels": 36,
-                "search_porn": [],
-                "adult_detail_types": []
-            }
-        },
-        {
-            "key": "wzxxcz_90ef51f115d8",
-            "name": "瓜子影视",
-            "type": 3,
-            "api": "./脚本/瓜子影视.py",
-            "status": "excluded_adult",
-            "category": "成人内容",
-            "reason": "成人内容: 寂寞性感女教师",
-            "hosts": [
-                "https://apinew.uozvr.com",
-                "https://api.w32z7vtd.com",
-                "https://api.6a7nnf7.com"
-            ],
-            "verdict": "mixed_spread",
-            "evidence": {
-                "adult_classes": [],
-                "hidden_types": [
-                    "75"
-                ],
-                "probe_porn": 24,
-                "probe_named": 37,
-                "probe_label_porn": 24,
-                "probe_labels": 36,
-                "search_porn": [],
                 "adult_detail_types": []
             }
         },
@@ -1236,6 +1184,20 @@
             "reason": "与 热播.py 代码内容相同",
             "hosts": [
                 "http://v.rbotv.cn"
+            ]
+        },
+        {
+            "key": "wzxxcz_b693d06148a6",
+            "name": "瓜子APP",
+            "type": 3,
+            "api": "./脚本/瓜子APP.py",
+            "status": "duplicate",
+            "category": "重复脚本",
+            "reason": "与 瓜子影视.py 代码内容相同",
+            "hosts": [
+                "https://apinew.uozvr.com",
+                "https://api.w32z7vtd.com",
+                "https://api.6a7nnf7.com"
             ]
         }
     ],
