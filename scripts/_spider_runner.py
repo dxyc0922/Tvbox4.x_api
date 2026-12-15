@@ -101,11 +101,88 @@ def video_list(payload: Any) -> list[dict[str, Any]]:
 # 原始列表接口里抓到的条目，用于识别「首页没暴露但确实存在」的隐藏成人类型 id。
 RAW_TYPE_ITEMS: list[dict[str, Any]] = []
 ADULT_TITLE_RE = re.compile(
-    r"[A-Z]{2,6}-\d{3,5}"  # ADN-662 / IPZZ-205 / WHZ-1919 等番号
-    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱"
-    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|伦理片|成人动漫|成人视频",
+    # 与 update_api.PORN_TITLE_RE 保持同口径：番号 / 中文直白成人词 / 英文老片词。
+    r"[A-Z]{2,6}-\d{3,5}"
+    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
+    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频"
+    r"|裸体|裸照|裸舞|肉棒|鸡巴|阴茎|阴户|陰戶|小穴|骚穴|骚货|约炮|炮友|口爆|射精"
+    r"|下海|嫖|娼|情色|色情|18\+|熟女|amateur|porn|porno|xxx|hardcore|milf"
+    r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
     re.I,
 )
+
+
+def is_adult_title(name: str, known_titles: list[str] | None = None) -> bool:
+    text = str(name or "").strip()
+    if not text:
+        return False
+    for title in known_titles or []:
+        if title and title.lower() in text.lower():
+            return True
+    return bool(ADULT_TITLE_RE.search(text))
+
+
+def home_categories(payload: Any) -> list[dict[str, str]]:
+    """从 homeContent 的 class 里取 (type_id, type_name) 列表，供分类扫描用。"""
+    out: list[dict[str, str]] = []
+    if not isinstance(payload, dict):
+        return out
+    classes = payload.get("class") or payload.get("classes") or []
+    if isinstance(classes, list):
+        for item in classes:
+            if not isinstance(item, dict):
+                continue
+            tid = item.get("type_id") or item.get("id") or item.get("tid")
+            name = item.get("type_name") or item.get("name")
+            if tid in (None, "") or not str(tid).strip():
+                continue
+            out.append({"tid": str(tid).strip(), "name": str(name or tid).strip()})
+    return out
+
+
+def scan_adult_categories(
+    spider: Any,
+    home_payload: Any,
+    porn_titles: list[str],
+    deadline: float,
+) -> list[dict[str, Any]]:
+    """按首页分类逐个调 categoryContent，找出色情片落在哪些分类里。
+
+    返回 [{"tid","name","total","porn","samples"}]，只含命中色情片的分类。
+    受 deadline 保护，避免拖到子进程超时。
+    """
+    cats = home_categories(home_payload)
+    category = getattr(spider, "categoryContent", None)
+    if not cats or not callable(category):
+        return []
+    hits: list[dict[str, Any]] = []
+    for cat in cats[:16]:
+        if time.time() > deadline:
+            break
+        try:
+            payload = call(category, [cat["tid"], "1", False, {}])
+        except Exception:  # noqa: BLE001
+            continue
+        items = video_list(payload)
+        if not items:
+            continue
+        samples: list[str] = []
+        porn_count = 0
+        for item in items[:60]:
+            nm = str((item or {}).get("vod_name") or (item or {}).get("name") or "").strip()
+            if nm and is_adult_title(nm, porn_titles):
+                porn_count += 1
+                if len(samples) < 3:
+                    samples.append(nm[:80])
+        if porn_count:
+            hits.append({
+                "tid": cat["tid"],
+                "name": cat["name"],
+                "total": len(items),
+                "porn": porn_count,
+                "samples": samples,
+            })
+    return hits
 
 
 def category_ids(payload: Any) -> list[str]:
@@ -347,6 +424,7 @@ class Reporter:
             "classes": [],
             "probe_hits": 0,
             "probe_labels": [],
+            "adult_category_hits": [],
             "score": 0,
             "stage": "start",
             "elapsed": 0.0,
@@ -499,6 +577,7 @@ def main() -> int:
         # 分类没视频（1234影视 home_items=0），导致探针没跑、成人源漏网。
         # 改为只要有 searchContent 就跑（成人过滤是硬要求，值得这点耗时）。
         probes = [str(k) for k in (job.get("adult_probe") or []) if str(k).strip()]
+        probe_porn_titles: list[str] = []
         if probes:
             budget = float(job.get("timeout") or 0)
             reporter.set(stage="adult_probe")
@@ -525,6 +604,8 @@ def main() -> int:
                                 labels.append(nm)
                             row = {"name": nm[:80]}
                             porn_id = pick_id(item)
+                            if nm and ADULT_TITLE_RE.search(nm) and nm not in probe_porn_titles:
+                                probe_porn_titles.append(nm)
                             if porn_id:
                                 row["vod_id"] = str(porn_id)
                                 if ADULT_TITLE_RE.search(nm):
@@ -694,6 +775,26 @@ def main() -> int:
                         play_ok = bool(reporter.data.get("sample_play_url"))
                     reporter.set(play_ok=play_ok)
                 reporter.flush()
+
+        # 分类定位：功能可用的源 + 探针发现色情片时，扫描首页分类看色情片集中在哪。
+        # 放在最后用剩余时间，避免影响 detail/player 硬门槛。
+        if reporter.data.get("functional_ok") and probe_porn_titles:
+            reporter.set(stage="adult_category_scan")
+            try:
+                timeout_budget = float(job.get("timeout") or 0)
+                deadline = (
+                    reporter.started + timeout_budget * 0.85
+                    if timeout_budget
+                    else time.time() + 8
+                )
+                if time.time() < deadline:
+                    scan_hits = scan_adult_categories(
+                        spider, home_payload, probe_porn_titles, deadline
+                    )
+                    reporter.set(adult_category_hits=scan_hits)
+            except Exception:  # noqa: BLE001
+                reporter.set(adult_category_hits=[])
+            reporter.flush()
 
         reporter.set(stage="done")
         reporter.flush()

@@ -139,6 +139,36 @@ check(
     verdict == "mixed_fixed" and types == ["75"],
 )
 
+print("=== 分类扫描：色情片只落在一个首页分类 → 过滤该分类 ===")
+scan_single = {
+    "classes": ["电影", "电视剧"],
+    "probe_items": probe(
+        ["无码女教师 1", "无码女教师 2"] + [f"正常剧{i}" for i in range(18)]
+    ),
+    "adult_category_hits": [
+        {"tid": "1", "name": "电影", "porn": 2, "total": 20}
+    ],
+}
+verdict, types = gate(scan_single)
+check(
+    "扫描单分类 → mixed_fixed(电影)",
+    verdict == "mixed_fixed" and types == ["电影"],
+)
+
+print("=== 分类扫描：色情片落在多个首页分类 → 整源剔除 ===")
+scan_multi = {
+    "classes": ["电影", "电视剧"],
+    "probe_items": probe(
+        ["无码女教师 1", "无码女教师 2"] + [f"正常剧{i}" for i in range(18)]
+    ),
+    "adult_category_hits": [
+        {"tid": "1", "name": "电影", "porn": 2, "total": 20},
+        {"tid": "2", "name": "电视剧", "porn": 1, "total": 20},
+    ],
+}
+verdict, _ = gate(scan_multi)
+check("扫描多分类 → mixed_spread", verdict == "mixed_spread")
+
 print()
 if fails:
     print(f"FAILED {len(fails)}: " + "、".join(fails))

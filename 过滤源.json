@@ -23,7 +23,8 @@
                 "search_porn": [
                     "每晚与隔壁男人怀孕性爱"
                 ],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {
@@ -52,7 +53,8 @@
                     "Lilian, the Perverted Virgin (1984) – Vintage Spanish Porn Movie",
                     "Dangerous Tides (1998) – Retro American Porn Movie"
                 ],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {
@@ -81,7 +83,8 @@
                 "probe_label_porn": 0,
                 "probe_labels": 12,
                 "search_porn": [],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {
@@ -108,7 +111,8 @@
                 "probe_label_porn": 4,
                 "probe_labels": 8,
                 "search_porn": [],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {
@@ -135,7 +139,8 @@
                 "search_porn": [],
                 "adult_detail_types": [
                     "AV解说 / 女教师 无码"
-                ]
+                ],
+                "adult_category_hits": []
             }
         },
         {
@@ -145,7 +150,7 @@
             "api": "./脚本/xhamster.py",
             "status": "excluded_adult",
             "category": "成人内容",
-            "reason": "成人内容: 熟女老师Sara Jay",
+            "reason": "成人内容: 混合色情源（色情片跨分类/普通搜索直出色情片）",
             "hosts": [
                 "https://zh.xhamster1.desi"
             ],
@@ -153,15 +158,42 @@
             "evidence": {
                 "adult_classes": [],
                 "hidden_types": [],
-                "probe_porn": 6,
+                "probe_porn": 3,
                 "probe_named": 14,
-                "probe_label_porn": 6,
+                "probe_label_porn": 3,
                 "probe_labels": 14,
                 "search_porn": [
-                    "打手枪射精合集 Vol 7",
+                    "苗条的Yuna Shiratori在加入熟女群交行动之前给口交  Jav HD",
+                    "日本老男人和青少年的无码 JAV 禁忌群交派对，完整 JAV 色情与深度内射 | 短片 1  Scout 69",
                     "AI 生成 ||小燕让青林吹他的大鸡巴..直到...Aaaahhhh  WDK13"
                 ],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": [
+                    {
+                        "tid": "/4k",
+                        "name": "4K",
+                        "porn": 4,
+                        "total": 52
+                    },
+                    {
+                        "tid": "two_click_/categories/chinese",
+                        "name": "国产",
+                        "porn": 5,
+                        "total": 58
+                    },
+                    {
+                        "tid": "/newest",
+                        "name": "最新",
+                        "porn": 6,
+                        "total": 54
+                    },
+                    {
+                        "tid": "/best",
+                        "name": "最佳",
+                        "porn": 5,
+                        "total": 54
+                    }
+                ]
             }
         },
         {
@@ -190,7 +222,8 @@
                     "Porno Express 2 (1982) – Retro German Porn Movie",
                     "Cosce Chiuse Spalancate (1999) – Vintage Italian Porn Movie"
                 ],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {
@@ -210,12 +243,32 @@
                     "黑料吃瓜"
                 ],
                 "hidden_types": [],
-                "probe_porn": 3,
+                "probe_porn": 1,
                 "probe_named": 20,
-                "probe_label_porn": 3,
+                "probe_label_porn": 1,
                 "probe_labels": 20,
                 "search_porn": [],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": [
+                    {
+                        "tid": "video",
+                        "name": "蜜桃视频",
+                        "porn": 12,
+                        "total": 12
+                    },
+                    {
+                        "tid": "duanju",
+                        "name": "蜜桃短剧",
+                        "porn": 3,
+                        "total": 32
+                    },
+                    {
+                        "tid": "guochan",
+                        "name": "国产精品",
+                        "porn": 4,
+                        "total": 30
+                    }
+                ]
             }
         },
         {
@@ -245,7 +298,8 @@
                     "Nana_taipei—圣诞化身性感礼物 狂榨男友精液猛烈颜射欲仙欲死",
                     "御姐饼干姐姐母狗化！被调教成专属肉便器，欲仙欲死"
                 ],
-                "adult_detail_types": []
+                "adult_detail_types": [],
+                "adult_category_hits": []
             }
         },
         {

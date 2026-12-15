@@ -1317,6 +1317,14 @@ def adult_gate(
         else []
     )
     adult_detail = [v for v in detail_values if is_adult_type(v, adult_terms)]
+    scan_hits = [
+        hit for hit in (quality.get("adult_category_hits") or []) if isinstance(hit, dict)
+    ]
+    scan_types: list[str] = []
+    for hit in scan_hits:
+        key = str(hit.get("name") or hit.get("tid") or "").strip()
+        if key and key not in scan_types:
+            scan_types.append(key)
 
     quality["adult_evidence"] = {
         "adult_classes": adult_classes[:8],
@@ -1327,6 +1335,15 @@ def adult_gate(
         "probe_labels": len(labels),
         "search_porn": porn_search[:5],
         "adult_detail_types": adult_detail[:5],
+        "adult_category_hits": [
+            {
+                "tid": str(hit.get("tid") or ""),
+                "name": str(hit.get("name") or ""),
+                "porn": int(hit.get("porn") or 0),
+                "total": int(hit.get("total") or 0),
+            }
+            for hit in scan_hits[:8]
+        ],
     }
 
     # 第一道门槛：命中 2 个及以上分类 → 纯色情源。
@@ -1351,7 +1368,10 @@ def adult_gate(
     # 分类/详情没有成人信号，普通搜索也没出色情片：探针里零星命中几部色情片
     # （正常源和聚合库共享片名）不算混合源，避免误杀。实测 EcoHub/FoFo/OK看剧
     # 等正常源都只有 1/20 探针命中。
-    if not (adult_classes or hidden or adult_detail) and not porn_search:
+    if (
+        not (adult_classes or hidden or adult_detail or scan_types)
+        and not porn_search
+    ):
         return "clean", []
 
     # 正常关键词搜索直接返回色情片：这类内容无法靠单一分类挡住（搜索入口漏出），
@@ -1373,6 +1393,9 @@ def adult_gate(
         # （瓜子APP 的隐藏类型 75）：能靠单一类型挡住，就保留源 + 过滤该类型。
         if len(hidden) == 1:
             return "mixed_fixed", hidden[:1]
+        # 分类扫描显示色情片只落在一个首页分类 → 保留源 + 过滤该分类。
+        if len(scan_types) == 1:
+            return "mixed_fixed", scan_types[:1]
         # 列表没带分类时，用色情片详情里的分类。
         keys = set(adult_detail)
         if not keys:
@@ -2201,6 +2224,7 @@ def build_filtered_sources(
                 "probe_labels": evidence.get("probe_labels", 0),
                 "search_porn": evidence.get("search_porn") or [],
                 "adult_detail_types": evidence.get("adult_detail_types") or [],
+                "adult_category_hits": evidence.get("adult_category_hits") or [],
             }
         sites.append(site)
     priority = {

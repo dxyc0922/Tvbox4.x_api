@@ -174,6 +174,10 @@ def reusable_from_cache(
         return False
     if kw_fingerprint and entry.get("kw_fingerprint") != kw_fingerprint:
         return False
+    # 旧缓存没有分类扫描结果（adult_category_hits），强制重测一次补齐字段。
+    result = entry.get("result")
+    if not isinstance(result, dict) or "adult_category_hits" not in result:
+        return False
     last = int(entry.get("last_analyzed_round") or 0)
     return 0 < last and round_num - last < REUSE_MAX_AGE_ROUNDS
 
