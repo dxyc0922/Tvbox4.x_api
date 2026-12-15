@@ -2185,13 +2185,14 @@ FILTER_CATEGORIES: dict[str, str] = {
 }
 FILTER_CATEGORY_ORDER = [
     "成人内容", "功能校验失败", "资源站聚合", "需解析/无可用线路",
-    "配置排除", "重复脚本",
+    "配置排除", "重复脚本", "站点不可达", "未找到 host",
+    "非 TVBox 脚本", "下载失败",
 ]
-# 只把「被规则过滤」的源写进 过滤源.json；下载失败/不可达/无 host 属于基础设施
-# 无效源，数量大（本轮 600+）且已在 validation-report.json 里，不铺进来。
+# 所有没进入 接口.json 的源都写入 过滤源.json（含不可达/无 host/跳过等）。
 FILTER_LISTED_STATUSES = {
     "excluded_adult", "functional_fail", "resource_station",
     "parse_required", "excluded", "duplicate",
+    "invalid", "no_host", "skipped", "download_failed",
 }
 
 
@@ -2204,8 +2205,8 @@ def build_filtered_sources(
     """生成与 接口.json 同构的过滤源清单。
 
     顶层字段（wallpaper/lives/doh/rules/ads/hosts/ijk 等）照抄接口配置，
-    sites 里放本轮被规则过滤的源；站点条目沿用 key/name/type/api 格式，
-    并附加 status/category/reason/hosts，成人源再带 verdict/evidence。
+    sites 里放本轮所有没进入接口的源（含不可达/无 host/跳过等）；站点条目沿用
+    key/name/type/api 格式，并附加 status/category/reason/hosts，成人源再带 verdict/evidence。
     """
     sites: list[dict[str, Any]] = []
     for result in results:
