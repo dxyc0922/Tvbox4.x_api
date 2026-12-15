@@ -58,8 +58,13 @@ ZY_CDN_PATTERNS: tuple[str, ...] = (
     "ppqrrs", "qqqrst", "hhuus",  # 混淆资源站 CDN（一起看/APP影院1 实测确认）
     "bdzybf",              # 百度资源（b3.bdzybf22.com，99短剧网实测）
     # 抽查实测补录：缩写聚合脚本的资源站 CDN
-    "bfikuncdn", "wlcdn88", "dious", "ly166", "xgplay13", "taopianplay",
+    "bfikuncdn", "wlcdn88", "dious", "ly166", "xgplay", "taopianplay",
     "kuktxu", "2767.org", "892539",  # 抽查实测：不卡影视/花都影视/caoliushipinqu 资源站
+    # 补录：残留混合源里发现的资源站 CDN
+    "czzyplay",            # 厂长资源（分享爱影/茶杯虎 CZ）
+    "yyzy",                # 优质资源 API 域名（yyzy-tv.vip）
+    "bfllvip",             # 暴风资源镜像（看看剧 稳定-BF / 分享爱影 暴风）
+    "wgslsw",              # 樱花资源（多瑙影院 YH=yhzy）
 )
 # 只要求**左边界**（host 开头或 `.`/`-` 之后）：资源站 CDN 常带数字后缀
 # （rrcdnbf6 / yzzy31 / fengbao13 / modujx10 / cdnlz14 / ruiplay18），若也要求右
@@ -86,6 +91,11 @@ ZY_FLAG_KEYWORDS: tuple[str, ...] = (
     "ikun", "速播", "站外",  # ikun资源/速播资源/站外(第三方采集站，dd脚本实测)
     "西瓜", "淘宝片", "天空", "卧龙", "拍律",  # 抽查实测资源站名
     "xiguam3u8", "ikm3u8", "tpm3u8", "rym3u8", "taopian",  # 拼音资源站名(咸鱼/电影人生实测)
+    "厂长",                    # 厂长资源（分享爱影/茶杯虎）
+    "优质",                    # 优质资源（分享爱影/FoFo 的「优质」线路）
+    "天涯", "八戒", "闪电",      # 天涯/八戒/闪电资源（果果短剧/奇优影院实测）
+    "幼稚",                    # 果果短剧把 1080zyk（优质资源）显示成「幼稚线路」
+    "bfzym3u8", "ffzym3u8", "lzym3u8", "fym3u8",  # 资源站 m3u8 代码（河豚/极速追剧实测）
 )
 # 裸数字（1080zyk=1080资源库 / 360=360资源）：只匹配「数字后不是 P」的情形。
 # 1080P / 360P 是**分辨率标注**（如「蓝光1080P(登录专享)」是自有线路），不是资源站；
@@ -100,6 +110,8 @@ ZY_FLAG_CODE_RE = re.compile(
 )
 # lzm3u8 这类「缩写+m3u8」变体（云播(lzm3u8)），单独匹配避免误伤 lzvideo。
 ZY_FLAG_M3U8_RE = re.compile(r"(?i)\b(?:lz|ff|bf|yz|sn|ik|bd|ry)m3u8\b")
+# 资源站「云」代理线路名（Gimy劇迷实测：DYun/XLYun/WYun/IKYun/JSyun...）。
+ZY_FLAG_YUN_RE = re.compile(r"(?i)\b[A-Z]{1,5}yun\b")
 # 纯缩写 flag（占位符型脚本：detail 只给 id|name|0，没有真实 URL，运行时 CDN
 # 签名失效，只能靠名字判定）。实测「一起看」这些缩写对应的全是资源站 CDN：
 #   WJ=ppqrrs SD=qqqrst HH=hhuus MT=tix8opu JY=kuktxu（混淆资源站域名）
@@ -112,6 +124,8 @@ ZY_FLAG_EXACT_CODES: frozenset[str] = frozenset({
     # 荐片缩写（实测对应资源站 CDN）：SN=索尼 WJ=玩剧 IK=ikun PL=拍律
     # WL=卧龙 MZ=魔爪 BD=百度 TK=天空 IQY=爱奇艺 RY=如意
     "IK", "PL", "WL", "MZ", "TK", "IQY", "RY",
+    # 多瑙影院源站缩写 / 茶杯虎：MD=魔都 GS=光速 YH=樱花(yhzy) CZ=厂长(czzy)
+    "MD", "GS", "YH", "CZ",
 })
 # 括号代码形式（线路2(lz) / 线路3(ff) / 线路1(nby) / 线路4(bf)）：线路名后跟括号内
 # 的两字母资源站缩写。只收录**已确认**的缩写：
@@ -197,6 +211,10 @@ def match_resource_station(url: str, flag: str = "") -> str:
     api_url = url
     if ZY_API_RE.search(api_url):
         return "采集站API"
+    low_url = api_url.lower()
+    for kw in ZY_FLAG_KEYWORDS:
+        if kw.lower().endswith("m3u8") and kw.lower() in low_url:
+            return f"资源站URL({kw})"
     host = _host(url)
     if host and ZY_CDN_RE.search(host):
         return f"资源站CDN({host})"
@@ -216,6 +234,8 @@ def match_resource_station(url: str, flag: str = "") -> str:
     if ZY_FLAG_PAREN_RE.search(flag):
         return f"资源站缩写({flag.strip()})"
     if ZY_FLAG_M3U8_RE.search(flag):
+        return f"资源站缩写({flag.strip()})"
+    if ZY_FLAG_YUN_RE.search(flag):
         return f"资源站缩写({flag.strip()})"
     # 纯缩写精确匹配（占位符型脚本，CDN 签名在 detail 阶段不可用）。
     if flag.strip().upper() in ZY_FLAG_EXACT_CODES:
@@ -321,7 +341,12 @@ def classify_source(
     declared_has_own = any(
         any(kw in name for kw in ZY_FLAG_NEGATIVE_KEYWORDS) for name in declared
     )
-    if sampled_all_zy and declared and not declared_has_own:
+    if (
+        sampled_all_zy
+        and declared
+        and not declared_has_own
+        and n_declared_z == len(declared)
+    ):
         pure = True
     elif declared:
         # 纯缩写占比 ≥60% → 资源站聚合型脚本（占位符线路，全是采集站缩写）。

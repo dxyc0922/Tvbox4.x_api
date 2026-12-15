@@ -340,13 +340,25 @@
             ]
         },
         {
+            "key": "wzxxcz_ec059e0ee176",
+            "name": "FoFo影院",
+            "type": 3,
+            "api": "./脚本/FoFo影院.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（5/5 条声明线路全是资源站：量子(1)、优质(1)、如意(1)、天堂(1)）",
+            "hosts": [
+                "https://fofo22.com"
+            ]
+        },
+        {
             "key": "wzxxcz_5be0d200eb85",
             "name": "Gimy劇迷",
             "type": 3,
             "api": "./脚本/Gimy劇迷.py",
             "status": "resource_station",
             "category": "资源站聚合",
-            "reason": "资源站聚合源（4/17 条声明线路全是资源站：DYun、DTYun、GYun、NYun）",
+            "reason": "资源站聚合源（17/17 条声明线路全是资源站：DYun、DTYun、GYun、NYun）",
             "hosts": [
                 "https://gimytv.biz"
             ]
@@ -373,6 +385,18 @@
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：暴风）",
             "hosts": [
                 "https://zip0.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_eeae3817b297",
+            "name": "fofo11",
+            "type": 3,
+            "api": "./脚本/fofo11.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（5/5 条声明线路全是资源站：量子(1)、优质(1)、如意(1)、天堂(1)）",
+            "hosts": [
+                "https://fofo11.com"
             ]
         },
         {
@@ -412,18 +436,6 @@
             ]
         },
         {
-            "key": "wzxxcz_8e9379b26b1a",
-            "name": "云朵视频",
-            "type": 3,
-            "api": "./脚本/云朵视频.py",
-            "status": "resource_station",
-            "category": "资源站聚合",
-            "reason": "资源站聚合源（4/5 条声明线路全是资源站：线路1、线路2、线路3、线路5）",
-            "hosts": [
-                "https://egradiomarketing.com"
-            ]
-        },
-        {
             "key": "wzxxcz_569f3b5ad567",
             "name": "共和国动漫",
             "type": 3,
@@ -433,6 +445,18 @@
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：ghgyun、dmyun）",
             "hosts": [
                 "https://www.ghgdm.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_14046fe98d88",
+            "name": "分享爱影",
+            "type": 3,
+            "api": "./脚本/分享爱影.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（4/4 条声明线路全是资源站：暴风、厂长、西瓜、优质）",
+            "hosts": [
+                "https://iys.cc"
             ]
         },
         {
@@ -496,6 +520,18 @@
             ]
         },
         {
+            "key": "wzxxcz_131cdc217285",
+            "name": "多瑙影院",
+            "type": 3,
+            "api": "./脚本/多瑙影院.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：MD、YH）",
+            "hosts": [
+                "https://dnvod.org"
+            ]
+        },
+        {
             "key": "wzxxcz_d978103187ac",
             "name": "大米星球",
             "type": 3,
@@ -506,18 +542,6 @@
             "hosts": [
                 "http://dmxq22.com",
                 "https://gimg0.baidu.com"
-            ]
-        },
-        {
-            "key": "wzxxcz_b91c700aaf47",
-            "name": "奇优影院",
-            "type": 3,
-            "api": "./脚本/奇优影院.py",
-            "status": "resource_station",
-            "category": "资源站聚合",
-            "reason": "资源站聚合源（4/6 条声明线路全是资源站：闪电、红牛、无尽、八戒）",
-            "hosts": [
-                "https://www.qivod.com"
             ]
         },
         {
@@ -611,7 +635,7 @@
             "api": "./脚本/果果短剧.py",
             "status": "resource_station",
             "category": "资源站聚合",
-            "reason": "资源站聚合源（4/6 条声明线路全是资源站：魔都线路、暴风线路、非凡线路、天堂线路）",
+            "reason": "资源站聚合源（6/6 条声明线路全是资源站：魔都线路、暴风线路、非凡线路、天堂线路）",
             "hosts": [
                 "https://baidu.com.ifengying.cn"
             ]
@@ -662,6 +686,18 @@
             "reason": "资源站聚合源（2/2 条声明线路全是资源站：天堂云、量子云）",
             "hosts": [
                 "https://www.kanxiya.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_075e73129a50",
+            "name": "看看剧",
+            "type": 3,
+            "api": "./脚本/看看剧.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（2/2 条声明线路全是资源站：稳定-BF、稳定-DY）",
+            "hosts": [
+                "https://www.kkju.app"
             ]
         },
         {
@@ -870,6 +906,18 @@
             "reason": "资源站聚合源（1/1 条声明线路全是资源站：高清云播）",
             "hosts": [
                 "https://jiyaogroup.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_ba00ddcdf2c4",
+            "name": "麒麟影视",
+            "type": 3,
+            "api": "./脚本/麒麟影视.py",
+            "status": "resource_station",
+            "category": "资源站聚合",
+            "reason": "资源站聚合源（1/1 条声明线路全是资源站：默认）",
+            "hosts": [
+                "https://www.qlys.cc"
             ]
         },
         {
@@ -1166,6 +1214,18 @@
             "reason": "所有线路需内置解析(1条)，环境无内置解析器无法播放",
             "hosts": [
                 "https://pianku.api.mgtv.com"
+            ]
+        },
+        {
+            "key": "wzxxcz_968608d1f29b",
+            "name": "茶杯虎影视",
+            "type": 3,
+            "api": "./脚本/茶杯虎影视.py",
+            "status": "parse_required",
+            "category": "需解析/无可用线路",
+            "reason": "所有线路均不可播（资源站/需第三方解析/黑名单）: CZ、TX",
+            "hosts": [
+                "https://cuptgr.com"
             ]
         },
         {

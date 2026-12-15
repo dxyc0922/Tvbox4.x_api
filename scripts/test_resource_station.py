@@ -63,6 +63,24 @@ pos = [
     ("", "线路4(bf)", "括号bf(新增)"),
     ("", "线路（lz）", "全角括号lz"),
     ("", "红牛(HN)", "红牛关键词"),
+    ("https://svip.czzyplay.com/x.m3u8", "", "厂长CDN"),
+    ("https://api.yyzy-tv.vip/x.m3u8", "", "优质CDN(yyzy)"),
+    ("", "优质(1)", "优质名字"),
+    ("https://s2.bfllvip.com/x.m3u8", "", "暴风镜像CDN"),
+    ("https://vod12.wgslsw.com/x.m3u8", "", "樱花CDN"),
+    ("https://svip.xgplay17.com/x.m3u8", "", "西瓜CDN(xgplay17)"),
+    ("https://xgplay20.dibgrt.com/x.m3u8", "", "西瓜CDN(xgplay20)"),
+    ("561|bfzym3u8|47", "", "资源站URL(bfzym3u8)"),
+    ("", "CZ", "CZ缩写(厂长)"),
+    ("", "MD", "MD缩写(魔都)"),
+    ("", "GS", "GS缩写(光速)"),
+    ("", "YH", "YH缩写(樱花)"),
+    ("", "厂长", "厂长名字"),
+    ("", "B超高清 (bfzym3u8)", "bfzym3u8名字"),
+    ("", "F蓝光 (fym3u8)", "fym3u8名字"),
+    ("", "XLYun", "Yun缩写(新浪云)"),
+    ("", "IKYun", "Yun缩写(ikun云)"),
+    ("", "天涯线路", "天涯资源名"),
 ]
 for url, flag, label in pos:
     check(f"{label}: {url or flag}", is_zy(url, flag))
@@ -94,6 +112,8 @@ neg = [
     ("", "4K(123)", "纯数字括号"),
     ("", "备用1（视频内广告勿信）", "中文说明括号"),
     ("", "蓝光1080P(登录专享)", "1080P+中文括号"),
+    ("https://m3u8.meilinvps.com/x.m3u8", "蓝光4K (zijianm3u8)", "自建m3u8 不误判"),
+    ("", "小鹿云", "中文云非 Yun"),
 ]
 for url, flag, label in neg:
     check(f"{label}: 非资源站", not is_zy(url, flag))
@@ -164,6 +184,11 @@ declared = [p["flag"] for p in pure_lines] + [
 c = rs.classify_source(pure_lines, declared_flags=declared)
 check("24 条声明含自有线路 → pure=False", c["pure"] is False)
 check("n_declared_z < n_declared", c["n_declared_z"] < c["n_declared"])
+
+# 采样全命中但声明里还有未识别的线路（如 iysdq/影视大全 的 E线/G线）→ 不能判纯。
+partial = [p["flag"] for p in pure_lines] + ["E线", "G线"]
+c = rs.classify_source(pure_lines, declared_flags=partial)
+check("声明 4/6 识别 → pure=False", c["pure"] is False)
 
 # 全部声明都是资源站名 → 仍判纯。
 all_zy = [p["flag"] for p in pure_lines] + ["暴风HD"] * 16

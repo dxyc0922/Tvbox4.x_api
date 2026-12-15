@@ -29,12 +29,6 @@
             "api": "./脚本/EcoHub影视🍀TG @hshsjk9.py"
         },
         {
-            "key": "wzxxcz_ec059e0ee176",
-            "name": "FoFo影院",
-            "type": 3,
-            "api": "./脚本/FoFo影院.py"
-        },
-        {
             "key": "wzxxcz_637434c49386",
             "name": "FreeOK",
             "type": 3,
@@ -59,12 +53,6 @@
             "api": "./脚本/dd.py"
         },
         {
-            "key": "wzxxcz_eeae3817b297",
-            "name": "fofo11",
-            "type": 3,
-            "api": "./脚本/fofo11.py"
-        },
-        {
             "key": "wzxxcz_329e4974d814",
             "name": "iysdq",
             "type": 3,
@@ -83,6 +71,12 @@
             "api": "./脚本/kanju41.py"
         },
         {
+            "key": "wzxxcz_8e9379b26b1a",
+            "name": "云朵视频",
+            "type": 3,
+            "api": "./脚本/云朵视频.py"
+        },
+        {
             "key": "wzxxcz_6fabb7d1442e",
             "name": "低端影视",
             "type": 3,
@@ -93,12 +87,6 @@
             "name": "分享央视",
             "type": 3,
             "api": "./脚本/分享央视.py"
-        },
-        {
-            "key": "wzxxcz_14046fe98d88",
-            "name": "分享爱影",
-            "type": 3,
-            "api": "./脚本/分享爱影.py"
         },
         {
             "key": "wzxxcz_2c62e818e467",
@@ -173,12 +161,6 @@
             "api": "./脚本/多多影视.py"
         },
         {
-            "key": "wzxxcz_131cdc217285",
-            "name": "多瑙影院",
-            "type": 3,
-            "api": "./脚本/多瑙影院.py"
-        },
-        {
             "key": "wzxxcz_a3550acdbc71",
             "name": "央库云",
             "type": 3,
@@ -189,6 +171,12 @@
             "name": "央视片库",
             "type": 3,
             "api": "./脚本/综/央视片库.py"
+        },
+        {
+            "key": "wzxxcz_b91c700aaf47",
+            "name": "奇优影院",
+            "type": 3,
+            "api": "./脚本/奇优影院.py"
         },
         {
             "key": "wzxxcz_080b8ac6d79f",
@@ -305,22 +293,10 @@
             "api": "./脚本/综/看客TV.py"
         },
         {
-            "key": "wzxxcz_075e73129a50",
-            "name": "看看剧",
-            "type": 3,
-            "api": "./脚本/看看剧.py"
-        },
-        {
             "key": "wzxxcz_7f8aa687b404",
             "name": "看看鸭",
             "type": 3,
             "api": "./脚本/看看鸭.py"
-        },
-        {
-            "key": "wzxxcz_968608d1f29b",
-            "name": "茶杯虎影视",
-            "type": 3,
-            "api": "./脚本/茶杯虎影视.py"
         },
         {
             "key": "wzxxcz_8580dbe77199",
@@ -351,12 +327,6 @@
             "name": "高清点播",
             "type": 3,
             "api": "./脚本/高清点播.py"
-        },
-        {
-            "key": "wzxxcz_ba00ddcdf2c4",
-            "name": "麒麟影视",
-            "type": 3,
-            "api": "./脚本/麒麟影视.py"
         }
     ],
     "lives": [
