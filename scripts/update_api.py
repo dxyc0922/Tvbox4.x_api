@@ -2202,48 +2202,65 @@ def build_filtered_sources(
     base: dict[str, Any],
     results: list[ScriptResult],
 ) -> dict[str, Any]:
-    """生成与 接口.json 同构的过滤源清单。
+    """生成符合 TVBox 配置规范的过滤源清单。
 
     顶层字段（wallpaper/lives/doh/rules/ads/hosts/ijk 等）照抄接口配置，
-    sites 里放本轮所有没进入接口的源（含不可达/无 host/跳过等）；站点条目沿用
-    key/name/type/api 格式，并附加 status/category/reason/hosts，成人源再带 verdict/evidence。
+    sites 里放本轮所有没进入接口的源（含不可达/无 host/跳过等）；站点条目只保留
+    TVBox 标准字段 key/name/type/api，并按 key/name/api/脚本内容指纹去重，
+    同时排除已在接口.json 中出现的站点。成人源排最前。
     """
-    sites: list[dict[str, Any]] = []
+    base_sites = [
+        site for site in (base.get("sites") or []) if isinstance(site, dict)
+    ]
+    seen_keys = {
+        str(site["key"]) for site in base_sites if site.get("key") not in (None, "")
+    }
+    seen_names = {
+        re.sub(r"\s+", "", str(site["name"])).casefold()
+        for site in base_sites
+        if site.get("name") not in (None, "")
+    }
+    seen_apis = {
+        str(site["api"]).casefold()
+        for site in base_sites
+        if site.get("api") not in (None, "")
+    }
+    seen_fingerprints: set[str] = set()
+
+    priority = {
+        name: index for index, name in enumerate(FILTER_CATEGORY_ORDER)
+    }
+    candidates: list[tuple[dict[str, Any], ScriptResult, str]] = []
     for result in results:
         if result.status not in FILTER_LISTED_STATUSES:
             continue
         category = FILTER_CATEGORIES.get(result.status, result.status)
         site = build_entry(config, result.filename, filenames.get(result.filename, 0))
-        site["status"] = result.status
-        site["category"] = category
-        site["reason"] = result.error or ""
-        site["hosts"] = result.hosts[:3]
-        if result.status == "excluded_adult":
-            quality = result.quality or {}
-            evidence = quality.get("adult_evidence") or {}
-            site["verdict"] = quality.get("adult_verdict") or "unknown"
-            site["evidence"] = {
-                "adult_classes": evidence.get("adult_classes") or [],
-                "hidden_types": evidence.get("hidden_types") or [],
-                "probe_porn": evidence.get("probe_porn", 0),
-                "probe_named": evidence.get("probe_named", 0),
-                "probe_label_porn": evidence.get("probe_label_porn", 0),
-                "probe_labels": evidence.get("probe_labels", 0),
-                "search_porn": evidence.get("search_porn") or [],
-                "adult_detail_types": evidence.get("adult_detail_types") or [],
-                "adult_category_hits": evidence.get("adult_category_hits") or [],
-            }
-        sites.append(site)
-    priority = {
-        name: index for index, name in enumerate(FILTER_CATEGORY_ORDER)
-    }
-    sites.sort(
-        key=lambda site: (
-            priority.get(str(site["category"]), len(priority)),
-            str(site["name"]),
-            str(site["key"]),
+        candidates.append((site, result, category))
+    candidates.sort(
+        key=lambda item: (
+            priority.get(item[2], len(priority)),
+            str(item[0]["name"]),
+            str(item[0]["key"]),
         )
     )
+
+    sites: list[dict[str, Any]] = []
+    for site, result, _category in candidates:
+        key = str(site.get("key") or "")
+        norm_name = re.sub(r"\s+", "", str(site.get("name") or "")).casefold()
+        api = str(site.get("api") or "").casefold()
+        fingerprint = result.fingerprint or ""
+        if key in seen_keys or norm_name in seen_names or api in seen_apis:
+            continue
+        if fingerprint and fingerprint in seen_fingerprints:
+            continue
+        seen_keys.add(key)
+        seen_names.add(norm_name)
+        seen_apis.add(api)
+        if fingerprint:
+            seen_fingerprints.add(fingerprint)
+        sites.append(site)
     # 保持与接口.json 相同的顶层字段和顺序，只替换 sites。
     data: dict[str, Any] = {}
     for key, value in base.items():

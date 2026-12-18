@@ -23,6 +23,12 @@
       "repo": "6",
       "branch": "main",
       "path": "PY"
+    },
+    {
+      "owner": "qist",
+      "repo": "tvbox",
+      "branch": "master",
+      "path": "py"
     }
   ],
   "output": "接口.json",

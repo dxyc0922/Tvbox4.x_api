@@ -1,192 +1,258 @@
 # -*- coding: utf-8 -*-
 # by @嗷呜
-import json
+import re
 import sys
-import time
-import requests
-from base64 import b64decode, b64encode
-from Crypto.Hash import MD5
 from pyquery import PyQuery as pq
+
 sys.path.append('..')
 from base.spider import Spider
+
 
 class Spider(Spider):
 
     def init(self, extend=""):
-        pass
+        self.extend = extend
 
     def getName(self):
-        pass
+        return "毒舌影视"
 
     def isVideoFormat(self, url):
-        pass
+        return False
 
     def manualVideoCheck(self):
-        pass
+        return False
 
     def destroy(self):
         pass
 
-    host='http://v.rbotv.cn'
+    host = 'https://www.xnhrsb.com/'
 
     headers = {
-        'User-Agent': 'okhttp-okgo/jeasonlzy',
-        'Accept-Language': 'zh-CN,zh;q=0.8'
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 10; Mobile) '
+                      'AppleWebKit/537.36 (KHTML, like Gecko) '
+                      'Chrome/114.0.0.0 Mobile Safari/537.36',
+        'Referer': host,
     }
 
+    # 对应 js 里的 class_name / class_url
+    classes_config = [
+        ("电影", "1"),
+        ("电视剧", "2"),
+        ("综艺", "3"),
+        ("动漫", "4"),
+        ("短剧", "5"),
+        ("豆瓣", "duoban"),
+    ]
+
     def homeContent(self, filter):
-        data=requests.post(f'{self.host}/v3/type/top_type',headers=self.headers,files=self.getfiles({'': (None, '')})).json()
         result = {}
         classes = []
-        filters = {}
-        for k in data['data']['list']:
+        vlist = []
+
+        # 静态分类
+        for name, tid in self.classes_config:
             classes.append({
-                'type_name': k['type_name'],
-                'type_id': k['type_id']
+                "type_name": name,
+                "type_id": tid
             })
-            fts = []
-            for i,x in k.items():
-                if isinstance(x, list) and len(x)>2:
-                    fts.append({
-                        'name': i,
-                        'key': i,
-                        'value': [{'n': j, 'v': j} for j in x if j and j!= '全部']
-                    })
-            if len(fts):filters[k['type_id']] = fts
+
+        # 首页推荐，沿用一级规则里的 .mrb ul li
+        rsp = self.fetch(self.host, headers=self.headers)
+        data = pq(rsp.text)
+
+        # 一级: '.mrb&&ul li;.dytit&&Text;.lazy&&data-original;.hdinfo&&Text;a&&href'
+        vlist.extend(self.getlist(data('.mrb ul li')))
+
         result['class'] = classes
-        result['filters'] = filters
+        result['list'] = vlist
         return result
 
     def homeVideoContent(self):
-        data=requests.post(f'{self.host}/v3/type/tj_vod',headers=self.headers,files=self.getfiles({'': (None, '')})).json()
-        return {'list':self.getv(data['data']['cai']+data['data']['loop'])}
+        return {}
 
     def categoryContent(self, tid, pg, filter, extend):
-        files = {
-            'type_id': (None, tid),
-            'limit': (None, '12'),
-            'page': (None, pg)
+        # js: url: '/dsshiyisw/fyclass--------fypage---.html'
+        url = f'{self.host}dsshiyisw/{tid}--------{pg}---.html'
+        rsp = self.fetch(url, headers=self.headers)
+        data = pq(rsp.text)
+
+        videos = self.getlist(data('.mrb ul li'))
+
+        result = {
+            'list': videos,
+            'page': pg,
+            'pagecount': 9999,
+            'limit': 90,
+            'total': 999999
         }
-        for k,v in extend.items():
-            if k=='extend':k='class'
-            files[k] = (None, v)
-        data=requests.post(f'{self.host}/v3/home/type_search',headers=self.headers,files=self.getfiles(files)).json()
-        result = {}
-        result['list'] = self.getv(data['data']['list'])
-        result['page'] = pg
-        result['pagecount'] = 9999
-        result['limit'] = 90
-        result['total'] = 999999
         return result
 
     def detailContent(self, ids):
-        data=requests.post(f'{self.host}/v3/home/vod_details',headers=self.headers,files=self.getfiles({'vod_id': (None, ids[0])})).json()
-        v=data['data']
+        vid = ids[0]
+        if not vid.startswith('http'):
+            if vid.startswith('/'):
+                url = self.host.rstrip('/') + vid
+            else:
+                url = self.host.rstrip('/') + '/' + vid
+        else:
+            url = vid
+
+        rsp = self.fetch(url, headers=self.headers)
+        data = pq(rsp.text)
+
+        # 二级: title/img/desc/content/tabs/lists
+        # title: 'h1&&Text;.moviedteail_list li&&a&&Text'
+        name = data('h1').text()
+
+        info_list = data('.moviedteail_list li')
+
+        def li_text(idx):
+            return info_list.eq(idx).text() if idx < len(info_list) else ''
+
+        # 参考 desc 顺序，大致映射
+        # desc: '.moviedteail_list li:eq(3)&&Text;
+        #        .moviedteail_list li:eq(2)&&Text;
+        #        .moviedteail_list li:eq(1)&&Text;
+        #        .moviedteail_list li:eq(6)&&Text;
+        #        .moviedteail_list li:eq(4)&&Text'
+        type_name = li_text(3)
+        director = li_text(2)
+        actor = li_text(1)
+        remarks = li_text(6)
+        year_or_area = li_text(4)
+
+        pic = data('div.dyimg img').attr('src') or ''
+        if pic and not pic.startswith('http'):
+            if pic.startswith('/'):
+                pic = self.host.rstrip('/') + pic
+            else:
+                pic = self.host.rstrip('/') + '/' + pic
+
+        content = data('.yp_context').text()
+
         vod = {
-            'vod_name': v.get('vod_name'),
-            'type_name': v.get('type_name'),
-            'vod_year': v.get('vod_year'),
-            'vod_area': v.get('vod_area'),
-            'vod_remarks': v.get('vod_remarks'),
-            'vod_actor': v.get('vod_actor'),
-            'vod_director': v.get('vod_director'),
-            'vod_content': pq(pq(v.get('vod_content','无') or '无').text()).text()
+            'vod_id': vid,
+            'vod_name': name,
+            'vod_pic': pic,
+            'type_name': type_name,
+            'vod_year': year_or_area,
+            'vod_area': '',
+            'vod_remarks': remarks,
+            'vod_actor': actor,
+            'vod_director': director,
+            'vod_content': content,
+            'vod_play_from': '',
+            'vod_play_url': ''
         }
-        n,p=[],[]
-        for o,i in enumerate(v['vod_play_list']):
-            n.append(f"线路{o+1}({i.get('flag')})")
-            c=[]
-            for j in i.get('urls'):
-                d={'url':j.get('url'),'p':i.get('parse_urls'),'r':i.get('referer'),'u':i.get('ua')}
-                c.append(f"{j.get('name')}${self.e64(json.dumps(d))}")
-            p.append('#'.join(c))
-        vod.update({'vod_play_from':'$$$'.join(n),'vod_play_url':'$$$'.join(p)})
-        return {'list':[vod]}
+
+        # tabs: '.mi_paly_box .ypxingq_t'
+        tabs = [i.text() for i in data('.mi_paly_box .ypxingq_t').items()]
+
+        # lists: '.paly_list_btn:eq(#id) a:gt(0)'
+        # 对应每个 tab 一组播放列表
+        play_lists = []
+        play_uls = list(data('.paly_list_btn').items())
+
+        for idx, ul in enumerate(play_uls):
+            items = []
+            for i, a in enumerate(ul('a').items()):
+                # a:gt(0) => 跳过第一个
+                if i == 0:
+                    continue
+                title = a.text()
+                href = a.attr('href') or ''
+                if href and not href.startswith('http'):
+                    if href.startswith('/'):
+                        href = self.host.rstrip('/') + href
+                    else:
+                        href = self.host.rstrip('/') + '/' + href
+                items.append(f'{title}${href}')
+            play_lists.append('#'.join(items))
+
+        vod['vod_play_from'] = '$$$'.join(tabs)
+        vod['vod_play_url'] = '$$$'.join(play_lists)
+
+        return {'list': [vod]}
 
     def searchContent(self, key, quick, pg="1"):
-        files = {
-            'limit': (None, '12'),
-            'page': (None, pg),
-            'keyword': (None, key),
+        # js: searchUrl: '/dsshiyisc/**----------fypage---.html'
+        url = f'{self.host}dsshiyisc/{key}----------{pg}---.html'
+        rsp = self.fetch(url, headers=self.headers)
+        data = pq(rsp.text)
+
+        videos = self.getlist(data('.mrb ul li'))
+        return {
+            'list': videos,
+            'page': pg
         }
-        data=requests.post(f'{self.host}/v3/home/search',headers=self.headers,files=self.getfiles(files)).json()
-        return {'list':self.getv(data['data']['list']),'page':pg}
 
     def playerContent(self, flag, id, vipFlags):
-        ids=json.loads(self.d64(id))
-        url=ids['url']
-        if isinstance(ids['p'],list) and len(ids['p']):
-            url=[]
-            for i,x in enumerate(ids['p']):
-                up={'url':ids['url'],'p':x,'r':ids['r'],'u':ids['u']}
-                url.extend([f"解析{i+1}",f"{self.getProxyUrl()}&data={self.e64(json.dumps(up))}"])
-        h={}
-        if ids.get('r'):
-            h['Referer'] = ids['r']
-        if ids.get('u'):
-            h['User-Agent'] = ids['u']
-        return  {'parse': 0, 'url': url, 'header': h}
+        """
+        对应 js 里的 lazy 解析：
+        - 如果页面中存在 player_aaaa 且脚本里有 "url":"xxx.m3u8" 就直接取 m3u8
+        - 否则返回原始地址
+        """
+        if id.startswith('http'):
+            play_url = id
+        else:
+            if id.startswith('/'):
+                play_url = self.host.rstrip('/') + id
+            else:
+                play_url = self.host.rstrip('/') + '/' + id
+
+        p = 0  # 直接返回真实地址，不再二级解析
+
+        # 如果本身就是 m3u8
+        if '.m3u8' in play_url:
+            return {'parse': p, 'url': play_url, 'header': self.headers}
+
+        rsp = self.fetch(play_url, headers=self.headers)
+        html = rsp.text
+
+        # 查找包含 player_aaaa 的脚本并提取 m3u8
+        # js 里正则: /\"url\"\\s*:\\s*\"([^\"]+\\.m3u8[^\"]*)\"/
+        m = re.search(r'"url"\s*:\s*"([^"]+\.m3u8[^"]*)"', html)
+        if m:
+            real = m.group(1).replace('\\/', '/')
+            return {'parse': p, 'url': real, 'header': self.headers}
+
+        # 兜底，返回原地址
+        return {'parse': p, 'url': play_url, 'header': self.headers}
 
     def localProxy(self, param):
-        data=json.loads(self.d64(param['data']))
-        h = {}
-        if data.get('r'):
-            h['Referer'] = data['r']
-        if data.get('u'):
-            h['User-Agent'] = data['u']
-        res=self.fetch(f"{data['p']}{data['url']}",headers=h).json()
-        url=res.get('url') or res['data'].get('url')
-        return [302,'video/MP2T',None,{'Location':url}]
+        return None
 
-    def liveContent(self, url):
-        pass
+    def getlist(self, data):
+        """
+        对应 js 一级/搜索 规则:
+        '.mrb&&ul li;.dytit&&Text;.lazy&&data-original;.hdinfo&&Text;a&&href'
+        """
+        vlist = []
+        for j in data.items():
+            name = j('.dytit').text()
+            pic = j('.lazy').attr('data-original') or ''
+            remark = j('.hdinfo').text()
+            href = j('a').attr('href') or ''
 
-    def getfiles(self, p=None):
-        if p is None:p = {}
-        t=str(int(time.time()))
-        h = MD5.new()
-        h.update(f"7gp0bnd2sr85ydii2j32pcypscoc4w6c7g5spl{t}".encode('utf-8'))
-        s = h.hexdigest()
-        files = {
-            'sign': (None, s),
-            'timestamp': (None, t)
-        }
-        p.update(files)
-        return p
+            if pic and not pic.startswith('http'):
+                if pic.startswith('/'):
+                    pic = self.host.rstrip('/') + pic
+                else:
+                    pic = self.host.rstrip('/') + '/' + pic
 
-    def getv(self,data):
-        videos = []
-        for i in data:
-            if i.get('vod_id') and str(i['vod_id']) != '0':
-                videos.append({
-                    'vod_id': i['vod_id'],
-                    'vod_name': i.get('vod_name'),
-                    'vod_pic': i.get('vod_pic') or i.get('vod_pic_thumb'),
-                    'vod_year': i.get('tag'),
-                    'vod_remarks': i.get('vod_remarks')
-                })
-        return videos
-
-    def e64(self, text):
-        try:
-            text_bytes = text.encode('utf-8')
-            encoded_bytes = b64encode(text_bytes)
-            return encoded_bytes.decode('utf-8')
-        except Exception as e:
-            return ""
-
-    def d64(self,encoded_text):
-        try:
-            encoded_bytes = encoded_text.encode('utf-8')
-            decoded_bytes = b64decode(encoded_bytes)
-            return decoded_bytes.decode('utf-8')
-        except Exception as e:
-            return ""
+            vod_id = href
+            vlist.append({
+                'vod_id': vod_id,
+                'vod_name': name,
+                'vod_pic': pic,
+                'vod_remarks': remark
+            })
+        return vlist
 
 
 
 # ---- TVBox 本地线路过滤（自动生成，勿改） ----
-_TVBOX_DROP_LINES = ["线路2(lz)", "线路3(ff)", "线路4(bf)"]
+_TVBOX_DROP_LINES = []
 
 _TVBOX_ZY_ENABLED = True
 _TVBOX_ZY_CDN = ["ffzy", "feifei", "yzzy", "cdnlz", "lzzy", "lzcdn", "lz-cdn", "bfzy", "rrcdnbf", "fengbao", "ffvip", "7bbffvip", "modujx", "modudm", "mujizybf", "jisuzy", "jisuzyv", "zuidazy", "wsyzym3u8", "xluuss", "bfvvs", "dytt", "phimgood", "ryiplay", "ryplay", "ruyijx", "gsuus", "guangsuzy", "maowushi", "ukuzi", "niuniuzy", "rstu6", "mzm3u8", "ppqrrs", "qqqrst", "hhuus", "bdzybf", "bfikuncdn", "wlcdn88", "dious", "ly166", "xgplay", "taopianplay", "kuktxu", "2767.org", "892539", "czzyplay", "yyzy", "bfllvip", "wgslsw"]
