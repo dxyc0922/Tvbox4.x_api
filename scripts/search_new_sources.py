@@ -1,19 +1,17 @@
 # -*- coding: utf-8 -*-
-"""每周搜索 GitHub 找新可用 TVBox 源仓库。
+"""按代码内容搜索 GitHub 上的 TVBox py 爬虫源仓库。
 
-用户方向6：项目不依赖固定仓库——若删库/分支变动，重新按关键字搜 GitHub
-收集新源。应**每周主动搜一次** GitHub，发现新可用来源加入候选。
+不再依赖 tvbox/接口 等仓库名关键词，而是通过 GitHub Code Search API 搜索
+TVBox Python Spider 的代码特征（`base.spider import Spider`、`class Spider(Spider)`、
+`homeContent`/`searchContent`/`playerContent`、`vod_play_from`/`vod_play_url` 等），
+从命中的代码文件反查所属仓库，再探测仓库中的 py 目录。
 
-流程：
-1. 读 config.json 现有 upstream（排除已接入的）。
-2. GitHub 搜索仓库（多关键词：tvbox / TVBox接口 / 影视源 / spider 等）。
-3. 排除现有仓库；筛选最近活跃 + 有 py 脚本的。
-4. 对候选查 git/trees 找 py 目录，输出建议加入的 upstream。
+需要认证：优先读取环境变量 `GITHUB_TOKEN` / `GH_TOKEN`，未设置时自动从
+本机 `git credential fill` 读取已登录的 GitHub Token。
 
 用法：
-    python scripts/search_new_sources.py            # 搜索 + 输出建议
-    python scripts/search_new_sources.py --dry-run  # 只打印候选，不写建议
-环境变量 GITHUB_TOKEN 可提高搜索限额（匿名 10 req/min）。
+    python scripts/search_new_sources.py            # 搜索 + 写建议报告
+    python scripts/search_new_sources.py --dry-run  # 只打印不写报告
 """
 
 from __future__ import annotations
@@ -21,9 +19,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.parse
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -36,20 +36,46 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "scripts" / "config.json"
 OUTPUT = ROOT / "reports" / "new-source-candidates.json"
 
-# 搜索关键词：TVBox 源仓库常见命名。每个都会搜，去重。
-SEARCH_KEYWORDS = [
-    "tvbox 接口",
-    "TVBox 影视源",
-    "tvbox spider",
-    "TVBox cms",
-    "影视 采集 源",
-    "tvbox 配置",
+# 按代码内容搜索 TVBox Python Spider 的典型特征。
+CODE_SEARCH_QUERIES = [
+    '"base.spider import Spider" language:python',
+    '"class Spider(Spider)" language:python',
+    '"def homeContent" "def searchContent" "def playerContent" language:python',
+    '"def searchContent" "vod_play_url" language:python',
+    '"def detailContent" "def playerContent" "vod_play_from" language:python',
+    '"vod_play_from" "vod_play_url" "def categoryContent" language:python',
 ]
 
-# 只考虑最近活跃的仓库（天内）
+# 只保留最近活跃的仓库（天）。
 MAX_AGE_DAYS = 60
-# 候选里最多查 trees 的仓库数（限速）
-MAX_PROBE = 12
+# 最多探测多少个候选仓库。
+MAX_PROBE = 20
+# 每次代码搜索返回的最大结果数（GitHub API 上限 100）。
+PER_PAGE = 100
+# 代码搜索 API 认证后限速约 10 次/分钟，查询之间留足间隔。
+QUERY_SLEEP = 6.0
+
+
+def get_github_token() -> str:
+    """优先读环境变量，其次从本机 git credential helper 读取已登录的 GitHub Token。"""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if token:
+        return token
+    try:
+        p = subprocess.run(
+            ["git", "credential", "fill"],
+            input="protocol=https\nhost=github.com\n\n",
+            text=True,
+            capture_output=True,
+            timeout=15,
+        )
+        if p.returncode == 0:
+            for line in p.stdout.splitlines():
+                if line.startswith("password="):
+                    return line.split("=", 1)[1].strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ""
 
 
 def github_headers(token: str | None) -> dict[str, str]:
@@ -68,12 +94,7 @@ def _gh_get(
     accelerators: list[str] | str = "",
     timeout: float = 15,
 ) -> requests.Response | None:
-    """GitHub API GET：直连优先，失败/限流降级多个加速镜像。
-
-    多个镜像按优先级降级（gh-proxy.com 挂了换 ghfast.top 等）。gh-proxy 出口
-    是共享 IP，GitHub API 会限流（实测 tree 403），但 search 端点有独立限额
-    （实测 200）。直连本地通常快（~1s），失败才走加速兜底。
-    """
+    """GitHub API GET：直连优先，失败/限流时走加速镜像降级。"""
     if isinstance(accelerators, str):
         accel_list = [accelerators] if accelerators else []
     else:
@@ -86,7 +107,7 @@ def _gh_get(
             r = requests.get(u, headers=hdrs, timeout=timeout)
             if r.status_code == 403:
                 last_err = f"403 rate limit（{url.split('/')[3] if '/' in url else '?'}）"
-                continue  # 限流：试下一个（其他镜像可能有独立限额）
+                continue
             return r
         except requests.RequestException as exc:
             last_err = f"{type(exc).__name__}: {exc}"
@@ -96,33 +117,46 @@ def _gh_get(
     return None
 
 
-def search_repos(
-    keyword: str,
-    token: str | None,
+def search_code(
+    query: str,
+    token: str,
     accelerators: list[str] | str = "",
-    per_page: int = 30,
-) -> list[dict[str, Any]]:
-    """GitHub 搜索仓库，按最近更新排序（直连→多个加速镜像降级）。"""
-    q = urllib.parse.quote(f"{keyword} in:name,description")
-    url = (
-        f"https://api.github.com/search/repositories?q={q}"
-        f"&sort=updated&order=desc&per_page={per_page}"
-    )
+    per_page: int = PER_PAGE,
+) -> list[tuple[str, dict[str, Any], str]]:
+    """调用 GitHub Code Search API，返回 [(full_name, repository, path), ...]。"""
+    q = urllib.parse.quote(query)
+    url = f"https://api.github.com/search/code?q={q}&per_page={per_page}"
     r = _gh_get(url, token, accelerators)
     if r is None:
         return []
+    if r.status_code == 401:
+        print(
+            "  !! GitHub 代码搜索 API 需要认证，请设置 GITHUB_TOKEN 后重试",
+            file=sys.stderr,
+        )
+        return []
     if r.status_code == 403:
-        print(f"  !! 搜索限流（{keyword}）: {r.headers.get('X-RateLimit-Remaining')} 剩余",
-              file=sys.stderr)
+        print(
+            f"  !! 代码搜索限流（{query}）: 剩余 {r.headers.get('X-RateLimit-Remaining')}",
+            file=sys.stderr,
+        )
         return []
     if r.status_code != 200:
-        print(f"  !! 搜索失败（{keyword}）: HTTP {r.status_code}", file=sys.stderr)
+        print(f"  !! 搜索失败（{query}）: HTTP {r.status_code}", file=sys.stderr)
         return []
     try:
-        return list((r.json() or {}).get("items") or [])
+        items = list((r.json() or {}).get("items") or [])
     except ValueError as exc:
-        print(f"  !! 搜索解析失败（{keyword}）: {exc}", file=sys.stderr)
+        print(f"  !! 搜索响应解析失败（{query}）: {exc}", file=sys.stderr)
         return []
+    out: list[tuple[str, dict[str, Any], str]] = []
+    for item in items:
+        repo = item.get("repository") or {}
+        full = str(repo.get("full_name") or "")
+        if "/" not in full:
+            continue
+        out.append((full, repo, str(item.get("path") or "")))
+    return out
 
 
 def probe_py_dir(
@@ -132,7 +166,7 @@ def probe_py_dir(
     token: str | None,
     accelerators: list[str] | str = "",
 ) -> tuple[str | None, int]:
-    """查仓库 git/trees，找含 .py 脚本的目录（path + py 文件数，直连→多加速降级）。"""
+    """探测仓库 git/trees，返回 .py 文件最多的目录及数量。"""
     url = f"https://api.github.com/repos/{owner}/{repo}/git/trees/{branch}?recursive=1"
     r = _gh_get(url, token, accelerators)
     if r is None or r.status_code != 200:
@@ -149,21 +183,38 @@ def probe_py_dir(
             py_by_dir[dirname] = py_by_dir.get(dirname, 0) + 1
     if not py_by_dir:
         return None, 0
-    # 取 py 最多的目录（TVBox 源通常在 py/ 或根目录）
     best_dir, best_count = max(py_by_dir.items(), key=lambda kv: kv[1])
     return (best_dir or None, best_count)
 
 
+def _timestamp(value: str) -> float:
+    try:
+        return time.mktime(time.strptime(value[:19], "%Y-%m-%dT%H:%M:%S"))
+    except (ValueError, TypeError):
+        return 0.0
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="搜索 GitHub 新 TVBox 源仓库")
+    parser = argparse.ArgumentParser(
+        description="按代码内容搜索 GitHub 上的 TVBox py 爬虫源仓库"
+    )
     parser.add_argument("--config", default=str(DEFAULT_CONFIG))
     parser.add_argument("--output", default=str(OUTPUT))
     parser.add_argument("--max-probe", type=int, default=MAX_PROBE)
     parser.add_argument("--max-age-days", type=int, default=MAX_AGE_DAYS)
-    parser.add_argument("--dry-run", action="store_true", help="只打印，不写建议")
+    parser.add_argument("--per-page", type=int, default=PER_PAGE)
+    parser.add_argument("--dry-run", action="store_true", help="只打印不写报告")
     args = parser.parse_args(argv)
 
-    token = os.environ.get("GITHUB_TOKEN") or ""
+    token = get_github_token()
+    if not token:
+        print(
+            "GitHub 代码搜索 API 需要认证，请设置 GITHUB_TOKEN/GH_TOKEN，"
+            "或先用 git credential 登录 github.com",
+            file=sys.stderr,
+        )
+        return 1
+
     config = update_api.load_config(Path(args.config))
     accels = update_api.accelerator_list(config)
     existing = {
@@ -172,85 +223,122 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(u, dict)
     }
     print(f"现有上游: {len(existing)} 个（加速镜像: {len(accels)} 个）")
-    for u in existing:
+    for u in sorted(existing):
         print(f"  - {u}")
 
-    # 1) 搜索各关键词收集候选
-    seen: dict[str, dict[str, Any]] = {}
-    for kw in SEARCH_KEYWORDS:
-        print(f"\n搜索: {kw}")
-        items = search_repos(kw, token, accels)
-        for it in items:
-            full = f"{it.get('full_name', '')}".lower()
-            if full in existing:
+    # 1) 按代码内容搜索，汇总命中仓库
+    repo_hits: dict[str, dict[str, Any]] = {}
+    for query in CODE_SEARCH_QUERIES:
+        print(f"\n代码搜索: {query}")
+        hits = search_code(query, token, accels, args.per_page)
+        new_repos: set[str] = set()
+        for full, repo, path in hits:
+            key = full.lower()
+            if key in existing:
                 continue
-            if full not in seen:
-                seen[full] = it
-        print(f"  候选 {len(items)} 条（累计去重 {len(seen)}）")
-        time.sleep(2)  # 限速：匿名搜索 10 req/min
+            entry = repo_hits.get(key)
+            if entry is None:
+                entry = {"repo": repo, "queries": [], "files": []}
+                repo_hits[key] = entry
+            if query not in entry["queries"]:
+                entry["queries"].append(query)
+            if path and path not in entry["files"] and len(entry["files"]) < 5:
+                entry["files"].append(path)
+            new_repos.add(key)
+        print(f"  命中 {len(hits)} 个文件，涉及 {len(new_repos)} 个新仓库")
+        time.sleep(QUERY_SLEEP)
 
-    # 2) 筛选最近活跃
-    now = time.time()
-    cutoff = now - args.max_age_days * 86400
-    active: list[dict[str, Any]] = []
-    for full, it in seen.items():
-        pushed = it.get("pushed_at") or ""
-        try:
-            ts = time.mktime(time.strptime(pushed[:19], "%Y-%m-%dT%H:%M:%S"))
-        except (ValueError, TypeError):
-            ts = 0
-        if ts >= cutoff:
-            active.append(it)
-    active.sort(key=lambda it: it.get("stargazers_count", 0), reverse=True)
-    print(f"\n最近 {args.max_age_days} 天活跃候选: {len(active)} 个")
+    print(f"\n累计去重候选仓库: {len(repo_hits)} 个")
 
-    # 3) 对前 N 个查 py 目录
+    # 2) 补全仓库元数据并筛选最近活跃仓库
+    cutoff = time.time() - args.max_age_days * 86400
+    active: list[tuple[str, dict[str, Any]]] = []
+    for key, info in repo_hits.items():
+        repo = info["repo"]
+        if (
+            not repo.get("pushed_at")
+            or repo.get("stargazers_count") is None
+            or not repo.get("default_branch")
+        ):
+            owner, name = key.split("/", 1)
+            r = _gh_get(
+                f"https://api.github.com/repos/{owner}/{name}", token, accels
+            )
+            if r is not None and r.status_code == 200:
+                try:
+                    repo = r.json()
+                    info["repo"] = repo
+                except ValueError:
+                    pass
+        if _timestamp(str(repo.get("pushed_at") or "")) >= cutoff:
+            active.append((key, info))
+    active.sort(
+        key=lambda item: int(item[1]["repo"].get("stargazers_count") or 0),
+        reverse=True,
+    )
+    print(f"最近 {args.max_age_days} 天活跃候选: {len(active)} 个")
+
+    # 3) 探测候选仓库的 py 目录
     suggestions: list[dict[str, Any]] = []
-    # 排除明显不是「源仓库」的（播放器壳/不带内容源/客户端）
     NOT_SOURCE_RE = [
         "播放器", "不带任何内容源", "客户端", "播放器壳", "声明式源配置",
         "安卓播放器", "不带源", "不包含任何", "纯播放器",
+        "爬虫框架", "开发指南", "教程", "示例", "模板", "脚手架",
     ]
-    for it in active[: args.max_probe]:
-        owner_repo = it.get("full_name", "")
-        if "/" not in owner_repo:
-            continue
-        owner, repo = owner_repo.split("/", 1)
-        default_branch = it.get("default_branch") or "main"
-        desc = str(it.get("description") or "")
+    for key, info in active[: args.max_probe]:
+        repo = info["repo"]
+        owner, name = key.split("/", 1)
+        desc = str(repo.get("description") or "")
         if any(k in desc for k in NOT_SOURCE_RE):
-            print(f"  跳过（非源仓库）: {owner_repo} — {desc[:50]}")
+            print(f"  （跳过非源仓库）: {key} — {desc[:50]}")
             continue
-        print(f"  探测 {owner_repo}（star {it.get('stargazers_count')}）...")
-        py_dir, py_count = probe_py_dir(owner, repo, default_branch, token, accels)
-        if py_count >= 3:  # 至少 3 个 py 才算源仓库
-            sugg = {
+        default_branch = repo.get("default_branch") or "main"
+        print(
+            f"  探测 {key}（star {repo.get('stargazers_count') or 0}，"
+            f"命中文件 {len(info['files'])}）..."
+        )
+        py_dir, py_count = probe_py_dir(owner, name, default_branch, token, accels)
+        if py_count >= 3:
+            suggestions.append({
                 "owner": owner,
-                "repo": repo,
+                "repo": name,
                 "branch": default_branch,
                 "path": py_dir or "",
                 "py_count": py_count,
-                "stars": it.get("stargazers_count", 0),
-                "pushed_at": it.get("pushed_at"),
+                "stars": repo.get("stargazers_count") or 0,
+                "fork": bool(repo.get("fork")),
+                "pushed_at": repo.get("pushed_at"),
                 "description": desc[:120],
-            }
-            suggestions.append(sugg)
-            print(f"    ✓ 有 {py_count} 个 py，建议 path={py_dir or '.'}")
+                "matched_queries": info["queries"],
+                "sample_files": info["files"],
+            })
+            print(f"    -> {py_count} 个 py，path={py_dir or '.'}")
         else:
-            print(f"    ✗ py 太少（{py_count}），跳过")
+            print(f"    -> py 太少（{py_count} 个），跳过")
         time.sleep(1)
 
     # 4) 输出建议
     print(f"\n=== 建议加入的新上游（{len(suggestions)} 个）===")
     for s in suggestions:
-        print(f"  {s['owner']}/{s['repo']}  branch={s['branch']}  "
-              f"path={s['path'] or '.'}  py={s['py_count']}  star={s['stars']}")
+        print(
+            f"  {s['owner']}/{s['repo']}  branch={s['branch']}  "
+            f"path={s['path'] or '.'}  py={s['py_count']}  star={s['stars']}"
+        )
         print(f"    {s['description']}")
 
-    if not args.dry_run and suggestions:
+    if not args.dry_run:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(
-            json.dumps({"suggestions": suggestions}, ensure_ascii=False, indent=2),
+            json.dumps(
+                {
+                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "method": "github-code-search",
+                    "queries": CODE_SEARCH_QUERIES,
+                    "suggestions": suggestions,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
             encoding="utf-8",
         )
         print(f"\n建议写入: {OUTPUT}")

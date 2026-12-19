@@ -25,6 +25,7 @@ import os
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import time
 import tokenize
@@ -361,6 +362,28 @@ def upstream_api_url(config: dict[str, Any], filename: str, src: int = 0) -> str
     return accels[0] + raw
 
 
+def get_github_token() -> str:
+    """优先读环境变量，其次从本机 git credential helper 读取已登录的 GitHub Token。"""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if token:
+        return token
+    try:
+        proc = subprocess.run(
+            ["git", "credential", "fill"],
+            input="protocol=https\nhost=github.com\n\n",
+            text=True,
+            capture_output=True,
+            timeout=15,
+        )
+        if proc.returncode == 0:
+            for line in proc.stdout.splitlines():
+                if line.startswith("password="):
+                    return line.split("=", 1)[1].strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ""
+
+
 def github_headers(token: str | None) -> dict[str, str]:
     headers = {
         "User-Agent": "Tvbox4.x_api-sync/1.0",
@@ -459,6 +482,7 @@ def get_upstream_filenames(
         raise RuntimeError("upstream 配置为空")
 
     errors: list[str] = []
+    failed: list[str] = []
     seen: dict[str, tuple[str, int]] = {}
     for src, up in enumerate(ups):
         got = False
@@ -488,6 +512,7 @@ def get_upstream_filenames(
                 f"警告: 上游[{src}] {up['owner']}/{up['repo']} 获取文件列表失败，跳过",
                 file=sys.stderr,
             )
+            failed.append(f"{up['owner']}/{up['repo']}@{up['branch']}")
             continue
         for f in files:
             base = f.rsplit("/", 1)[-1]
@@ -495,6 +520,11 @@ def get_upstream_filenames(
                 seen[base] = (f, src)
     if not seen:
         raise RuntimeError("无法获取上游 py 文件列表:\n  " + "\n  ".join(errors))
+    if failed:
+        raise RuntimeError(
+            "部分上游获取文件列表失败，为避免生成残缺接口已中止: "
+            + ", ".join(failed)
+        )
     return {f: src for f, src in seen.values()}
 
 
@@ -2399,7 +2429,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"输出文件: {output}")
     print(f"保留站点: {len(preserved)}，待替换 http 站点: {len(removed)}")
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    token = get_github_token()
     try:
         filenames = get_upstream_filenames(config, source_dir, token)
     except Exception as exc:  # noqa: BLE001

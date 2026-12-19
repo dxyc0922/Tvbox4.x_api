@@ -29,6 +29,42 @@
       "repo": "tvbox",
       "branch": "master",
       "path": "py"
+    },
+    {
+      "owner": "cluntop",
+      "repo": "tvbox",
+      "branch": "main",
+      "path": "py"
+    },
+    {
+      "owner": "hy5528",
+      "repo": "tvbox",
+      "branch": "main",
+      "path": "py"
+    },
+    {
+      "owner": "cxelva",
+      "repo": "xpg",
+      "branch": "main",
+      "path": "py"
+    },
+    {
+      "owner": "hjcmcn",
+      "repo": "z",
+      "branch": "main",
+      "path": "py"
+    },
+    {
+      "owner": "tushen6",
+      "repo": "tomorrow",
+      "branch": "master",
+      "path": "py"
+    },
+    {
+      "owner": "ziyongdaima",
+      "repo": "dm",
+      "branch": "main",
+      "path": "py"
     }
   ],
   "output": "接口.json",
