@@ -17,18 +17,6 @@
             }
         },
         {
-            "key": "wzxxcz_6bdc71922a0d",
-            "name": "2026短剧AI-ai2026",
-            "type": 3,
-            "api": "./脚本/2026短剧AI-ai2026.py"
-        },
-        {
-            "key": "wzxxcz_d2c369bfee55",
-            "name": "99短剧网",
-            "type": 3,
-            "api": "./脚本/99短剧网.py"
-        },
-        {
             "key": "wzxxcz_629adcf34127",
             "name": "Acfun4K",
             "type": 3,
@@ -41,22 +29,10 @@
             "api": "./脚本/BLZB.py"
         },
         {
-            "key": "wzxxcz_dbbf780c8008",
-            "name": "GZYS",
-            "type": 3,
-            "api": "./脚本/GZYS.py"
-        },
-        {
             "key": "wzxxcz_a8d969d8678c",
             "name": "Ncat",
             "type": 3,
             "api": "./脚本/Ncat.py"
-        },
-        {
-            "key": "wzxxcz_88e47b655247",
-            "name": "OK看剧网",
-            "type": 3,
-            "api": "./脚本/OK看剧网.py"
         },
         {
             "key": "wzxxcz_4689dafa06ff",
@@ -71,18 +47,6 @@
             "api": "./脚本/bubuzhuiju.py"
         },
         {
-            "key": "wzxxcz_d409b3bd01ea",
-            "name": "dd",
-            "type": 3,
-            "api": "./脚本/dd.py"
-        },
-        {
-            "key": "wzxxcz_818d93869dd1",
-            "name": "duoduo",
-            "type": 3,
-            "api": "./脚本/duoduo.py"
-        },
-        {
             "key": "wzxxcz_9d421a283a09",
             "name": "goldmedal",
             "type": 3,
@@ -93,24 +57,6 @@
             "name": "ikanpp",
             "type": 3,
             "api": "./脚本/ikanpp.py"
-        },
-        {
-            "key": "wzxxcz_329e4974d814",
-            "name": "iysdq",
-            "type": 3,
-            "api": "./脚本/iysdq.py"
-        },
-        {
-            "key": "wzxxcz_8019e7d4802c",
-            "name": "kkys",
-            "type": 3,
-            "api": "./脚本/kkys.py"
-        },
-        {
-            "key": "wzxxcz_9b3a33491ba7",
-            "name": "qiyoudy",
-            "type": 3,
-            "api": "./脚本/qiyoudy.py"
         },
         {
             "key": "wzxxcz_fee0f98ed3f3",
@@ -161,12 +107,6 @@
             "api": "./脚本/分享咖咖.py"
         },
         {
-            "key": "wzxxcz_a2bce5b5d0c8",
-            "name": "分享央视",
-            "type": 3,
-            "api": "./脚本/分享央视.py"
-        },
-        {
             "key": "wzxxcz_7e8f30026802",
             "name": "分享小鹿",
             "type": 3,
@@ -183,18 +123,6 @@
             "name": "分享者华谊",
             "type": 3,
             "api": "./脚本/分享者华谊.py"
-        },
-        {
-            "key": "wzxxcz_fdf9a3930b9b",
-            "name": "分享者小苹果",
-            "type": 3,
-            "api": "./脚本/分享者小苹果.py"
-        },
-        {
-            "key": "wzxxcz_936496bb1874",
-            "name": "分享者小鹿",
-            "type": 3,
-            "api": "./脚本/分享者小鹿.py"
         },
         {
             "key": "wzxxcz_ea4c53e84d5d",
@@ -233,12 +161,6 @@
             "api": "./脚本/可可影视.py"
         },
         {
-            "key": "wzxxcz_a6ee670ae623",
-            "name": "哔哩哔哩",
-            "type": 3,
-            "api": "./脚本/哔哩哔哩.py"
-        },
-        {
             "key": "wzxxcz_bbed5965d583",
             "name": "多多影视",
             "type": 3,
@@ -251,76 +173,10 @@
             "api": "./脚本/央库云.py"
         },
         {
-            "key": "wzxxcz_72a53d4741dc",
-            "name": "央视片库",
-            "type": 3,
-            "api": "./脚本/综/央视片库.py"
-        },
-        {
-            "key": "wzxxcz_b91c700aaf47",
-            "name": "奇优影院",
-            "type": 3,
-            "api": "./脚本/奇优影院.py"
-        },
-        {
             "key": "wzxxcz_080b8ac6d79f",
             "name": "好片严选",
             "type": 3,
             "api": "./脚本/好片严选.py"
-        },
-        {
-            "key": "wzxxcz_7bb10bb4d4d4",
-            "name": "小苹果APP",
-            "type": 3,
-            "api": "./脚本/app/小苹果APP.py"
-        },
-        {
-            "key": "wzxxcz_34122022127b",
-            "name": "小蜜蜂",
-            "type": 3,
-            "api": "./脚本/小蜜蜂.py"
-        },
-        {
-            "key": "wzxxcz_7f041f926e81",
-            "name": "小蜜蜂影院",
-            "type": 3,
-            "api": "./脚本/小蜜蜂影院.py"
-        },
-        {
-            "key": "wzxxcz_a32f5575fa65",
-            "name": "小豬看看",
-            "type": 3,
-            "api": "./脚本/小豬看看.py"
-        },
-        {
-            "key": "wzxxcz_c5772a8f9e37",
-            "name": "巨量",
-            "type": 3,
-            "api": "./脚本/巨量.py"
-        },
-        {
-            "key": "wzxxcz_2ae418037d36",
-            "name": "布布",
-            "type": 3,
-            "api": "./脚本/布布.py"
-        },
-        {
-            "key": "wzxxcz_a7e07c2876fc",
-            "name": "开端影视",
-            "type": 3,
-            "api": "./脚本/开端影视.py"
-        },
-        {
-            "key": "wzxxcz_e1ee5f95a735",
-            "name": "无极影视",
-            "type": 3,
-            "api": "./脚本/无极影视.py"
-        },
-        {
-            "key": "wzxxcz_157b510f395d",
-            "name": "暗黑蜜桃",
-            "type": 3,
-            "api": "./脚本/暗黑蜜桃.py"
         },
         {
             "key": "wzxxcz_7d602ad27585",
@@ -347,34 +203,16 @@
             "api": "./脚本/毒舌影视.py"
         },
         {
-            "key": "wzxxcz_bd19e795495f",
-            "name": "毒蛇",
-            "type": 3,
-            "api": "./脚本/综/毒蛇.py"
-        },
-        {
             "key": "wzxxcz_1701585ea278",
             "name": "河豚",
             "type": 3,
             "api": "./脚本/河豚.py"
         },
         {
-            "key": "wzxxcz_d57830bd980b",
-            "name": "河豚1",
-            "type": 3,
-            "api": "./脚本/河豚1.py"
-        },
-        {
             "key": "wzxxcz_766ea3cba634",
             "name": "河马剧场",
             "type": 3,
             "api": "./脚本/河马剧场.py"
-        },
-        {
-            "key": "wzxxcz_debace9449e1",
-            "name": "洛雪TV",
-            "type": 3,
-            "api": "./脚本/洛雪TV.py"
         },
         {
             "key": "wzxxcz_7af6ff43efff",
@@ -395,12 +233,6 @@
             "api": "./脚本/综/独播库.py"
         },
         {
-            "key": "wzxxcz_00d97320e0b8",
-            "name": "瓜娃子备用",
-            "type": 3,
-            "api": "./脚本/瓜娃子备用.py"
-        },
-        {
             "key": "wzxxcz_32676b0d47ec",
             "name": "看客TV",
             "type": 3,
@@ -413,22 +245,10 @@
             "api": "./脚本/看看鸭.py"
         },
         {
-            "key": "wzxxcz_bee3cd59597d",
-            "name": "短剧聚合2",
-            "type": 3,
-            "api": "./脚本/短剧聚合2.py"
-        },
-        {
             "key": "wzxxcz_2ec72084062d",
             "name": "红果果",
             "type": 3,
             "api": "./脚本/红果果.py"
-        },
-        {
-            "key": "wzxxcz_b2c2ae280d05",
-            "name": "网飞猫",
-            "type": 3,
-            "api": "./脚本/网飞猫.py"
         },
         {
             "key": "wzxxcz_52eee5914e02",
@@ -449,22 +269,10 @@
             "api": "./脚本/短/西饭短剧.py"
         },
         {
-            "key": "wzxxcz_26e1293751af",
-            "name": "迷你影视",
-            "type": 3,
-            "api": "./脚本/迷你影视.py"
-        },
-        {
             "key": "wzxxcz_71e8e1db97f3",
             "name": "酷我",
             "type": 3,
             "api": "./脚本/酷我.py"
-        },
-        {
-            "key": "wzxxcz_217794c4c451",
-            "name": "金牌蓝兔子",
-            "type": 3,
-            "api": "./脚本/金牌蓝兔子.py"
         },
         {
             "key": "wzxxcz_353af8c68e33",

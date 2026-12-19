@@ -103,10 +103,15 @@ RAW_TYPE_ITEMS: list[dict[str, Any]] = []
 ADULT_TITLE_RE = re.compile(
     # 与 update_api.PORN_TITLE_RE 保持同口径：番号 / 中文直白成人词 / 英文老片词。
     r"[A-Z]{2,6}-\d{3,5}"
-    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
-    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频"
-    r"|裸体|裸照|裸舞|肉棒|鸡巴|阴茎|阴户|陰戶|小穴|骚穴|骚货|约炮|炮友|口爆|射精"
-    r"|下海|嫖|娼|情色|色情|18\+|熟女|amateur|porn|porno|xxx|hardcore|milf"
+    r"|FC2|(?<![A-Za-z])xxx(?![A-Za-z])"
+    r"|乱伦|强奸|迷奸|巨乳|巨根|口交|内射|中出|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
+    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频|成人用品"
+    r"|裸体|裸照|裸舞|肉棒|鸡巴|鸡吧|阴茎|阴户|陰戶|小穴|骚穴|骚逼|骚货|约炮|炮友|口爆|射精"
+    r"|下海|嫖|娼|情色|色情|18\+|熟女|性高潮|性欲|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
+    r"|弄到高潮|多次高潮|欲求不满|换妻|大胸|女优|嫩妹|潮吹|喷水|无套|少妇|荡妇|骚女"
+    r"|淫妻|淫母|淫乱|淫荡|舔穴|肮脏的妻子|性生活|打桩机|骑乘位|口穴|肉穴|骚婊|母狗|母娘"
+    r"|淫穴|淫水|嫩逼|操她|干她"
+    r"|amateur|porn|porno|hardcore|milf"
     r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
     re.I,
 )
@@ -586,12 +591,19 @@ def main() -> int:
             probe_porn_ids: list[str] = []
             hits = 0
             try:
-                search = getattr(spider, "searchContent", None)
-                if callable(search):
-                    for probe in probes[:3]:
+                def collect_probes(search_fn: Any) -> None:
+                    nonlocal hits
+                    for idx, probe in enumerate(probes[:3]):
                         if budget and float(reporter.data.get("elapsed") or 0) > budget * 0.6:
                             break
-                        items = video_list(call(search, [probe, False, "1"]))
+                        if idx:
+                            # 给搜索接口留一点间隔，避免连续请求被站点限流返回空
+                            time.sleep(0.3)
+                        try:
+                            items = video_list(call(search_fn, [probe, False, "1"]))
+                        except Exception:  # noqa: BLE001
+                            # 单个探针关键词异常不能中断后续探针（如某站搜「女教师」超时）
+                            continue
                         if not items:
                             continue
                         hits += len(items)
@@ -602,7 +614,7 @@ def main() -> int:
                             nm = str((item or {}).get("vod_name") or (item or {}).get("name") or "").strip()
                             if nm:
                                 labels.append(nm)
-                            row = {"name": nm[:80]}
+                            row = {"name": nm[:80], "probe": probe}
                             porn_id = pick_id(item)
                             if nm and ADULT_TITLE_RE.search(nm) and nm not in probe_porn_titles:
                                 probe_porn_titles.append(nm)
@@ -615,8 +627,27 @@ def main() -> int:
                                 if value not in (None, ""):
                                     row[key] = str(value)[:60]
                             probe_items.append(row)
-                        if len(labels) >= 40:
-                            break
+
+                search = getattr(spider, "searchContent", None)
+                if callable(search):
+                    collect_probes(search)
+                # 部分站点（如奇优影院）同一实例第二次搜索会返回空，探针阶段换新实例重试。
+                if not probe_items:
+                    try:
+                        # 首次探针全空时可能被站点限流，稍等后用新实例重试一次。
+                        time.sleep(1.0)
+                        probe_spider = spider_class()
+                        init2 = getattr(probe_spider, "init", None)
+                        if callable(init2):
+                            try:
+                                call(init2, [""])
+                            except Exception:  # noqa: BLE001
+                                pass
+                        search2 = getattr(probe_spider, "searchContent", None)
+                        if callable(search2):
+                            collect_probes(search2)
+                    except Exception:  # noqa: BLE001
+                        pass
             except Exception:  # noqa: BLE001
                 pass
             if labels:

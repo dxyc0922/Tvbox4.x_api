@@ -279,7 +279,9 @@ def collect_scripts(
     cache_dir: Path | None,
     limit: int,
 ) -> list[Path]:
-    filenames = update_api.get_upstream_filenames(config, source_dir, None)
+    filenames = update_api.get_upstream_filenames(
+        config, source_dir, update_api.get_github_token() or None
+    )
     all_names = list(filenames)
     if limit > 0:
         filenames = dict(list(filenames.items())[:limit])
@@ -595,10 +597,14 @@ def main(argv: list[str] | None = None) -> int:
     keyword = keywords[0] if keywords else "庆余年"
     if not keyword_chains:
         keyword_chains = [[keyword]]
-    # 关键词指纹：缓存复用依据（脚本没变 + 关键词没变才可复用）。关键词变了
-    # （如固定片→动态最新片）旧结果不可复用，必须重测。
+    probes = [str(k) for k in (settings.get("adult_probe_keywords") or []) if str(k).strip()]
+    # 关键词+探针指纹：缓存复用依据（脚本没变、关键词和探针没变才可复用）。
+    # 探针或成人标题正则升级时指纹变化，旧结果不复用，避免沿用漏检数据。
     kw_fingerprint = hashlib.sha256(
-        json.dumps(keyword_chains, ensure_ascii=False).encode("utf-8")
+        json.dumps(
+            {"chains": keyword_chains, "probes": probes, "adult_title_re": 2},
+            ensure_ascii=False,
+        ).encode("utf-8")
     ).hexdigest()
     timeout = int(args.timeout or settings.get("timeout") or 30)
     workers = int(args.workers or settings.get("workers") or 6)
@@ -629,7 +635,6 @@ def main(argv: list[str] | None = None) -> int:
             rows = [dict(r) for r in old_rows if isinstance(r, dict)]
         except (OSError, ValueError):
             rows = []
-    probes = [str(k) for k in (settings.get("adult_probe_keywords") or []) if str(k).strip()]
     max_lines = int((config.get("quality") or {}).get("max_lines") or 4)
 
     # P1 增量缓存：脚本没变且上次结果干净的源复用，跳过子进程与逐线路重测。

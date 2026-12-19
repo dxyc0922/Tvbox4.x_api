@@ -1249,17 +1249,33 @@ PORN_TITLE_RE = re.compile(
     # 番号 / 中文直白成人词 / 英文老片常用词（四级老片、VFsijilaopian 这类源
     # 整站都是英文 "Vintage Porn Movie"，旧正则一个都认不出来）。
     r"[A-Z]{2,6}-\d{3,5}"
-    r"|乱伦|强奸|迷奸|巨乳|口交|内射|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
-    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频"
-    r"|裸体|裸照|裸舞|肉棒|鸡巴|阴茎|阴户|陰戶|小穴|骚穴|骚货|约炮|炮友|口爆|射精"
-    r"|下海|嫖|娼|情色|色情|18\+|熟女|amateur|porn|porno|xxx|hardcore|milf"
+    r"|FC2|(?<![A-Za-z])xxx(?![A-Za-z])"
+    r"|乱伦|强奸|迷奸|巨乳|巨根|口交|内射|中出|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
+    r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频|成人用品"
+    r"|裸体|裸照|裸舞|肉棒|鸡巴|鸡吧|阴茎|阴户|陰戶|小穴|骚穴|骚逼|骚货|约炮|炮友|口爆|射精"
+    r"|下海|嫖|娼|情色|色情|18\+|熟女|性高潮|性欲|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
+    r"|弄到高潮|多次高潮|欲求不满|换妻|大胸|女优|嫩妹|潮吹|喷水|无套|少妇|荡妇|骚女"
+    r"|淫妻|淫母|淫乱|淫荡|舔穴|肮脏的妻子|性生活|打桩机|骑乘位|口穴|肉穴|骚婊|母狗|母娘"
+    r"|淫穴|淫水|嫩逼|操她|干她"
+    r"|amateur|porn|porno|hardcore|milf"
     r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
+    re.I,
+)
+
+
+NON_PORN_TITLE_RE = re.compile(
+    # 科普/影评/纪录片/新闻标题里出现成人词但本身不是色情片，避免误杀。
+    r"OneTaste|性高潮高公司|以高潮之名|女性高潮的秘密|如何只享受|潮喷的原理"
+    r"|医师教你|第\d+期|带你看|影评|解说|科普|健康|养生|每天.*高潮|24小时不间断"
+    r"|公共场合|女教师信息泄露|女教师出轨|女教师被曝",
     re.I,
 )
 
 
 def is_porn_title(name: str, porn_titles: tuple[str, ...]) -> bool:
     text = str(name or "")
+    if NON_PORN_TITLE_RE.search(text):
+        return False
     if any(t and t.lower() in text.lower() for t in porn_titles):
         return True
     return bool(PORN_TITLE_RE.search(text))
@@ -1316,7 +1332,7 @@ def adult_gate(
     adult_classes = [
         c
         for c in classes
-        if c in ADULT_CATEGORY_EXACT or any(t and t in c for t in adult_terms)
+        if is_adult_type(c, adult_terms)
     ]
     hidden = [str(x) for x in (quality.get("adult_type_ids") or [])]
 
@@ -1380,20 +1396,25 @@ def adult_gate(
     if len(adult_classes) >= 2:
         return "pure", []
 
-    # 第二道门槛（新增）：分类名干净但探针搜出来的几乎全是色情片 → 纯色情源。
-    # 很多纯色情站的分类名故意写得很正常（owoav 只有「女优」，xhamster 是
-    # 「4K/国产/最新」），只靠分类名必然漏判。已有成人分类/隐藏类型的源继续走
-    # 后面的「保留源 + 屏蔽该类型」，保持原有行为（如瓜子APP 的隐藏类型 75）。
-    if not hidden and not adult_classes and (
+    # 第二道门槛：探针搜出来的几乎全是色情片 → 纯色情源（即使有 1 个成人分类
+    # 或隐藏类型也按纯色情源处理）。很多纯色情站的分类名故意写得很正常
+    # （owoav 只有「女优」，xhamster 是「4K/国产/最新」），只靠分类名必然漏判；
+    # 瓜子APP/GZYS 这类隐藏类型 75 的源，探针占比也很高，不能再只屏蔽单类型。
+    if (
         len(named_rows) >= ADULT_PROBE_MIN
         and len(porn_rows) / len(named_rows) >= ADULT_PROBE_PURE_RATIO
     ):
         return "pure", []
-    if not hidden and not adult_classes and (
+    if (
         len(labels) >= ADULT_PROBE_MIN
         and len(porn_labels) / len(labels) >= ADULT_PROBE_PURE_RATIO
     ):
         return "pure", []
+
+    # 探针搜索结果里出现明确成人片名（即使分类名干净、占比不高）→
+    # 搜索入口已经漏出成人内容，无法靠单一分类屏蔽，整源剔除。
+    if len(porn_rows) >= 1:
+        return "mixed_spread", []
 
     # 分类/详情没有成人信号，普通搜索也没出色情片：探针里零星命中几部色情片
     # （正常源和聚合库共享片名）不算混合源，避免误杀。实测 EcoHub/FoFo/OK看剧
@@ -2147,6 +2168,102 @@ def write_json(path: Path, data: Any, newline: str = "\n") -> None:
     os.replace(temporary, path)
 
 
+SITE_NAME_STRIP_TOKENS = (
+    "分享者", "分享", "官方", "快看", "app", "tv", "影视", "影院",
+    "视频", "短剧", "剧场", "看看", "播放", "在线", "4k", "高清",
+)
+GENERIC_SITE_NAMES = frozenset(
+    {"", "首页", "分类", "电影", "电视剧", "综艺", "动漫", "短剧",
+     "全部", "最新", "推荐", "搜索", "m3u8", ".m3u8"}
+)
+IGNORE_DEDUPE_HOSTS = frozenset(
+    {"bilibili.com", "cctv.com", "cntv.cn", "7bbffvip.com", "baidu.com",
+     "qq.com", "weibo.com", "github.com", "raw.githubusercontent.com",
+     "127.0.0.1", "localhost"}
+)
+STORAGE_HOST_SUFFIXES = (
+    "myqcloud.com", "aliyuncs.com", "githubusercontent.com",
+    "jsdelivr.net", "cloudfront.net",
+)
+
+
+def normalize_site_name(name: str) -> str:
+    """归一化站点名：去通用前缀/后缀/标点/尾部数字，折叠重复片段。"""
+    s = str(name or "").strip().lower()
+    s = re.sub(r"[\s\(\)（）\[\]【】·\-_.,，。!！?？:：]+", "", s)
+    for token in SITE_NAME_STRIP_TOKENS:
+        s = s.replace(token, "")
+    s = re.sub(r"\d+$", "", s)
+    for _ in range(3):
+        n = len(s)
+        if n >= 4 and n % 2 == 0 and s[: n // 2] * 2 == s:
+            s = s[: n // 2]
+        elif n >= 6 and n % 3 == 0 and s[: n // 3] * 3 == s:
+            s = s[: n // 3]
+        else:
+            break
+    return s
+
+
+def names_equivalent(a: str, b: str) -> bool:
+    """两个归一化名称是否等价（相同，或仅差一个常见前后缀字）。"""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    shorter, longer = (a, b) if len(a) <= len(b) else (b, a)
+    return len(shorter) >= 2 and shorter in longer and len(longer) - len(shorter) <= 1
+
+
+def declared_site_names(source: str) -> list[str]:
+    """从脚本源码提取 getName()/self.name 声明的站点名，过滤泛化词/域名。"""
+    text = str(source or "").split(LINE_FILTER_MARKER)[0]
+    names: list[str] = []
+    for match in re.finditer(r"def\s+getName\s*\([^)]*\)\s*:(.{0,400})", text, re.S):
+        names += re.findall(r"return\s*[\"']([^\"']{1,40})[\"']", match.group(1))
+    names += re.findall(
+        r"self\.(?:name|siteName|site_name)\s*=\s*[\"']([^\"']{1,40})[\"']",
+        text,
+    )
+    out: list[str] = []
+    for name in names:
+        value = name.strip()
+        low = value.lower()
+        if low in GENERIC_SITE_NAMES or value.startswith(".") or low.endswith(".m3u8"):
+            continue
+        if re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", low):
+            continue
+        if value not in out:
+            out.append(value)
+    return out
+
+
+def site_identity_names(entry_name: str, source: str) -> list[str]:
+    out: list[str] = []
+    for value in [entry_name, *declared_site_names(source)]:
+        norm = normalize_site_name(value)
+        if norm and norm not in out:
+            out.append(norm)
+    return out
+
+
+def site_primary_host_key(hosts: list[str]) -> str:
+    """单主域站点用主域去重；多主域聚合源跳过，避免误伤聚合源。"""
+    if len(hosts) != 1:
+        return ""
+    try:
+        hostname = (urllib.parse.urlsplit(hosts[0]).hostname or "").lower().strip(".")
+    except ValueError:
+        return ""
+    if not hostname:
+        return ""
+    if hostname.endswith(STORAGE_HOST_SUFFIXES):
+        return hostname
+    parts = hostname.split(".")
+    key = ".".join(parts[-2:]) if len(parts) >= 2 else hostname
+    return "" if key in IGNORE_DEDUPE_HOSTS else key
+
+
 def dedupe_entries(
     results: list[ScriptResult],
     preserved_names: set[str],
@@ -2159,16 +2276,30 @@ def dedupe_entries(
         for result in results
         if result.status == "valid" and result.entry is not None
     ]
+
+    def preference(result: ScriptResult) -> tuple[Any, ...]:
+        stem_norm = normalize_site_name(Path(result.filename).stem)
+        declared = [
+            normalize_site_name(n)
+            for n in declared_site_names(result.source)
+            if normalize_site_name(n)
+        ]
+        # 声明名与文件名一致/近似时优先保留（避免保留改名的残次副本）。
+        consistent = 0 if (
+            not declared or any(names_equivalent(n, stem_norm) for n in declared)
+        ) else 1
+        return ("🍀" in result.filename, consistent, len(result.filename), result.filename)
+
     # 同名脚本优先保留不带广告后缀、文件名更短的那个。
-    candidates.sort(
-        key=lambda result: (
-            "🍀" in result.filename,
-            len(result.filename),
-            result.filename,
-        )
-    )
+    candidates.sort(key=preference)
 
     seen_names = set(preserved_names)
+    seen_identity: list[tuple[str, str]] = [
+        (normalize_site_name(name), name)
+        for name in preserved_names
+        if normalize_site_name(name)
+    ]
+    seen_hosts: dict[str, str] = {}
     seen_fingerprints: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
     skipped: list[ScriptResult] = []
@@ -2185,6 +2316,23 @@ def dedupe_entries(
             result.error = "同名站点已存在"
             skipped.append(result)
             continue
+        identity = site_identity_names(name, result.source)
+        dup_of = ""
+        for norm in identity:
+            for seen_norm, seen_label in seen_identity:
+                if names_equivalent(norm, seen_norm):
+                    dup_of = seen_label
+                    break
+            if dup_of:
+                break
+        host_key = site_primary_host_key(result.hosts)
+        if not dup_of and host_key and host_key in seen_hosts:
+            dup_of = seen_hosts[host_key]
+        if dup_of:
+            result.status = "duplicate"
+            result.error = f"与 {dup_of} 站点重复（名称/主域相同）"
+            skipped.append(result)
+            continue
         if result.fingerprint:
             twin = seen_fingerprints.get(result.fingerprint)
             if twin:
@@ -2194,6 +2342,11 @@ def dedupe_entries(
                 continue
             seen_fingerprints[result.fingerprint] = result.filename
         seen_names.add(name)
+        for norm in identity:
+            if norm and not any(norm == s for s, _ in seen_identity):
+                seen_identity.append((norm, name))
+        if host_key and host_key not in seen_hosts:
+            seen_hosts[host_key] = name
         entries.append(result.entry)
 
     entries.sort(key=lambda entry: entry["name"])
