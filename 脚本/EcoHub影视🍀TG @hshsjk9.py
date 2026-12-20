@@ -213,7 +213,7 @@ class Spider(_BaseSpider):
 
 
 # ---- TVBox 本地线路过滤（自动生成，勿改） ----
-_TVBOX_DROP_LINES = ["HD(BF)", "U酷(UKU)-ukyun", "光速(GS)-gsm3u8", "光速(GS)-gsyun", "巨量-jlplayer", "红牛(HN)-hnm3u8", "红牛(HN)-hnyun", "速博(SUBO)-subm3u8", "速博(SUBO)-subyun", "非凡(FF)-feifan", "非凡(FF)-ffm3u8"]
+_TVBOX_DROP_LINES = ["光速(GS)-gsm3u8", "光速(GS)-gsyun", "巨量-jlplayer", "红牛(HN)-hnm3u8", "红牛(HN)-hnyun", "速博(SUBO)-subyun"]
 
 _TVBOX_ZY_ENABLED = True
 _TVBOX_ZY_CDN = ["ffzy", "feifei", "yzzy", "cdnlz", "lzzy", "lzcdn", "lz-cdn", "bfzy", "rrcdnbf", "fengbao", "ffvip", "7bbffvip", "modujx", "modudm", "mujizybf", "jisuzy", "jisuzyv", "zuidazy", "wsyzym3u8", "xluuss", "bfvvs", "dytt", "phimgood", "ryiplay", "ryplay", "ruyijx", "gsuus", "guangsuzy", "maowushi", "ukuzi", "niuniuzy", "rstu6", "mzm3u8", "ppqrrs", "qqqrst", "hhuus", "bdzybf", "bfikuncdn", "wlcdn88", "dious", "ly166", "xgplay", "taopianplay", "kuktxu", "2767.org", "892539", "czzyplay", "yyzy", "bfllvip", "wgslsw", "exoz"]
@@ -367,7 +367,7 @@ _tvbox_apply(Spider)
 _TVBOX_CAT_BLOCK = ["伦理片"]
 _TVBOX_CAT_IDS = []
 _TVBOX_CAT_VALUES = []
-_TVBOX_CAT_TITLES = ["女教师", "女教师2", "女教师1", "女教师肮脏的放学后", "女教师日记 被禁止的性", "女教师日记3隐藏的性", "女教师日记3：隐藏的性", "Dカップ女教師", "麻辣女教师", "乡村女教师", "杀手女教师", "消失的女教师", "我的野蛮女教师2", "女体育教师", "地狱自拍"]
+_TVBOX_CAT_TITLES = ["女教师", "女教师2", "女教师1", "女教师肮脏的放学后", "女教师日记 被禁止的性", "女教师日记3隐藏的性", "女教师日记3：隐藏的性", "Dカップ女教師", "麻辣女教师", "乡村女教师", "杀手女教师", "消失的女教师", "我的野蛮女教师2", "女体育教师", "金瓶梅禁传", "金瓶梅(杨思敏版)", "金瓶梅之鸳鸯戏床", "金瓶梅II爱的奴隶", "地狱自拍", "高潮", "高潮艺术", "高潮医生", "高潮冲锋队", "高潮吧！性鬼人间", "神鬼也高潮", "性高潮讲座2", "死亡高潮2：末日", "唱歌也可以高潮", "性欲女神：高潮迭起", "性高潮高公司：美国邪教组织OneTaste的故事", "性贼", "性奴", "性兽", "性徒", "性罪", "性晶", "性侵者", "性变态", "性妲己", "性展览", "性昏迷", "性觉醒", "性本恶", "性赞助", "性游戏", "性喜剧", "性星系", "性冷淡", "性瘾者", "性猜谜"]
 
 def _tvbox_cat_hit(value):
     text = str(value or "")

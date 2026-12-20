@@ -1139,7 +1139,7 @@ def _tvbox_apply(cls):
 _tvbox_apply(Spider)
 
 # ---- TVBox 成人分类过滤（自动生成，勿改） ----
-_TVBOX_CAT_BLOCK = ["短剧", "漫剧", "美女"]
+_TVBOX_CAT_BLOCK = ["短剧", "漫剧"]
 _TVBOX_CAT_IDS = []
 _TVBOX_CAT_VALUES = []
 _TVBOX_CAT_TITLES = []
