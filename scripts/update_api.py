@@ -1253,7 +1253,8 @@ PORN_TITLE_RE = re.compile(
     r"|乱伦|强奸|迷奸|巨乳|巨根|口交|内射|中出|调教|偷拍|探花|人妻|萝莉|性爱|做爱|做愛|性交"
     r"|颜射|群交|自慰|福利姬|痴女|淫|屌|操逼|无码|無碼|伦理片|成人动漫|成人视频|成人用品"
     r"|裸体|裸照|裸舞|肉棒|鸡巴|鸡吧|阴茎|阴户|陰戶|小穴|骚穴|骚逼|骚货|约炮|炮友|口爆|射精"
-    r"|下海|嫖|娼|情色|色情|18\+|熟女|性高潮|性欲|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
+    r"|下海|嫖|娼|情色|色情|18\+|熟女|性高潮|性欲|性伴侣|性瘾|性治疗|性课程|性史|性梦"
+    r"|性感尤物|兽性|性/生活|性／生活|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
     r"|弄到高潮|多次高潮|欲求不满|换妻|大胸|女优|嫩妹|潮吹|喷水|无套|少妇|荡妇|骚女"
     r"|淫妻|淫母|淫乱|淫荡|舔穴|肮脏的妻子|性生活|打桩机|骑乘位|口穴|肉穴|骚婊|母狗|母娘"
     r"|淫穴|淫水|嫩逼|操她|干她"
@@ -1267,9 +1268,34 @@ NON_PORN_TITLE_RE = re.compile(
     # 科普/影评/纪录片/新闻标题里出现成人词但本身不是色情片，避免误杀。
     r"OneTaste|性高潮高公司|以高潮之名|女性高潮的秘密|如何只享受|潮喷的原理"
     r"|医师教你|第\d+期|带你看|影评|解说|科普|健康|养生|每天.*高潮|24小时不间断"
-    r"|公共场合|女教师信息泄露|女教师出轨|女教师被曝",
+    r"|公共场合|女教师信息泄露|女教师出轨|女教师被曝|屌丝",
     re.I,
 )
+
+
+HARDCORE_TITLE_RE = re.compile(
+    r"性爱娃娃|性爱录像带|性瘾者|性治疗师|公共性爱|性史|发狂黄片"
+    r"|女性瘾者|无码|無碼|中出|内射|口交|自慰|肉棒|鸡巴|骚逼|小穴"
+    r"|探花|调教|强奸|乱伦|人妻|巨乳|FC2|[A-Z]{2,6}-\d{3,5}",
+    re.I,
+)
+
+
+ADULT_EXACT_TITLE_RE = re.compile(
+    r"^(?:金瓶梅2?|新金瓶梅第[一二三四五六七八九十]+卷)$"
+)
+AUDIO_SOURCE_KEYWORDS = (
+    "听书", "有声", "音乐", "电台", "播客", "评书", "广播", "听音", "fm",
+    "歌手", "专辑", "mv", "相声", "戏曲",
+)
+
+
+def is_audio_source(quality: dict[str, Any] | None) -> bool:
+    classes = [str(c).strip().lower() for c in ((quality or {}).get("classes") or [])]
+    return any(
+        any(keyword in cls for keyword in AUDIO_SOURCE_KEYWORDS)
+        for cls in classes
+    )
 
 
 def is_porn_title(name: str, porn_titles: tuple[str, ...]) -> bool:
@@ -1309,6 +1335,34 @@ def is_adult_type(text: str, adult_terms: tuple[str, ...] | list[str]) -> bool:
 # 正常混合源最高 5/20（99短剧网），分界明显。
 ADULT_PROBE_MIN = 6
 ADULT_PROBE_PURE_RATIO = 0.6
+
+
+ADULT_FILTER_NAME_RE = re.compile(
+    r"伦理|情色|色情|理论片|理论|三级|无码|無碼|成人|福利|里番|写真|自拍|偷拍"
+    r"|乱伦|人妻|少妇|调教|探花|女优|素人|换妻|迷奸|强奸|BDSM|中出|口交|巨乳"
+)
+FILTER_OPTION_RE = re.compile(
+    r"""['"](?:n|name)['"]\s*:\s*['"]([^'"]{1,30})['"]\s*,\s*"""
+    r"""['"](?:v|value)['"]\s*:\s*['"]([^'"]*)['"]"""
+)
+
+
+def source_adult_filter_options(source: str) -> list[tuple[str, str]]:
+    """检测脚本首页筛选配置里暴露的成人分类（如 伦理 /type/83）。"""
+    text = str(source or "").split(LINE_FILTER_MARKER)[0]
+    out: list[tuple[str, str]] = []
+    for match in FILTER_OPTION_RE.finditer(text):
+        name, value = match.group(1), match.group(2)
+        if not ADULT_FILTER_NAME_RE.search(name):
+            continue
+        pair = (name, value)
+        if pair not in out:
+            out.append(pair)
+    return out
+
+
+def source_adult_filter_hits(source: str) -> list[str]:
+    return [f"{name}({value})" if value else name for name, value in source_adult_filter_options(source)]
 
 
 def adult_gate(
@@ -1375,6 +1429,7 @@ def adult_gate(
     quality["adult_evidence"] = {
         "adult_classes": adult_classes[:8],
         "hidden_types": hidden[:5],
+        "adult_filter_hits": quality.get("adult_filter_hits") or [],
         "probe_porn": len(porn_rows),
         "probe_named": len(named_rows),
         "probe_label_porn": len(porn_labels),
@@ -1396,6 +1451,29 @@ def adult_gate(
     if len(adult_classes) >= 2:
         return "pure", []
 
+    # 金瓶梅等明确伦理片名出现在探针结果中 → 保留源，按片名过滤（不动整源）。
+    jin_rows = [
+        row for row in named_rows if str(row.get("probe") or "") == "金瓶梅"
+    ]
+    jin_adult_hit = (
+        not is_audio_source(quality)
+        and any(
+            ADULT_EXACT_TITLE_RE.search(str(row.get("name") or ""))
+            for row in jin_rows
+        )
+    )
+    if jin_adult_hit:
+        quality["category_filter_title_keywords"] = ["金瓶梅"]
+
+    # 脚本筛选配置里暴露单一成人分类（如 伦理 /type/83）→ 保留源，只过滤该分类。
+    if quality.get("adult_filter_hits"):
+        names = [str(x).split("(")[0] for x in quality["adult_filter_hits"]]
+        titles = list(quality.get("category_filter_title_keywords") or [])
+        if "金瓶梅" not in titles:
+            titles.append("金瓶梅")
+        quality["category_filter_title_keywords"] = titles
+        return "mixed_fixed", names
+
     # 第二道门槛：探针搜出来的几乎全是色情片 → 纯色情源（即使有 1 个成人分类
     # 或隐藏类型也按纯色情源处理）。很多纯色情站的分类名故意写得很正常
     # （owoav 只有「女优」，xhamster 是「4K/国产/最新」），只靠分类名必然漏判；
@@ -1413,8 +1491,36 @@ def adult_gate(
 
     # 探针搜索结果里出现明确成人片名（即使分类名干净、占比不高）→
     # 搜索入口已经漏出成人内容，无法靠单一分类屏蔽，整源剔除。
-    if len(porn_rows) >= 1:
+    # 「性」是宽泛关键词，正常源也可能搜出性教育/主流影视，单独按占比阈值判定。
+    non_xing_porn = [
+        row for row in porn_rows if str(row.get("probe") or "") != "性"
+    ]
+    if len(non_xing_porn) >= 1:
         return "mixed_spread", []
+    # 「性」是宽泛关键词，不按占比剔整源；只有命中明确硬色情/伦理片名才剔除。
+    xing_rows = [
+        row for row in named_rows if str(row.get("probe") or "") == "性"
+    ]
+    if any(
+        HARDCORE_TITLE_RE.search(str(row.get("name") or "")) for row in xing_rows
+    ):
+        return "mixed_spread", []
+
+    # 探针结果条目的类型字段直接标为 伦理/情色/理论等成人分类 → 只过滤该分类。
+    probe_adult_types: list[str] = []
+    for row in probe_rows:
+        for key in ("type_name", "vod_class", "class", "category", "d_name"):
+            value = str(row.get(key) or "")
+            match = ADULT_FILTER_NAME_RE.search(value)
+            if match and match.group(0) not in probe_adult_types:
+                probe_adult_types.append(match.group(0))
+    if probe_adult_types:
+        return "mixed_fixed", probe_adult_types
+
+    # 探针搜出「金瓶梅」等明确伦理片名（即使列表不带类型）→ 保留源，按片名过滤。
+    if jin_adult_hit:
+        quality.setdefault("category_filter_title_keywords", ["金瓶梅"])
+        return "mixed_fixed", ["伦理"]
 
     # 分类/详情没有成人信号，普通搜索也没出色情片：探针里零星命中几部色情片
     # （正常源和聚合库共享片名）不算混合源，避免误杀。实测 EcoHub/FoFo/OK看剧
@@ -1785,7 +1891,11 @@ def inject_line_filter(
 
 
 def inject_category_filter(
-    source: str, categories: list[str], type_ids: list[str] | None = None
+    source: str,
+    categories: list[str],
+    type_ids: list[str] | None = None,
+    filter_values: list[str] | None = None,
+    title_keywords: list[str] | None = None,
 ) -> str:
     """给混合源注入三点成人分类过滤。
 
@@ -1803,11 +1913,19 @@ def inject_category_filter(
     id_json = json.dumps(
         [str(x) for x in (type_ids or []) if str(x).strip()], ensure_ascii=False
     )
+    value_json = json.dumps(
+        [str(x) for x in (filter_values or []) if str(x).strip()], ensure_ascii=False
+    )
+    title_json = json.dumps(
+        [str(x) for x in (title_keywords or []) if str(x).strip()], ensure_ascii=False
+    )
     code = """
 
 """ + marker + """
 _TVBOX_CAT_BLOCK = """ + block_json + """
 _TVBOX_CAT_IDS = """ + id_json + """
+_TVBOX_CAT_VALUES = """ + value_json + """
+_TVBOX_CAT_TITLES = """ + title_json + """
 
 def _tvbox_cat_hit(value):
     text = str(value or "")
@@ -1816,14 +1934,37 @@ def _tvbox_cat_hit(value):
             return True
     return False
 
+def _tvbox_cat_value_hit(value):
+    text = str(value or "")
+    return any(v and v in text for v in _TVBOX_CAT_VALUES)
+
+def _tvbox_cat_extend_hit(args, kwargs):
+    for value in list(args) + list(kwargs.values()):
+        if isinstance(value, dict):
+            for item in value.values():
+                if _tvbox_cat_value_hit(item):
+                    return True
+    return False
+
 def _tvbox_cat_text(item):
     if not isinstance(item, dict):
         return ""
     return " ".join(str(item.get(k) or "") for k in ("type_name", "vod_class", "class", "category"))
 
+def _tvbox_cat_title_hit(item):
+    if not isinstance(item, dict):
+        return False
+    text = str(item.get("vod_name") or item.get("name") or "")
+    for title in _TVBOX_CAT_TITLES:
+        if title and title in text:
+            return True
+    return False
+
 def _tvbox_cat_item_hit(item):
     if not isinstance(item, dict):
         return False
+    if _tvbox_cat_title_hit(item):
+        return True
     if _tvbox_cat_hit(_tvbox_cat_text(item)):
         return True
     for key in ("t_id", "d_type", "type_id", "tid"):
@@ -1843,6 +1984,22 @@ def _tvbox_cat_filter_payload(payload):
     if isinstance(payload, dict) and isinstance(payload.get("list"), list):
         payload["list"] = [it for it in payload["list"] if not _tvbox_cat_item_hit(it)]
     return payload
+
+def _tvbox_cat_strip_filters(obj):
+    if isinstance(obj, dict):
+        name = obj.get("n") or obj.get("name")
+        value = obj.get("v") or obj.get("value")
+        if (name and _tvbox_cat_hit(name)) or (value and _tvbox_cat_value_hit(value)):
+            return None
+        for key in list(obj):
+            cleaned = _tvbox_cat_strip_filters(obj[key])
+            if cleaned is None:
+                obj.pop(key, None)
+            else:
+                obj[key] = cleaned
+    elif isinstance(obj, list):
+        obj[:] = [x for x in (_tvbox_cat_strip_filters(i) for i in obj) if x is not None]
+    return obj
 
 def _tvbox_install_cat_filter(cls):
     originals = {}
@@ -1871,6 +2028,7 @@ def _tvbox_install_cat_filter(cls):
     if "homeContent" in originals:
         def home(self, *a, **kw):
             payload = _tvbox_cat_filter_payload(originals["homeContent"](self, *a, **kw))
+            payload = _tvbox_cat_strip_filters(payload)
             if isinstance(payload, dict):
                 classes = payload.get("class")
                 if isinstance(classes, list):
@@ -1885,7 +2043,7 @@ def _tvbox_install_cat_filter(cls):
 
     if "categoryContent" in originals:
         def category(self, tid, *a, **kw):
-            if str(tid) in blocked_ids(self):
+            if str(tid) in blocked_ids(self) or _tvbox_cat_extend_hit(a, kw):
                 pg = kw.get("pg") or (a[0] if a else 1)
                 try:
                     pg = int(pg)
@@ -2113,15 +2271,23 @@ def write_local_spiders(
                 parse_sigs=parse_source.runtime_signatures(),
             )
             # 成人分类过滤：只给上一步判定为「固定分类混合源」且保留下来的源注入。
-            q = quality_map.get(result.filename) or {}
+            q = quality_map.get(result.filename) or quality_map.get(Path(result.filename).name) or {}
             if q.get("category_filter"):
                 cat_blocks = [
                     str(x) for x in (q.get("category_filter_names") or []) if str(x).strip()
                 ]
                 if cat_blocks:
                     type_ids = [str(x) for x in (q.get("category_filter_ids") or [])]
-                    text = inject_category_filter(text, cat_blocks, type_ids)
-                    label = "、".join(type_ids or cat_blocks)
+                    filter_values = [
+                        str(x) for x in (q.get("category_filter_values") or []) if str(x).strip()
+                    ]
+                    title_keywords = [
+                        str(x) for x in (q.get("category_filter_title_keywords") or []) if str(x).strip()
+                    ]
+                    text = inject_category_filter(text, cat_blocks, type_ids, filter_values, title_keywords)
+                    label = "、".join(filter_values or type_ids or cat_blocks)
+                    if title_keywords:
+                        label += " / 片名: " + "、".join(title_keywords)
                     print(f"    {filename}: 注入成人分类过滤（{label}）")
             # 冒烟检查：注入后必须是合法 Python（两种注入都是运行时包装，不应破坏语法）。
             try:
@@ -2294,6 +2460,17 @@ def dedupe_entries(
     candidates.sort(key=preference)
 
     seen_names = set(preserved_names)
+    # 已按成人内容剔除的源，其同源/近重复站点也按成人源剔除，避免换个名字又回到接口。
+    blocked_identity: list[tuple[str, str]] = []
+    blocked_hosts: dict[str, str] = {}
+    for result in results:
+        if result.status != "excluded_adult":
+            continue
+        for norm in site_identity_names(result.name, result.source):
+            blocked_identity.append((norm, result.name))
+        host_key = site_primary_host_key(result.hosts)
+        if host_key and host_key not in blocked_hosts:
+            blocked_hosts[host_key] = result.name
     seen_identity: list[tuple[str, str]] = [
         (normalize_site_name(name), name)
         for name in preserved_names
@@ -2317,6 +2494,22 @@ def dedupe_entries(
             skipped.append(result)
             continue
         identity = site_identity_names(name, result.source)
+        host_key = site_primary_host_key(result.hosts)
+        blocked_by = ""
+        for norm in identity:
+            for blocked_norm, blocked_label in blocked_identity:
+                if names_equivalent(norm, blocked_norm):
+                    blocked_by = blocked_label
+                    break
+            if blocked_by:
+                break
+        if not blocked_by and host_key and host_key in blocked_hosts:
+            blocked_by = blocked_hosts[host_key]
+        if blocked_by:
+            result.status = "excluded_adult"
+            result.error = f"成人内容: 同源站点 {blocked_by} 已剔除"
+            skipped.append(result)
+            continue
         dup_of = ""
         for norm in identity:
             for seen_norm, seen_label in seen_identity:
@@ -2872,6 +3065,13 @@ def main(argv: list[str] | None = None) -> int:
             # 多道门槛：分类命中 >=2 → 纯色情源剔脚本；只命中 1 → 混合源进第二道；
             # 色情关键词搜不到色情片 → 通过；色情片来自同一分类 → 保留源并过滤该分类；
             # 来自不同分类 → 剔脚本。
+            if not quality.get("adult_filter_hits"):
+                filter_hits = source_adult_filter_hits(result.source)
+                if filter_hits:
+                    quality["adult_filter_hits"] = filter_hits
+                    options = source_adult_filter_options(result.source)
+                    quality["adult_filter_values"] = [v for _, v in options if v]
+                    quality["adult_filter_names"] = [n for n, _ in options]
             cat_cfg = filters.get("category_filter") or {}
             if cat_cfg.get("enabled", True):
                 gate, gate_types = adult_gate(quality, adult_keywords, porn_titles)
@@ -2889,6 +3089,11 @@ def main(argv: list[str] | None = None) -> int:
                     "pure": "纯色情源（成人分类/探针色情片占比高）",
                     "mixed_spread": "混合色情源（色情片跨分类/普通搜索直出色情片）",
                 }.get(gate, "成人源黑名单")
+                filter_hits = [
+                    str(x) for x in (quality.get("adult_filter_hits") or []) if str(x).strip()
+                ]
+                if gate_reason == "混合色情源（色情片跨分类/普通搜索直出色情片）" and filter_hits:
+                    gate_reason = "含成人筛选分类: " + "、".join(filter_hits[:5])
                 reason = "、".join(hits[:5]) if hits else gate_reason
                 result.error = "成人内容: " + reason
                 if not hits:
@@ -2900,6 +3105,12 @@ def main(argv: list[str] | None = None) -> int:
                 quality["category_filter_names"] = gate_types
                 quality["category_filter_ids"] = [
                     t for t in gate_types if t.isdigit()
+                ]
+                quality["category_filter_values"] = [
+                    str(x) for x in (quality.get("adult_filter_values") or []) if str(x).strip()
+                ]
+                quality["category_filter_title_keywords"] = [
+                    str(x) for x in (quality.get("category_filter_title_keywords") or []) if str(x).strip()
                 ]
         scores = Counter(
             int(result.quality.get("score") or 0)

@@ -29,12 +29,6 @@
             "api": "./脚本/BLZB.py"
         },
         {
-            "key": "wzxxcz_a8d969d8678c",
-            "name": "Ncat",
-            "type": 3,
-            "api": "./脚本/Ncat.py"
-        },
-        {
             "key": "wzxxcz_4689dafa06ff",
             "name": "aigua",
             "type": 3,
@@ -105,18 +99,6 @@
             "name": "分享咖咖",
             "type": 3,
             "api": "./脚本/分享咖咖.py"
-        },
-        {
-            "key": "wzxxcz_7e8f30026802",
-            "name": "分享小鹿",
-            "type": 3,
-            "api": "./脚本/分享小鹿.py"
-        },
-        {
-            "key": "wzxxcz_2c62e818e467",
-            "name": "分享者mino",
-            "type": 3,
-            "api": "./脚本/分享者mino.py"
         },
         {
             "key": "wzxxcz_be50d9b607f5",
@@ -203,12 +185,6 @@
             "api": "./脚本/毒舌影视.py"
         },
         {
-            "key": "wzxxcz_1701585ea278",
-            "name": "河豚",
-            "type": 3,
-            "api": "./脚本/河豚.py"
-        },
-        {
             "key": "wzxxcz_766ea3cba634",
             "name": "河马剧场",
             "type": 3,
@@ -249,18 +225,6 @@
             "name": "红果果",
             "type": 3,
             "api": "./脚本/红果果.py"
-        },
-        {
-            "key": "wzxxcz_52eee5914e02",
-            "name": "苹果",
-            "type": 3,
-            "api": "./脚本/苹果.py"
-        },
-        {
-            "key": "wzxxcz_8580dbe77199",
-            "name": "落雪",
-            "type": 3,
-            "api": "./脚本/落雪.py"
         },
         {
             "key": "wzxxcz_f56e0b17ca7a",

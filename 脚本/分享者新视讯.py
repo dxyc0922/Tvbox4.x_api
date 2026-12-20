@@ -530,3 +530,161 @@ def _tvbox_apply(cls):
     setattr(cls, 'detailContent', wrapper)
 
 _tvbox_apply(Spider)
+
+# ---- TVBox 成人分类过滤（自动生成，勿改） ----
+_TVBOX_CAT_BLOCK = ["伦理"]
+_TVBOX_CAT_IDS = []
+_TVBOX_CAT_VALUES = []
+_TVBOX_CAT_TITLES = ["金瓶梅"]
+
+def _tvbox_cat_hit(value):
+    text = str(value or "")
+    for name in _TVBOX_CAT_BLOCK:
+        if name and name in text:
+            return True
+    return False
+
+def _tvbox_cat_value_hit(value):
+    text = str(value or "")
+    return any(v and v in text for v in _TVBOX_CAT_VALUES)
+
+def _tvbox_cat_extend_hit(args, kwargs):
+    for value in list(args) + list(kwargs.values()):
+        if isinstance(value, dict):
+            for item in value.values():
+                if _tvbox_cat_value_hit(item):
+                    return True
+    return False
+
+def _tvbox_cat_text(item):
+    if not isinstance(item, dict):
+        return ""
+    return " ".join(str(item.get(k) or "") for k in ("type_name", "vod_class", "class", "category"))
+
+def _tvbox_cat_title_hit(item):
+    if not isinstance(item, dict):
+        return False
+    text = str(item.get("vod_name") or item.get("name") or "")
+    for title in _TVBOX_CAT_TITLES:
+        if title and title in text:
+            return True
+    return False
+
+def _tvbox_cat_item_hit(item):
+    if not isinstance(item, dict):
+        return False
+    if _tvbox_cat_title_hit(item):
+        return True
+    if _tvbox_cat_hit(_tvbox_cat_text(item)):
+        return True
+    for key in ("t_id", "d_type", "type_id", "tid"):
+        if str(item.get(key) or "") in _TVBOX_CAT_IDS:
+            return True
+    return False
+
+def _tvbox_cat_filter_raw(result):
+    if isinstance(result, dict):
+        for key in ("list", "vod"):
+            arr = result.get(key)
+            if isinstance(arr, list):
+                result[key] = [it for it in arr if not _tvbox_cat_item_hit(it)]
+    return result
+
+def _tvbox_cat_filter_payload(payload):
+    if isinstance(payload, dict) and isinstance(payload.get("list"), list):
+        payload["list"] = [it for it in payload["list"] if not _tvbox_cat_item_hit(it)]
+    return payload
+
+def _tvbox_cat_strip_filters(obj):
+    if isinstance(obj, dict):
+        name = obj.get("n") or obj.get("name")
+        value = obj.get("v") or obj.get("value")
+        if (name and _tvbox_cat_hit(name)) or (value and _tvbox_cat_value_hit(value)):
+            return None
+        for key in list(obj):
+            cleaned = _tvbox_cat_strip_filters(obj[key])
+            if cleaned is None:
+                obj.pop(key, None)
+            else:
+                obj[key] = cleaned
+    elif isinstance(obj, list):
+        obj[:] = [x for x in (_tvbox_cat_strip_filters(i) for i in obj) if x is not None]
+    return obj
+
+def _tvbox_install_cat_filter(cls):
+    originals = {}
+    for name in ("homeContent", "categoryContent", "homeVideoContent", "searchContent"):
+        fn = cls.__dict__.get(name)
+        if callable(fn):
+            originals[name] = fn
+
+    def blocked_ids(spider):
+        ids = getattr(spider, "_tvbox_blocked_ids", None)
+        if ids is not None:
+            return ids
+        ids = set(_TVBOX_CAT_IDS)
+        fn = originals.get("homeContent")
+        if fn:
+            try:
+                payload = fn(spider, False)
+                for c in (payload or {}).get("class") or []:
+                    if _tvbox_cat_item_hit(c):
+                        ids.add(str((c or {}).get("type_id")))
+            except Exception:
+                pass
+        spider._tvbox_blocked_ids = ids
+        return ids
+
+    if "homeContent" in originals:
+        def home(self, *a, **kw):
+            payload = _tvbox_cat_filter_payload(originals["homeContent"](self, *a, **kw))
+            payload = _tvbox_cat_strip_filters(payload)
+            if isinstance(payload, dict):
+                classes = payload.get("class")
+                if isinstance(classes, list):
+                    removed = {str((c or {}).get("type_id")) for c in classes if _tvbox_cat_item_hit(c)}
+                    payload["class"] = [c for c in classes if not _tvbox_cat_item_hit(c)]
+                    filters = payload.get("filters")
+                    if isinstance(filters, dict):
+                        for tid in removed:
+                            filters.pop(tid, None)
+            return payload
+        setattr(cls, "homeContent", home)
+
+    if "categoryContent" in originals:
+        def category(self, tid, *a, **kw):
+            if str(tid) in blocked_ids(self) or _tvbox_cat_extend_hit(a, kw):
+                pg = kw.get("pg") or (a[0] if a else 1)
+                try:
+                    pg = int(pg)
+                except Exception:
+                    pg = 1
+                return {"list": [], "page": pg, "pagecount": 1, "limit": 0, "total": 0}
+            return _tvbox_cat_filter_payload(originals["categoryContent"](self, tid, *a, **kw))
+        setattr(cls, "categoryContent", category)
+
+    for name in ("homeVideoContent", "searchContent"):
+        if name in originals:
+            def make(fn):
+                def wrapped(self, *a, **kw):
+                    return _tvbox_cat_filter_payload(fn(self, *a, **kw))
+                return wrapped
+            setattr(cls, name, make(originals[name]))
+
+    # MacCMS _api / fetch 返回的原始 list 带分类字段，先过滤再归一化。
+    for name in tuple(dir(cls)):
+        if not (
+            name.endswith("_api")
+            or name in ("fetch", "get_data", "request", "api")
+        ):
+            continue
+        fn = cls.__dict__.get(name)
+        if not callable(fn):
+            continue
+        def make_api(fn):
+            def wrapped(self, *a, **kw):
+                return _tvbox_cat_filter_raw(fn(self, *a, **kw))
+            return wrapped
+        setattr(cls, name, make_api(fn))
+
+_tvbox_install_cat_filter(Spider)

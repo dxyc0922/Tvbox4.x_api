@@ -593,7 +593,7 @@ def main() -> int:
             try:
                 def collect_probes(search_fn: Any) -> None:
                     nonlocal hits
-                    for idx, probe in enumerate(probes[:3]):
+                    for idx, probe in enumerate(probes[:5]):
                         if budget and float(reporter.data.get("elapsed") or 0) > budget * 0.6:
                             break
                         if idx:
@@ -657,7 +657,7 @@ def main() -> int:
                         unique.append(value)
                 reporter.set(probe_hits=hits, probe_labels=unique[:40])
             if probe_items:
-                reporter.set(probe_items=probe_items[:60])
+                reporter.set(probe_items=probe_items[:100])
             if probe_porn_ids:
                 reporter.set(probe_porn_ids=probe_porn_ids[:10])
             reporter.flush()
