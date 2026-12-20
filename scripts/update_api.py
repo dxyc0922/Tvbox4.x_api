@@ -1489,6 +1489,36 @@ def adult_gate(
     ):
         return "pure", []
 
+    # 单一成人详情类型/单一成人分类（如 理论片 / 伦理片）→ 保留源并只过滤该类型。
+    single_adult_types = list(adult_detail)
+    if not single_adult_types and len(adult_classes) == 1:
+        single_adult_types = list(adult_classes)
+    if (
+        not hidden
+        and len(adult_classes) <= 1
+        and len(single_adult_types) == 1
+    ):
+        titles = [
+            str(row.get("name") or "").strip()
+            for row in probe_rows
+            if str(row.get("name") or "").strip()
+        ]
+        unique_titles: list[str] = []
+        for title in titles:
+            if title not in unique_titles:
+                unique_titles.append(title)
+        if unique_titles:
+            quality["category_filter_title_keywords"] = unique_titles[:60]
+        return "mixed_fixed", single_adult_types
+
+    # 成人内容仅集中在短剧/漫剧等短剧类型分类 → 保留源，只过滤这些分类，不整源剔除。
+    short_drama_hints = ("短剧", "漫剧", "美女", "魔改")
+    if scan_types and all(
+        any(hint in category for hint in short_drama_hints)
+        for category in scan_types
+    ):
+        return "mixed_fixed", scan_types
+
     # 探针搜索结果里出现明确成人片名（即使分类名干净、占比不高）→
     # 搜索入口已经漏出成人内容，无法靠单一分类屏蔽，整源剔除。
     # 「性」是宽泛关键词，正常源也可能搜出性教育/主流影视，单独按占比阈值判定。
@@ -1741,7 +1771,7 @@ def inject_line_filter(
             "_TVBOX_ZY_NEG = " + json.dumps(zy_sigs.get("negatives") or [], ensure_ascii=False),
             "",
             "def _tvbox_is_zy_url(url, flag=''):",
-            "    import re, urllib.parse",
+            "    import re, urllib.parse, base64",
             "    u = str(url or '')",
             "    f = str(flag or '').strip()",
             "    low_u = u.lower()",
@@ -1782,6 +1812,15 @@ def inject_line_filter(
             "                ih = re.match(r'https?://([^/?]+)', im.group(1))",
             "                if ih:",
             "                    hosts.add(ih.group(1).split(':')[0].lower())",
+            "            # Base64 跳转参数（如 haopianwang u=aHR0...）：解码后再取真实 host。",
+            "            for bm in re.finditer(r'[?&](?:u|url|v|link)=([A-Za-z0-9_-]{16,}={0,2})', seg):",
+            "                try:",
+            "                    raw = base64.urlsafe_b64decode(bm.group(1) + '=' * (-len(bm.group(1)) % 4)).decode('utf-8', 'ignore').strip()",
+            "                    if raw.startswith('http'):",
+            "                        rh = (urllib.parse.urlparse(raw).hostname or '').lower()",
+            "                        if rh: hosts.add(rh)",
+            "                except Exception:",
+            "                    pass",
             "    for h in hosts:",
             "        for p in _TVBOX_ZY_CDN:",
             "            if re.search(r'(^|[.\\-_])' + re.escape(p), h, re.I):",
@@ -2003,7 +2042,7 @@ def _tvbox_cat_strip_filters(obj):
 
 def _tvbox_install_cat_filter(cls):
     originals = {}
-    for name in ("homeContent", "categoryContent", "homeVideoContent", "searchContent"):
+    for name in ("homeContent", "categoryContent", "detailContent", "homeVideoContent", "searchContent"):
         fn = cls.__dict__.get(name)
         if callable(fn):
             originals[name] = fn
@@ -2052,6 +2091,11 @@ def _tvbox_install_cat_filter(cls):
                 return {"list": [], "page": pg, "pagecount": 1, "limit": 0, "total": 0}
             return _tvbox_cat_filter_payload(originals["categoryContent"](self, tid, *a, **kw))
         setattr(cls, "categoryContent", category)
+
+    if "detailContent" in originals:
+        def detail(self, *a, **kw):
+            return _tvbox_cat_filter_payload(originals["detailContent"](self, *a, **kw))
+        setattr(cls, "detailContent", detail)
 
     for name in ("homeVideoContent", "searchContent"):
         if name in originals:
@@ -2454,7 +2498,16 @@ def dedupe_entries(
         consistent = 0 if (
             not declared or any(names_equivalent(n, stem_norm) for n in declared)
         ) else 1
-        return ("🍀" in result.filename, consistent, len(result.filename), result.filename)
+        # 同一站点有多个版本时，明显更完整的实现优先（如 dd.py vs 精简版多多影视.py）。
+        size = len(result.source or "")
+        size_tier = 0 if size >= 30000 else 1 if size >= 20000 else 2 if size >= 12000 else 3
+        return (
+            "🍀" in result.filename,
+            size_tier,
+            consistent,
+            len(result.filename),
+            result.filename,
+        )
 
     # 同名脚本优先保留不带广告后缀、文件名更短的那个。
     candidates.sort(key=preference)

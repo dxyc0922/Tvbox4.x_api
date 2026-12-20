@@ -17,6 +17,12 @@
             }
         },
         {
+            "key": "wzxxcz_d2c369bfee55",
+            "name": "99短剧网",
+            "type": 3,
+            "api": "./脚本/99短剧网.py"
+        },
+        {
             "key": "wzxxcz_629adcf34127",
             "name": "Acfun4K",
             "type": 3,
@@ -29,6 +35,18 @@
             "api": "./脚本/BLZB.py"
         },
         {
+            "key": "wzxxcz_8f8e75196f06",
+            "name": "EcoHub影视",
+            "type": 3,
+            "api": "./脚本/EcoHub影视🍀TG @hshsjk9.py"
+        },
+        {
+            "key": "wzxxcz_88e47b655247",
+            "name": "OK看剧网",
+            "type": 3,
+            "api": "./脚本/OK看剧网.py"
+        },
+        {
             "key": "wzxxcz_4689dafa06ff",
             "name": "aigua",
             "type": 3,
@@ -39,6 +57,12 @@
             "name": "bubuzhuiju",
             "type": 3,
             "api": "./脚本/bubuzhuiju.py"
+        },
+        {
+            "key": "wzxxcz_d409b3bd01ea",
+            "name": "dd",
+            "type": 3,
+            "api": "./脚本/dd.py"
         },
         {
             "key": "wzxxcz_9d421a283a09",
@@ -143,22 +167,16 @@
             "api": "./脚本/可可影视.py"
         },
         {
-            "key": "wzxxcz_bbed5965d583",
-            "name": "多多影视",
-            "type": 3,
-            "api": "./脚本/多多影视.py"
-        },
-        {
             "key": "wzxxcz_a3550acdbc71",
             "name": "央库云",
             "type": 3,
             "api": "./脚本/央库云.py"
         },
         {
-            "key": "wzxxcz_080b8ac6d79f",
-            "name": "好片严选",
+            "key": "wzxxcz_c5772a8f9e37",
+            "name": "巨量",
             "type": 3,
-            "api": "./脚本/好片严选.py"
+            "api": "./脚本/巨量.py"
         },
         {
             "key": "wzxxcz_7d602ad27585",
@@ -227,6 +245,12 @@
             "api": "./脚本/红果果.py"
         },
         {
+            "key": "wzxxcz_8580dbe77199",
+            "name": "落雪",
+            "type": 3,
+            "api": "./脚本/落雪.py"
+        },
+        {
             "key": "wzxxcz_f56e0b17ca7a",
             "name": "西饭短剧",
             "type": 3,
@@ -249,6 +273,12 @@
             "name": "高清点播",
             "type": 3,
             "api": "./脚本/高清点播.py"
+        },
+        {
+            "key": "wzxxcz_dfe3c345b39a",
+            "name": "黄桃短剧",
+            "type": 3,
+            "api": "./脚本/黄桃短剧.py"
         }
     ],
     "lives": [

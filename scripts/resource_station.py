@@ -20,6 +20,7 @@ gsuus ...）。这类线路内容来自第三方采集站聚合，质量不可�
 """
 from __future__ import annotations
 
+import base64
 import re
 import urllib.parse
 from typing import Any, Iterable
@@ -65,6 +66,7 @@ ZY_CDN_PATTERNS: tuple[str, ...] = (
     "yyzy",                # 优质资源 API 域名（yyzy-tv.vip）
     "bfllvip",             # 暴风资源镜像（看看剧 稳定-BF / 分享爱影 暴风）
     "wgslsw",              # 樱花资源（多瑙影院 YH=yhzy）
+    "exoz",                # 中转缓存型资源站（m3u8.exoz.cn/cache/BF/...，shanzha 实测）
 )
 # 只要求**左边界**（host 开头或 `.`/`-` 之后）：资源站 CDN 常带数字后缀
 # （rrcdnbf6 / yzzy31 / fengbao13 / modujx10 / cdnlz14 / ruiplay18），若也要求右
@@ -96,6 +98,7 @@ ZY_FLAG_KEYWORDS: tuple[str, ...] = (
     "天涯", "八戒", "闪电",      # 天涯/八戒/闪电资源（果果短剧/奇优影院实测）
     "幼稚",                    # 果果短剧把 1080zyk（优质资源）显示成「幼稚线路」
     "bfzym3u8", "ffzym3u8", "lzym3u8", "fym3u8",  # 资源站 m3u8 代码（河豚/极速追剧实测）
+    "jsm3u8",  # 极速资源 m3u8 代码（极速追剧 普通线路一实测）
 )
 # 裸数字（1080zyk=1080资源库 / 360=360资源）：只匹配「数字后不是 P」的情形。
 # 1080P / 360P 是**分辨率标注**（如「蓝光1080P(登录专享)」是自有线路），不是资源站；
@@ -109,7 +112,7 @@ ZY_FLAG_CODE_RE = re.compile(
     r"IK|WL|TK|IQY|XL|WJ|BD|DB|SB|SN|MZ|PL)(?:线路|线)\b"
 )
 # lzm3u8 这类「缩写+m3u8」变体（云播(lzm3u8)），单独匹配避免误伤 lzvideo。
-ZY_FLAG_M3U8_RE = re.compile(r"(?i)\b(?:lz|ff|bf|yz|sn|ik|bd|ry)m3u8\b")
+ZY_FLAG_M3U8_RE = re.compile(r"(?i)\b(?:lz|ff|bf|yz|sn|ik|bd|ry|js)m3u8\b")
 # 资源站「云」代理线路名（Gimy劇迷实测：DYun/XLYun/WYun/IKYun/JSyun...）。
 ZY_FLAG_YUN_RE = re.compile(r"(?i)\b[A-Z]{1,5}yun\b")
 # 纯缩写 flag（占位符型脚本：detail 只给 id|name|0，没有真实 URL，运行时 CDN
@@ -195,6 +198,21 @@ def _host(url: str) -> str:
     return host
 
 
+def _url_candidates(url: str) -> list[str]:
+    """返回原 URL 以及查询参数里 Base64 编码的跳转 URL（如 haopianwang u=...）。"""
+    candidates = [url]
+    for match in re.finditer(r"[?&](?:u|url|v|link)=([A-Za-z0-9_-]{16,}={0,2})", url):
+        value = match.group(1)
+        try:
+            raw = base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+            text = raw.decode("utf-8", "ignore").strip()
+        except Exception:  # noqa: BLE001
+            continue
+        if text.startswith(("http://", "https://")) and text not in candidates:
+            candidates.append(text)
+    return candidates
+
+
 def match_resource_station(url: str, flag: str = "") -> str:
     """判定一条线路是否为资源站线路，返回命中的签名（非资源站返回空串）。
 
@@ -208,18 +226,18 @@ def match_resource_station(url: str, flag: str = "") -> str:
     """
     url = str(url or "")
     flag = str(flag or "")
-    api_url = url
-    if ZY_API_RE.search(api_url):
-        return "采集站API"
-    low_url = api_url.lower()
-    for kw in ZY_FLAG_KEYWORDS:
-        if kw.lower().endswith("m3u8") and kw.lower() in low_url:
-            return f"资源站URL({kw})"
-    host = _host(url)
-    if host and ZY_CDN_RE.search(host):
-        return f"资源站CDN({host})"
-    if host and ZY_CDN_LZV_RE.search(host):
-        return f"资源站CDN({host})"
+    for candidate in _url_candidates(url):
+        if ZY_API_RE.search(candidate):
+            return "采集站API"
+        low_url = candidate.lower()
+        for kw in ZY_FLAG_KEYWORDS:
+            if kw.lower().endswith("m3u8") and kw.lower() in low_url:
+                return f"资源站URL({kw})"
+        host = _host(candidate)
+        if host and ZY_CDN_RE.search(host):
+            return f"资源站CDN({host})"
+        if host and ZY_CDN_LZV_RE.search(host):
+            return f"资源站CDN({host})"
     for kw in ZY_FLAG_NEGATIVE_KEYWORDS:
         if kw in flag:
             return ""
@@ -298,6 +316,7 @@ def classify_source(
             # 音频线路名不会叫「XX资源/暴风/量子」，名字信号可安全采信。
             if (
                 sig.startswith("资源站CDN")
+                or sig.startswith("资源站URL")
                 or sig == "采集站API"
                 or sig.startswith("资源站名")
                 or sig.startswith("资源站缩写")

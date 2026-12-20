@@ -20,18 +20,6 @@
             "api": "./脚本/51吃瓜.py"
         },
         {
-            "key": "wzxxcz_d2c369bfee55",
-            "name": "99短剧网",
-            "type": 3,
-            "api": "./脚本/99短剧网.py"
-        },
-        {
-            "key": "wzxxcz_8f8e75196f06",
-            "name": "EcoHub影视",
-            "type": 3,
-            "api": "./脚本/EcoHub影视🍀TG @hshsjk9.py"
-        },
-        {
             "key": "wzxxcz_dbbf780c8008",
             "name": "GZYS",
             "type": 3,
@@ -42,12 +30,6 @@
             "name": "Ncat",
             "type": 3,
             "api": "./脚本/Ncat.py"
-        },
-        {
-            "key": "wzxxcz_88e47b655247",
-            "name": "OK看剧网",
-            "type": 3,
-            "api": "./脚本/OK看剧网.py"
         },
         {
             "key": "wzxxcz_555c9bb56553",
@@ -176,12 +158,6 @@
             "api": "./脚本/小豬看看.py"
         },
         {
-            "key": "wzxxcz_c5772a8f9e37",
-            "name": "巨量",
-            "type": 3,
-            "api": "./脚本/巨量.py"
-        },
-        {
             "key": "wzxxcz_6476c4d03210",
             "name": "开端",
             "type": 3,
@@ -218,12 +194,6 @@
             "api": "./脚本/河豚.py"
         },
         {
-            "key": "wzxxcz_debace9449e1",
-            "name": "洛雪TV",
-            "type": 3,
-            "api": "./脚本/洛雪TV.py"
-        },
-        {
             "key": "wzxxcz_00d97320e0b8",
             "name": "瓜娃子备用",
             "type": 3,
@@ -242,22 +212,10 @@
             "api": "./脚本/苹果.py"
         },
         {
-            "key": "wzxxcz_8580dbe77199",
-            "name": "落雪",
-            "type": 3,
-            "api": "./脚本/落雪.py"
-        },
-        {
             "key": "wzxxcz_26e1293751af",
             "name": "迷你影视",
             "type": 3,
             "api": "./脚本/迷你影视.py"
-        },
-        {
-            "key": "wzxxcz_dfe3c345b39a",
-            "name": "黄桃短剧",
-            "type": 3,
-            "api": "./脚本/黄桃短剧.py"
         },
         {
             "key": "wzxxcz_1987576946d5",
@@ -396,6 +354,12 @@
             "name": "大米星球",
             "type": 3,
             "api": "./脚本/大米星球.py"
+        },
+        {
+            "key": "wzxxcz_080b8ac6d79f",
+            "name": "好片严选",
+            "type": 3,
+            "api": "./脚本/好片严选.py"
         },
         {
             "key": "wzxxcz_920091a534a8",
@@ -830,12 +794,6 @@
             "api": "./脚本/aiting.py"
         },
         {
-            "key": "wzxxcz_d409b3bd01ea",
-            "name": "dd",
-            "type": 3,
-            "api": "./脚本/dd.py"
-        },
-        {
             "key": "wzxxcz_818d93869dd1",
             "name": "duoduo",
             "type": 3,
@@ -872,6 +830,12 @@
             "api": "./脚本/哔哩直播.py"
         },
         {
+            "key": "wzxxcz_bbed5965d583",
+            "name": "多多影视",
+            "type": 3,
+            "api": "./脚本/多多影视.py"
+        },
+        {
             "key": "wzxxcz_72a53d4741dc",
             "name": "央视片库",
             "type": 3,
@@ -888,6 +852,12 @@
             "name": "毒蛇",
             "type": 3,
             "api": "./脚本/综/毒蛇.py"
+        },
+        {
+            "key": "wzxxcz_debace9449e1",
+            "name": "洛雪TV",
+            "type": 3,
+            "api": "./脚本/洛雪TV.py"
         },
         {
             "key": "wzxxcz_bee3cd59597d",
