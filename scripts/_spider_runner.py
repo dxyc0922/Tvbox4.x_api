@@ -110,7 +110,8 @@ ADULT_TITLE_RE = re.compile(
     r"|下海|嫖|娼|情色|色情|18\+|熟女|性高潮|性欲|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
     r"|弄到高潮|多次高潮|欲求不满|换妻|大胸|女优|嫩妹|潮吹|喷水|无套|少妇|荡妇|骚女"
     r"|淫妻|淫母|淫乱|淫荡|舔穴|肮脏的妻子|性生活|打桩机|骑乘位|口穴|肉穴|骚婊|母狗|母娘"
-    r"|淫穴|淫水|嫩逼|操她|干她"
+    r"|淫穴|淫水|嫩逼|操她|干她|三级片|三级版|三级魔情女|绝种贱男|素女真经"
+    r"|情爱第三级|三级七日情|三级捣蛋少女"
     r"|amateur|porn|porno|hardcore|milf"
     r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
     re.I,
@@ -593,7 +594,7 @@ def main() -> int:
             try:
                 def collect_probes(search_fn: Any) -> None:
                     nonlocal hits
-                    for idx, probe in enumerate(probes[:5]):
+                    for idx, probe in enumerate(probes[:6]):
                         if budget and float(reporter.data.get("elapsed") or 0) > budget * 0.6:
                             break
                         if idx:
@@ -657,7 +658,7 @@ def main() -> int:
                         unique.append(value)
                 reporter.set(probe_hits=hits, probe_labels=unique[:40])
             if probe_items:
-                reporter.set(probe_items=probe_items[:100])
+                reporter.set(probe_items=probe_items[:120])
             if probe_porn_ids:
                 reporter.set(probe_porn_ids=probe_porn_ids[:10])
             reporter.flush()

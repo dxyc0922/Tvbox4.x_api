@@ -113,12 +113,6 @@
             "api": "./脚本/南瓜.py"
         },
         {
-            "key": "wzxxcz_1c6b0fd055d7",
-            "name": "可可影视",
-            "type": 3,
-            "api": "./脚本/可可影视.py"
-        },
-        {
             "key": "wzxxcz_a3550acdbc71",
             "name": "央库云",
             "type": 3,
@@ -209,12 +203,6 @@
             "api": "./脚本/耐看.py"
         },
         {
-            "key": "wzxxcz_8580dbe77199",
-            "name": "落雪",
-            "type": 3,
-            "api": "./脚本/落雪.py"
-        },
-        {
             "key": "wzxxcz_f56e0b17ca7a",
             "name": "西饭短剧",
             "type": 3,
@@ -231,12 +219,6 @@
             "name": "随身听书",
             "type": 3,
             "api": "./脚本/随身听书.py"
-        },
-        {
-            "key": "wzxxcz_dfe3c345b39a",
-            "name": "黄桃短剧",
-            "type": 3,
-            "api": "./脚本/黄桃短剧.py"
         }
     ],
     "lives": [

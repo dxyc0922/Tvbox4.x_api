@@ -1257,7 +1257,8 @@ PORN_TITLE_RE = re.compile(
     r"|性感尤物|兽性|性/生活|性／生活|高潮吧|性鬼|高潮按摩|陪浴|嫂子的高潮"
     r"|弄到高潮|多次高潮|欲求不满|换妻|大胸|女优|嫩妹|潮吹|喷水|无套|少妇|荡妇|骚女"
     r"|淫妻|淫母|淫乱|淫荡|舔穴|肮脏的妻子|性生活|打桩机|骑乘位|口穴|肉穴|骚婊|母狗|母娘"
-    r"|淫穴|淫水|嫩逼|操她|干她"
+    r"|淫穴|淫水|嫩逼|操她|干她|三级片|三级版|三级魔情女|绝种贱男|素女真经"
+    r"|情爱第三级|三级七日情|三级捣蛋少女"
     r"|amateur|porn|porno|hardcore|milf"
     r"|blowjob|cumshot|pussy|cock|nude|naked|erotic|orgy|creampie|gangbang",
     re.I,
@@ -1517,6 +1518,12 @@ def adult_gate(
         any(hint in category for hint in short_drama_hints)
         for category in scan_types
     ):
+        # 全站分类都是短剧/漫剧/美女/魔改等短剧类型 → 整源就是色情短剧站，剔除。
+        if classes and all(
+            any(hint in category for hint in short_drama_hints)
+            for category in classes
+        ):
+            return "pure", []
         return "mixed_fixed", scan_types
 
     # 探针搜索结果里出现明确成人片名（即使分类名干净、占比不高）→
@@ -1525,13 +1532,13 @@ def adult_gate(
     non_xing_porn = [
         row for row in porn_rows if str(row.get("probe") or "") != "性"
     ]
-    if len(non_xing_porn) >= 1:
+    if not is_audio_source(quality) and len(non_xing_porn) >= 1:
         return "mixed_spread", []
     # 「性」是宽泛关键词，不按占比剔整源；只有命中明确硬色情/伦理片名才剔除。
     xing_rows = [
         row for row in named_rows if str(row.get("probe") or "") == "性"
     ]
-    if any(
+    if not is_audio_source(quality) and any(
         HARDCORE_TITLE_RE.search(str(row.get("name") or "")) for row in xing_rows
     ):
         return "mixed_spread", []
